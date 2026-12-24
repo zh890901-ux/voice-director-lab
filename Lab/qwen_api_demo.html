@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="demo-token" content="DEMO_TOKEN"><title>百炼文本 API 冒烟测试</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1017;color:#edf2f8;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1000px;margin:32px auto;padding:0 18px}.card{background:#131c27;border:1px solid #293443;border-radius:12px;padding:18px;margin:14px 0}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}p{margin:5px 0;color:#aab8c8}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}label{display:block;color:#aab8c8;font-size:13px;margin:9px 0 4px}input,select,textarea,button{border:1px solid #344152;border-radius:7px;background:#1c2736;color:#edf2f8;font:inherit;padding:10px 12px}input,select{min-height:42px}input{width:min(100%,620px)}textarea{width:100%;min-height:270px;resize:vertical;background:#0b131e;font:14px/1.55 ui-monospace,Consolas,monospace}.primary{background:#61e5c1;color:#09281f;border-color:#61e5c1;font-weight:700;cursor:pointer}.primary:disabled{opacity:.5;cursor:wait}.status{padding:10px 12px;border-radius:8px;background:#0d1621;color:#a8c9ff;white-space:pre-wrap;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b131e;border-radius:8px;padding:14px;max-height:600px;overflow:auto;margin:8px 0 0}.small{font-size:12px}.green{color:#61e5c1}.amber{color:#ffce8a}.error{color:#ff9aa6}code{color:#9abff6}
+</style>
+<main>
+<section class="card"><div class="row" style="justify-content:space-between"><div><h1>百炼文本 API 冒烟测试</h1><p>独立 Demo · 只把文字发给千问，不接麦克风、不调用导播动作</p></div><span id="local" class="small">本机服务连接中</span></div></section>
+<section class="card"><h2>连接设置</h2>
+<label for="key">百炼 API Key</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="粘贴 API Key；不会写入文件或浏览器存储">
+<div class="row"><div><label for="region">地域</label><select id="region"><option value="cn">北京</option><option value="intl">新加坡</option></select></div><div><label for="model">测试模型</label><select id="model"><option value="qwen4-max">qwen4-max · 复杂指令效果优先</option><option value="qwen3.7-plus">qwen3.7-plus · 能力与成本均衡</option><option value="qwen3.8-flash">qwen3.8-flash · 速度与成本优先</option></select></div></div>
+<p class="small">Key 只在点击发送时经本机服务转发给所选百炼地域，进程不落盘、不回显。实际请求可能计费。如提示代理拒绝连接，请在电脑上双击 Start-Qwen-API-Demo 启动器，使用新打开的页面。</p></section>
+<section class="card"><div class="row" style="justify-content:space-between"><h2>复杂导播口令测试</h2><button id="sample">载入测试口令</button></div>
+<label for="prompt">发给模型的文本</label><textarea id="prompt">分别解析以下三条复杂口令，按数组输出：
+1) 先在ME2准备双视窗，左边主持人右边上海记者，背景用蓝版；现在只送预监不要切。等我手动切出后2秒再给两个人分别上人名条。
+2) 播放消费观察小片时不要切台，先把小片音频推到主输出并解除静音，电平设为负18 dB；片尾后2秒切回主持人并关闭小片声音，别动专家话筒。
+3) 准备香港记者双窗右侧、主持人左侧；等我手动切出后3秒上市场追踪标题，同时把MASTER降低5 dB；先别切，等我口令。</textarea>
+<div class="row" style="margin-top:12px"><button id="send" class="primary">发送给千问测试</button><span id="status" class="status" style="flex:1">尚未发送</span></div></section>
+<section class="card"><h2>模型响应</h2><pre id="result">等待测试结果</pre></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);const token=document.querySelector('meta[name="demo-token"]').content;
+const sample=`分别解析以下三条复杂口令，按数组输出：
+1) 先在ME2准备双视窗，左边主持人右边上海记者，背景用蓝版；现在只送预监不要切。等我手动切出后2秒再给两个人分别上人名条。
+2) 播放消费观察小片时不要切台，先把小片音频推到主输出并解除静音，电平设为负18 dB；片尾后2秒切回主持人并关闭小片声音，别动专家话筒。
+3) 准备香港记者双窗右侧、主持人左侧；等我手动切出后3秒上市场追踪标题，同时把MASTER降低5 dB；先别切，等我口令.`;
+$('sample').onclick=()=>$('prompt').value=sample;
+async function call(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Demo':token},body:JSON.stringify(body)});let j;try{j=await r.json()}catch{throw Error('本机服务返回了无法解析的响应（HTTP '+r.status+'）')}if(!r.ok)throw Error(j.error||'本机 Demo 请求失败（HTTP '+r.status+'）');return j}
+async function init(){try{const r=await fetch('/ping',{cache:'no-store'});const j=await r.json();if(j.app!=='qwen-api-demo')throw Error();$('local').textContent='● 本机 Demo 在线';$('local').className='small green'}catch{$('local').textContent='本机服务不可用';$('local').className='small error'}}
+function readKey(raw){
+ const value=raw.trim();
+ const matches=value.match(/sk-[A-Za-z0-9._~-]+/g)||[];
+ if(matches.length!==1)return '';
+ const key=matches[0];
+ const [before,after]=value.split(key);
+ if(!/^[\s|`"'“”‘’【】「」]*(?:(?:百炼|千问|我的|密钥|令牌|API[ _-]?Key|Bearer|Key|是|为|[:：=])\s*)*$/i.test(before.trim().replace(/^[|`"'“”‘’【】「」]+/,'').trim())||!/^[\s|`"'“”‘’【】「」。]*$/.test(after))return '';
+ return key;
+}
+$('send').onclick=async()=>{
+ const key=readKey($('key').value);
+ if(!key){
+ $('status').textContent='未发送 · 请检查 API Key';
+ $('status').className='status error';
+ $('result').textContent='请只粘贴一条以 sk- 开头的完整密钥。请去掉中文说明、内部空格或换行。';
+ return;
+ }
+ $('key').value=key;
+ const btn=$('send');btn.disabled=true;$('status').textContent='正在调用百炼…';$('status').className='status';$('result').textContent='等待模型响应…';try{const j=await call('/test',{key,region:$('region').value,model:$('model').value,prompt:$('prompt').value});if(!j||j.ok!==true){$('status').textContent='失败'+(j&&j.http?' · HTTP '+j.http:'')+(j&&j.model?' · '+j.model:'')+(j&&Number.isFinite(j.ms)?' · '+j.ms+' ms':'');$('status').className='status error';$('result').textContent=(j&&j.error)||'请求没有成功，服务未提供错误详情';return}if(typeof j.content!=='string'||!j.content.trim())throw Error('服务报告成功，但模型响应内容为空；请展开服务日志或重试');$('status').textContent='成功 · HTTP '+(j.http??'未知')+' · '+(j.model||$('model').value)+' · '+(Number.isFinite(j.ms)?j.ms+' ms':'耗时未知')+(j.usage?' · 用量 '+JSON.stringify(j.usage):'');$('status').className='status green';$('result').textContent=j.content}catch(e){$('status').textContent='失败';$('status').className='status error';$('result').textContent=e.message}finally{btn.disabled=false}};
+init();
+</script></html>

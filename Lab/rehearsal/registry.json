@@ -1,0 +1,114 @@
+{
+  "roles": [
+    "主持人",
+    "上海记者",
+    "深圳记者",
+    "北京嘉宾",
+    "全景",
+    "香港连线",
+    "新加坡记者",
+    "行情图表",
+    "财经小片",
+    "远程专家",
+    "数据大屏",
+    "备用线路"
+  ],
+  "names": [
+    "周宁",
+    "林悦",
+    "陈航",
+    "王峥",
+    "演播室",
+    "许安",
+    "何晴",
+    "市场数据",
+    "短片",
+    "顾明",
+    "指数看板",
+    "备用"
+  ],
+  "templates": {
+    "ME1": {
+      "inputs": [
+        1,
+        2
+      ],
+      "boxes": [
+        [
+          78,
+          224,
+          870,
+          569
+        ],
+        [
+          972,
+          224,
+          870,
+          569
+        ]
+      ],
+      "theme": "GLOBAL MARKETS",
+      "background": "ME1-bg.png",
+      "titles": "ME1-names.png",
+      "layers": "AB",
+      "namesOn": true
+    },
+    "ME2": {
+      "inputs": [
+        1,
+        2,
+        3
+      ],
+      "boxes": [
+        [
+          78,
+          200,
+          572,
+          600
+        ],
+        [
+          674,
+          200,
+          572,
+          600
+        ],
+        [
+          1270,
+          200,
+          572,
+          600
+        ]
+      ],
+      "theme": "ASIA OPEN",
+      "background": "ME2-bg.png",
+      "titles": "ME2-names.png",
+      "layers": "ABC",
+      "namesOn": true
+    },
+    "ME3": {
+      "inputs": [
+        4,
+        6
+      ],
+      "boxes": [
+        [
+          78,
+          180,
+          1036,
+          640
+        ],
+        [
+          1138,
+          250,
+          704,
+          500
+        ]
+      ],
+      "theme": "THE INTERVIEW",
+      "background": "ME3-bg.png",
+      "titles": "ME3-names.png",
+      "layers": "AB",
+      "namesOn": true
+    }
+  }
+}

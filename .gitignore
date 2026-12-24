@@ -1,0 +1,16 @@
+# 运行环境与本地数据
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+*.tmp
+*.bak
+
+# 本地人工核对/临时目录
+Lab/startup.log
+Lab/service.log

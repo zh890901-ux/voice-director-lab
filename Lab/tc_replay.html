@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TC2 离线口令复测</title>
+<style>
+*{box-sizing:border-box}body{background:#0e161f;color:#e2ecf3;font:15px/1.65 system-ui;margin:4vh auto;padding:0 20px;max-width:980px}section{background:#172330;border:1px solid #2b4153;padding:20px;border-radius:13px;margin:18px 0}h1{font-size:26px;margin:0}p{margin:8px 0;color:#b3c6d5}b,h2{color:#70e6c7}h2{font-size:18px;margin:0}button,select,input{border:1px solid #40576b;color:inherit;background:#101b25;font:inherit;padding:8px 11px;border-radius:7px;max-width:100%}button{cursor:pointer}button:hover{border-color:#74e8cc}input{width:100%;margin:14px 0}#go{background:#74e8cc;color:#0e181f;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#e4edf4}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #304457}td:first-child{width:40%}summary{cursor:pointer}small{color:#b3c6d5}#status{font-size:18px}select{margin:4px 0}
+</style>
+<h1>TC2　离线口令复测</h1><p>只处理文字 · 每次从所选快照重新开始 · 不连接设备或千问</p>
+<section><label>台面条件　<select id="scene"></select></label>
+<input id="cmd" maxlength="100" aria-label="口令" value="ME2准备，左边DDR1，右边一号机">
+<button id="go">复测口令 ↵</button> <button id="swap">左右对调</button> <button id="right">右窗换成输入二</button> <button id="ab">按层改源</button>
+<hr style="border:0;border-top:1px solid #35485a;margin:18px 0"><b id="status"></b><div id="msg"></div><pre id="state"></pre><small>写入表示离线设备收到了模拟命令。实际窗位、设备响应和声画效果必须现场核对。</small></section>
+<h2>回归记录</h2><p>逐句对照修复前后的结果。点击任意一行载入口令。原话组按当时未登记的条件复原。</p>
+<select id="filter" aria-label="测试分类"></select><div id="total"></div>
+<table><thead><tr><th>口令与条件</th><th>原版 → 当前</th><th>当前处理结果</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+const $=id=>document.getElementById(id);
+let data,seq=0;
+async function run(){
+ const i=++seq;$('status').textContent='正在复测';$('msg').textContent=$('state').textContent='';
+ try{
+ const res=await fetch('/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scene:$('scene').value,text:$('cmd').value})});
+ if(!res.ok)throw Error();const x=await res.json();if(i!==seq)return;
+ $('status').textContent=x.status;$('msg').textContent=x.reason;
+ const show=arr=>arr.map((v,i)=>'ABCD'[i]+' '+v.toUpperCase()).join('   ');
+ $('state').textContent='主行 PGM / PVW   '+x.main.slice(0,2).join(' / ')+' → '+x.main.slice(2).join(' / ')+'\nME2 之前   '+show(x.before)+'\nME2 之后   '+show(x.after)+'\n'+(x.writes.join('\n')||'无写入');
+ }catch(e){$('status').textContent='复测失败，请检查离线服务及输入'}
+}
+function list(){
+ const r=data.tests.filter(x=>x.group===$('filter').value);
+ $('rows').replaceChildren();$('total').textContent=r.length+' 条';
+ for(const x of r){
+ const tr=document.createElement('tr');
+ for(const text of [x.text+' · '+x.scene,x.old+' → '+x.status,x.reason]){
+ const td=document.createElement('td');td.textContent=text;tr.append(td)}
+ tr.style.cursor='pointer';tr.onclick=()=>{$('scene').value=x.key;$('cmd').value=x.text;run();window.scrollTo(0,0)};
+ $('rows').append(tr)
+ }}
+$('go').onclick=run;$('scene').onchange=run;$('filter').onchange=list;
+$('cmd').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)run()};
+for(const [id,t] of [['swap','左右对调'],['right','右窗换成输入二'],['ab','ME2的A通道改成DDR一，ME2的B通道改成摄像机1']])$(id).onclick=()=>{$('cmd').value=t;run()};
+fetch('/data').then(r=>r.json()).then(d=>{data=d;for(const [k,v] of Object.entries(d.scenes))$('scene').add(new Option(v,k));$('scene').value='ready';for(const k of new Set(d.tests.map(x=>x.group)))$('filter').add(new Option(k,k));list();run()})
+</script></html>

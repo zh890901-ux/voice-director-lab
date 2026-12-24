@@ -1,0 +1,1073 @@
+﻿组别,条件,口令,原结果,原原因,当前结果,当前原因,模拟写入,ME2原ABCD,ME2新ABCD,PGM前 PVW前 PGM后 PVW后
+原话复测,昨日配置复原 · 未登记,me1准备，左边一号机，右边ddr1。,拦截,ME1 · 左 INPUT1 · 右 DDR1 · 沿用背景 · 正在播出或 Tally 不明确，未改动，请选空闲 ME,拦截,ME1 · 左 INPUT1 · 右 DDR1 · 沿用背景 · 正在播出或 Tally 不明确，未改动，请选空闲 ME,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+原话复测,昨日配置复原 · 未登记,双视窗准备，左边一号机，右边ddr1。,拦截,左 INPUT1 · 右 DDR1 · 沿用背景 · 暂无空闲且已登记的双窗，请在真机面板登记可用 ME,拦截,左 INPUT1 · 右 DDR1 · 沿用背景 · 暂无空闲且已登记的双窗，请在真机面板登记可用 ME,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+原话复测,昨日配置复原 · 未登记,ME2准备，左边一号机，右边播放器一。,拦截,ME2 · 左 INPUT1 · 右 DDR1 · 沿用背景 · 请先核对双窗模板并登记左右窗位,拦截,ME2 · 左 INPUT1 · 右 DDR1 · 沿用背景 · 请先核对双窗模板并登记左右窗位,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+原话复测,昨日配置复原 · 未登记,ME2的A通道改成DDR一，Me2的B通道改成摄像机1。,写入,ME2 · A → DDR1 · B → INPUT1 · 已回读，主 PGM/PVW 未变,写入,ME2 · A → DDR1 · B → INPUT1 · 已回读，主 PGM/PVW 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+原话复测,昨日配置复原 · 未登记,准备ME2 的a通道换摄像机一，b通道换ddr1。,无需写入,ME2 · A → INPUT1 · B → DDR1 · 已是目标信号，未重复发送,无需写入,ME2 · A → INPUT1 · B → DDR1 · 已是目标信号，未重复发送,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,昨日配置复原 · 未登记,ME2准备，左边DDR1，右边一号机,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 请先核对双窗模板并登记左右窗位,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 请先核对双窗模板并登记左右窗位,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,ME2 左 A 右 B,ME2准备，左边DDR1，右边一号机,写入,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,ME2 左 B 右 A,ME2准备，左边DDR1，右边一号机,无需写入,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,无需写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，信号一致，未重复发送,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,ME2 左 A 右 C,ME2准备，左边DDR1，右边一号机,拦截,窗位无效,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_c_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / ddr1 / input1 / ddr4,v1 / v2 / v1 / v2
+台面条件,ME2 正在播出,ME2准备，左边DDR1，右边一号机,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 正在播出或 Tally 不明确，未改动，请选空闲 ME,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 正在播出或 Tally 不明确，未改动，请选空闲 ME,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v2 / ddr2 / v2 / ddr2
+台面条件,ME2 间接在播,ME2准备，左边DDR1，右边一号机,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 正在播出或 Tally 不明确，未改动，请选空闲 ME,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 正在播出或 Tally 不明确，未改动，请选空闲 ME,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,缺少 ME2 Tally,ME2准备，左边DDR1，右边一号机,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 正在播出或 Tally 不明确，未改动，请选空闲 ME,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 正在播出或 Tally 不明确，未改动，请选空闲 ME,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,效果槽已改变,ME2准备，左边DDR1，右边一号机,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 请先核对双窗模板并登记左右窗位,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 请先核对双窗模板并登记左右窗位,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,ME2 为 Mix 模式,ME2准备，左边DDR1，右边一号机,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 请先核对双窗模板并登记左右窗位,拦截,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 请先核对双窗模板并登记左右窗位,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,仅只读,ME2准备，左边DDR1，右边一号机,只读,只读预演 · ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 未发送，请开启预监权限,只读,只读预演 · ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 未发送，请开启预监权限,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,CAM1 重名,ME2准备，左边DDR1，右边一号机,拦截,CAM1 未同步或重名,拦截,CAM1 未同步或重名,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,CAM1 未命名,ME2准备，左边DDR1，右边一号机,拦截,CAM1 未同步或重名,拦截,CAM1 未同步或重名,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,写入后无变化,ME2准备，左边DDR1，右边一号机,回读失败,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 请核对已发送的窗位 · 窗位回读不符,回读失败,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 请核对已发送的窗位 · 窗位回读不符,v2_a_row_named_input=ddr1,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,第二层回读失败,ME2准备，左边DDR1，右边一号机,回读失败,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 请核对已发送的窗位 · 窗位回读不符,回读失败,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 请核对已发送的窗位 · 窗位回读不符,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+台面条件,预监在 DDR2,ME2准备，左边DDR1，右边一号机,写入,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1 / main_b_row_named_input=v2,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / ddr2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2准备,无需写入,V2 · 已在预监，未重复发送,无需写入,V2 · 已在预监，未重复发送,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,准备ME2,无需写入,V2 · 已在预监，未重复发送,无需写入,V2 · 已在预监，未重复发送,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,双窗准备,无需写入,ME2 · 已在预监，PGM 未变,无需写入,ME2 · 沿用背景 · 已在预监，信号一致，未重复发送,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,一号机准备,写入,CAM1 → INPUT1 · 已送预监，PGM 未变,写入,CAM1 → INPUT1 · 已送预监，PGM 未变,main_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / input1
+预监及改源,ME2 左 A 右 B,DDR一准备,写入,DDR1 · 已送预监，PGM 未变,写入,DDR1 · 已送预监，PGM 未变,main_b_row_named_input=ddr1,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / ddr1
+预监及改源,ME2 左 A 右 B,摄像机一准备,写入,CAM1 → INPUT1 · 已送预监，PGM 未变,写入,CAM1 → INPUT1 · 已送预监，PGM 未变,main_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / input1
+预监及改源,ME2 左 A 右 B,ME2的A通道改成DDR1，B通道改成摄像机一,写入,ME2 · A → DDR1 · B → INPUT1 · 已回读，主 PGM/PVW 未变,写入,ME2 · A → DDR1 · B → INPUT1 · 已回读，主 PGM/PVW 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2 A换DDR1 B换CAM1,写入,ME2 · A → DDR1 · B → INPUT1 · 已回读，主 PGM/PVW 未变,写入,ME2 · A → DDR1 · B → INPUT1 · 已回读，主 PGM/PVW 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,准备ME2的A通道换摄像机一，B通道换DDR1,无需写入,ME2 · A → INPUT1 · B → DDR1 · 已是目标信号，未重复发送,无需写入,ME2 · A → INPUT1 · B → DDR1 · 已是目标信号，未重复发送,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2的A换成DDR一，B换成输入一,写入,ME2 · A → DDR1 · B → INPUT1 · 已回读，主 PGM/PVW 未变,写入,ME2 · A → DDR1 · B → INPUT1 · 已回读，主 PGM/PVW 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2左DDR1右输入一,写入,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,双视窗左DDR1右一号机,写入,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,准备双视窗，右边一号机左边DDR一,写入,ME2 · 左 DDR1 · 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2左边换成DDR1，右边换成一号机,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,把DDR一放在双视窗左边，然后一号机放在双视窗右边,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2左窗换成DDR2,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,写入,ME2 · 左 DDR2 / 右 DDR1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr2,input1 / ddr1 / ddr2 / ddr4,ddr2 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2右边换成播放器二,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,写入,ME2 · 左 INPUT1 / 右 DDR2 · 沿用背景 · 已在预监，PGM 未变,v2_b_row_named_input=ddr2,input1 / ddr1 / ddr2 / ddr4,input1 / ddr2 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,双视窗右边改成输入二,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,写入,ME2 · 左 INPUT1 / 右 INPUT2 · 沿用背景 · 已在预监，PGM 未变,v2_b_row_named_input=input2,input1 / ddr1 / ddr2 / ddr4,input1 / input2 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,左边换成DDR2,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,写入,ME2 · 左 DDR2 / 右 DDR1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr2,input1 / ddr1 / ddr2 / ddr4,ddr2 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,右窗换成输入二,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,写入,ME2 · 左 INPUT1 / 右 INPUT2 · 沿用背景 · 已在预监，PGM 未变,v2_b_row_named_input=input2,input1 / ddr1 / ddr2 / ddr4,input1 / input2 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,双窗左右对调,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2左右互换,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,左右换位,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2双窗准备,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,无需写入,ME2 · 沿用背景 · 已在预监，信号一致，未重复发送,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2右窗换成输入十一,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,写入,ME2 · 左 INPUT1 / 右 INPUT11 · 沿用背景 · 已在预监，PGM 未变,v2_b_row_named_input=input11,input1 / ddr1 / ddr2 / ddr4,input1 / input11 / ddr2 / ddr4,v1 / v2 / v1 / v2
+预监及改源,ME2 左 A 右 B,ME2的左边用DDR1，右边用一号机,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,写入,ME2 · 左 DDR1 / 右 INPUT1 · 沿用背景 · 已在预监，PGM 未变,v2_a_row_named_input=ddr1 / v2_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,ddr1 / input1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+角色映射,ME2 左 A 右 B,把主持人放在双视窗左边，然后上海的嘉宾放在双视窗的右边。,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,主持人 未匹配真机长短名称，请用 INPUT 或 DDR 编号,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+角色映射,ME2 左 A 右 B,双视窗准备，左主持人右上海嘉宾,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,主持人 未匹配真机长短名称，请用 INPUT 或 DDR 编号,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+角色映射,ME2 左 A 右 B,主持人准备,写入,INPUT1 · 已送预监，PGM 未变,拦截,主持人 未匹配真机长短名称，请用 INPUT 或 DDR 编号,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+角色映射,已命名主持人和上海嘉宾,把主持人放在双视窗左边，然后上海的嘉宾放在双视窗的右边。,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,写入,ME2 · 左 INPUT1 / 右 INPUT3 · 沿用背景 · 已在预监，PGM 未变,v2_b_row_named_input=input3,input1 / ddr1 / ddr2 / ddr4,input1 / input3 / ddr2 / ddr4,v1 / v2 / v1 / v2
+角色映射,已命名主持人和上海嘉宾,双视窗准备，左主持人右上海嘉宾,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,写入,ME2 · 左 INPUT1 / 右 INPUT3 · 沿用背景 · 已在预监，PGM 未变,v2_b_row_named_input=input3,input1 / ddr1 / ddr2 / ddr4,input1 / input3 / ddr2 / ddr4,v1 / v2 / v1 / v2
+角色映射,已命名主持人和上海嘉宾,主持人准备,写入,INPUT1 · 已送预监，PGM 未变,写入,主持人 → INPUT1 · 已送预监，PGM 未变,main_b_row_named_input=input1,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / input1
+应当拦截,ME2 左 A 右 B,不要ME2左DDR1右一号机,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,ME2左DDR1右一号机吗？,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,ME2左一号机右INPUT1,拦截,两个窗指向同一信号,拦截,两个窗指向同一信号,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,如果ME2左DDR1右输入一,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,ME2 A换DDR1 A换输入一,拦截,同一层重复指定，整句未发送,拦截,同一层重复指定，整句未发送,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,ME2 A换DDR1，ME1 B换输入一,拦截,一次只能修改同一个 ME,拦截,一次只能修改同一个 ME,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,ME2 A换DDR1然后切预监,拦截,请完整说出 ME、通道和信号，不能夹带切出或其他操作,拦截,请完整说出 ME、通道和信号，不能夹带切出或其他操作,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,ME2左边一号机,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,ME2左DDR1右一号机然后切出去,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,ME2右窗换成一号机,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,两个窗指向同一信号，请核实,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,先别左右对调,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,左右换位吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,ME2右边换成输入二然后切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+应当拦截,ME2 左 A 右 B,ME2左一号机左DDR1,拦截,左右窗位重复,拦截,左右窗位重复,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+未接入,ME2 左 A 右 B,双窗换背景为蓝版,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+未接入,ME2 左 A 右 B,ME2左一号机右DDR1再上人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+未接入,ME2 左 A 右 B,ME2准备绿幕抠像,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+未接入,ME2 左 A 右 B,ME2三窗左输入一中输入二右输入三,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+未接入,ME2 左 A 右 B,一号机声音加三分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+未接入,ME2 左 A 右 B,小片切出两秒后上标题,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边交易员右边上海记者，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边交易员右边上海记者，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边专家右边交易员，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边专家右边交易员，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边企业嘉宾右边香港记者，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边企业嘉宾右边香港记者，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边企业嘉宾右边主持人，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边企业嘉宾右边主持人，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边上海记者右边企业嘉宾，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边上海记者右边企业嘉宾，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边专家右边主持人，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边专家右边主持人，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边主持人右边上海记者，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边主持人右边上海记者，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边上海记者右边主持人，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边上海记者右边主持人，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边主持人右边交易员，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边主持人右边交易员，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边香港记者右边上海记者，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边香港记者右边上海记者，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边专家右边企业嘉宾，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边专家右边企业嘉宾，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边上海记者右边交易员，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边上海记者右边交易员，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边香港记者右边企业嘉宾，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边香港记者右边企业嘉宾，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边主持人右边企业嘉宾，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边主持人右边企业嘉宾，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边香港记者右边主持人，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边香港记者右边主持人，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边企业嘉宾右边专家，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边企业嘉宾右边专家，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边企业嘉宾右边交易员，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边企业嘉宾右边交易员，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边主持人右边专家，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边主持人右边专家，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边主持人右边香港记者，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边主持人右边香港记者，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边企业嘉宾右边上海记者，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边企业嘉宾右边上海记者，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边交易员右边专家，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边交易员右边专家，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边交易员右边主持人，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边交易员右边主持人，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边上海记者右边专家，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边上海记者右边专家，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边交易员右边香港记者，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边交易员右边香港记者，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME1准备双视窗，左边香港记者右边交易员，背景用金融街，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/双窗绑条,ME2 左 A 右 B,ME3准备双视窗，左边香港记者右边交易员，背景用蓝版，分别配人名条,拦截,双窗只接受已登记机位、INPUT 或 DDR 单路信号，未执行,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边专家，中间主持人，右边企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边香港记者，中间企业嘉宾，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边上海记者，中间交易员，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边企业嘉宾，中间上海记者，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边企业嘉宾，中间专家，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边主持人，中间上海记者，右边企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边主持人，中间上海记者，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边交易员，中间香港记者，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边交易员，中间专家，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边上海记者，中间专家，右边香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边专家，中间香港记者，右边企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边香港记者，中间上海记者，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边主持人，中间上海记者，右边香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边专家，中间上海记者，右边企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边主持人，中间企业嘉宾，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边企业嘉宾，中间主持人，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边主持人，中间上海记者，右边专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边企业嘉宾，中间交易员，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边香港记者，中间企业嘉宾，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边专家，中间主持人，右边上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边上海记者，中间香港记者，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边交易员，中间企业嘉宾，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边交易员，中间主持人，右边专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边香港记者，中间专家，右边企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边交易员，中间专家，右边企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边专家，中间企业嘉宾，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边上海记者，中间香港记者，右边专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边企业嘉宾，中间上海记者，右边专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边专家，中间交易员，右边上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边香港记者，中间交易员，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边专家，中间交易员，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边企业嘉宾，中间专家，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边上海记者，中间主持人，右边企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边香港记者，中间专家，右边上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边交易员，中间主持人，右边香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边专家，中间上海记者，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边交易员，中间上海记者，右边专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边企业嘉宾，中间香港记者，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边主持人，中间香港记者，右边上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边上海记者，中间主持人，右边专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边主持人，中间交易员，右边企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边上海记者，中间企业嘉宾，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边上海记者，中间交易员，右边专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边上海记者，中间专家，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边上海记者，中间交易员，右边企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边企业嘉宾，中间交易员，右边上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边主持人，中间专家，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边香港记者，中间上海记者，右边主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边主持人，中间香港记者，右边交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/三窗讨论,ME2 左 A 右 B,麻烦给我在ME2做个三窗，左边专家，中间交易员，右边香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上主持人右上交易员，左下专家，右下上海记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上交易员，左下企业嘉宾，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上企业嘉宾右上专家，左下上海记者，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上交易员右上企业嘉宾，左下主持人，右下专家，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上主持人右上交易员，左下上海记者，右下企业嘉宾，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上上海记者右上企业嘉宾，左下交易员，右下香港记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上交易员右上主持人，左下企业嘉宾，右下香港记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上上海记者右上交易员，左下主持人，右下香港记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上交易员右上上海记者，左下主持人，右下企业嘉宾，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上专家右上交易员，左下香港记者，右下企业嘉宾，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上交易员右上上海记者，左下香港记者，右下专家，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上专家右上主持人，左下香港记者，右下企业嘉宾，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上专家右上企业嘉宾，左下主持人，右下上海记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上企业嘉宾右上主持人，左下交易员，右下香港记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上企业嘉宾右上香港记者，左下交易员，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上企业嘉宾右上交易员，左下专家，右下香港记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上企业嘉宾右上交易员，左下专家，右下上海记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上上海记者右上主持人，左下企业嘉宾，右下香港记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上企业嘉宾右上主持人，左下交易员，右下专家，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上专家，左下主持人，右下企业嘉宾，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上上海记者右上企业嘉宾，左下专家，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上上海记者右上专家，左下交易员，右下企业嘉宾，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上主持人右上专家，左下企业嘉宾，右下交易员，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上企业嘉宾，左下上海记者，右下交易员，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上上海记者右上企业嘉宾，左下香港记者，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上交易员右上主持人，左下企业嘉宾，右下上海记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上上海记者右上主持人，左下专家，右下企业嘉宾，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上企业嘉宾，左下上海记者，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上上海记者，左下交易员，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上上海记者，左下交易员，右下专家，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上上海记者，左下专家，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上主持人右上交易员，左下企业嘉宾，右下专家，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上交易员，左下主持人，右下上海记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上主持人右上上海记者，左下企业嘉宾，右下香港记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上交易员右上企业嘉宾，左下专家，右下香港记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上主持人右上香港记者，左下专家，右下交易员，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上专家，左下交易员，右下上海记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上企业嘉宾右上上海记者，左下香港记者，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上交易员右上香港记者，左下企业嘉宾，右下上海记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上主持人右上专家，左下企业嘉宾，右下香港记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上交易员，左下专家，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上交易员，左下主持人，右下专家，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上专家右上交易员，左下企业嘉宾，右下香港记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上企业嘉宾，左下专家，右下交易员，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上主持人右上企业嘉宾，左下香港记者，右下上海记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上上海记者右上香港记者，左下交易员，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上专家右上香港记者，左下上海记者，右下主持人，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上企业嘉宾右上交易员，左下香港记者，右下上海记者，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上香港记者右上交易员，左下上海记者，右下专家，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/四窗对谈,ME2 左 A 右 B,预监四窗，左上主持人右上交易员，左下专家，右下企业嘉宾，背景用夜景,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把香港记者绿幕抠像，背景换成虚拟演播室，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把专家绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把香港记者绿幕抠像，背景换成虚拟演播室，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把香港记者绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把上海记者绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把企业嘉宾绿幕抠像，背景换成虚拟演播室，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把专家绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把交易员绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把交易员绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把上海记者绿幕抠像，背景换成交易大厅，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把主持人绿幕抠像，背景换成交易大厅，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把企业嘉宾绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把企业嘉宾绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把香港记者绿幕抠像，背景换成交易大厅，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把专家绿幕抠像，背景换成虚拟演播室，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME1把香港记者绿幕抠像，背景换成虚拟演播室，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把上海记者绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把上海记者绿幕抠像，背景换成数据大屏，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把企业嘉宾绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME1把企业嘉宾绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把上海记者绿幕抠像，背景换成交易大厅，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME1把交易员绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把企业嘉宾绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把上海记者绿幕抠像，背景换成交易大厅，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把主持人绿幕抠像，背景换成数据大屏，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把交易员绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把香港记者绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME1把交易员绿幕抠像，背景换成数据大屏，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把交易员绿幕抠像，背景换成交易大厅，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME1把企业嘉宾绿幕抠像，背景换成数据大屏，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把香港记者绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把企业嘉宾绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把专家绿幕抠像，背景换成虚拟演播室，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把交易员绿幕抠像，背景换成交易大厅，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把香港记者绿幕抠像，背景换成交易大厅，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME1把香港记者绿幕抠像，背景换成数据大屏，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME1把专家绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把交易员绿幕抠像，背景换成虚拟演播室，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把上海记者绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME1把主持人绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把交易员绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME1把企业嘉宾绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把香港记者绿幕抠像，背景换成数据大屏，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把企业嘉宾绿幕抠像，背景换成交易大厅，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME1把主持人绿幕抠像，背景换成数据大屏，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把主持人绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME3把专家绿幕抠像，背景换成金融街，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME4把企业嘉宾绿幕抠像，背景换成交易大厅，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把专家绿幕抠像，背景换成夜景，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/色键合成,ME2 左 A 右 B,在ME2把交易员绿幕抠像，背景换成数据大屏，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右行情,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用财经演播室，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右专家,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用金融街，然后ME2做双窗左ME1右行情,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用金融街，然后ME2做双窗左ME1右行情,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用财经演播室，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用金融街，然后ME2做双窗左ME1右行情,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用财经演播室，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用金融街，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右专家,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用金融街，然后ME2做双窗左ME1右专家,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用金融街，然后ME2做双窗左ME1右专家,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用金融街，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用财经演播室，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右行情,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右行情,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右行情,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右专家,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用金融街，然后ME2做双窗左ME1右企业嘉宾,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右企业嘉宾,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右行情,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用金融街，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右企业嘉宾,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右企业嘉宾,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右企业嘉宾,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右专家,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用财经演播室，然后ME2做双窗左ME1右企业嘉宾,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用财经演播室，然后ME2做双窗左ME1右专家,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用财经演播室，然后ME2做双窗左ME1右专家,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用金融街，然后ME2做双窗左ME1右企业嘉宾,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右专家,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用财经演播室，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用财经演播室，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用金融街，然后ME2做双窗左ME1右专家,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右企业嘉宾,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用金融街，然后ME2做双窗左ME1右交易员,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用上海记者绿幕抠像，背景用蓝版，然后ME2做双窗左ME1右行情,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用香港记者绿幕抠像，背景用城市夜景，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/嵌套合成,ME2 左 A 右 B,ME1用主持人绿幕抠像，背景用金融街，然后ME2做双窗左ME1右发布厅,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左主持人右企业嘉宾，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左上海记者右香港记者，然后预监右窗换成专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左交易员右专家，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左主持人右上海记者，然后预监右窗换成交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左企业嘉宾右主持人，然后预监右窗换成交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左香港记者右上海记者，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左主持人右上海记者，然后预监右窗换成专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左香港记者右主持人，然后预监右窗换成企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左主持人右交易员，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左上海记者右专家，然后预监右窗换成交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左专家右交易员，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左香港记者右上海记者，然后预监右窗换成交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左企业嘉宾右交易员，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左上海记者右交易员，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左交易员右上海记者，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左企业嘉宾右香港记者，然后预监右窗换成专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左香港记者右企业嘉宾，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左企业嘉宾右上海记者，然后预监右窗换成香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左交易员右主持人，然后预监右窗换成香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左交易员右企业嘉宾，然后预监右窗换成香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左交易员右香港记者，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左企业嘉宾右香港记者，然后预监右窗换成交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左企业嘉宾右主持人，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左主持人右交易员，然后预监右窗换成企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左上海记者右专家，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左交易员右专家，然后预监右窗换成香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左香港记者右企业嘉宾，然后预监右窗换成专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左交易员右企业嘉宾，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左专家右交易员，然后预监右窗换成香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左主持人右交易员，然后预监右窗换成香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左主持人右企业嘉宾，然后预监右窗换成香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左香港记者右专家，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左香港记者右企业嘉宾，然后预监右窗换成交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左企业嘉宾右交易员，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左主持人右香港记者，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左企业嘉宾右交易员，然后预监右窗换成专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左上海记者右企业嘉宾，然后预监右窗换成香港记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左上海记者右香港记者，然后预监右窗换成企业嘉宾，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左交易员右企业嘉宾，然后预监右窗换成专家，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左专家右上海记者，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左交易员右香港记者，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左主持人右专家，然后预监右窗换成交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左上海记者右主持人，然后预监右窗换成交易员，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左上海记者右企业嘉宾，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左香港记者右交易员，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左企业嘉宾右香港记者，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左企业嘉宾右上海记者，然后预监右窗换成主持人，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左香港记者右企业嘉宾，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左交易员右专家，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/临时换窗,ME2 左 A 右 B,准备双窗左专家右香港记者，然后预监右窗换成上海记者，先别切,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,疑问、否定、条件或附加动作，未改动双窗,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，右上小窗上海记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，右下小窗企业嘉宾，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，右上小窗企业嘉宾，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，左上小窗主持人，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，右上小窗主持人，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，右下小窗交易员，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，右上小窗交易员，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，右上小窗上海记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，左上小窗交易员，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，左上小窗交易员，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，右下小窗香港记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，右上小窗专家，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，左下小窗交易员，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，左上小窗专家，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，右上小窗交易员，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，右上小窗专家，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，右上小窗香港记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，左上小窗香港记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，右下小窗上海记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，左下小窗主持人，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，右下小窗企业嘉宾，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，左下小窗交易员，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，左下小窗专家，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，右上小窗香港记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，左下小窗企业嘉宾，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，左上小窗主持人，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，左上小窗企业嘉宾，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，右下小窗专家，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，右下小窗专家，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，左下小窗主持人，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，右上小窗上海记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，左下小窗香港记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，左下小窗交易员，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，左下小窗香港记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，右下小窗专家，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，左下小窗上海记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，右下小窗企业嘉宾，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，左下小窗专家，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，右上小窗主持人，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，右上小窗企业嘉宾，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，右下小窗上海记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，左下小窗专家，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，左下小窗香港记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，右下小窗主持人，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图小片一，右上小窗主持人，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，左上小窗香港记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，右下小窗交易员，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图发布厅，左上小窗专家，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，右上小窗香港记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/画中画,ME2 左 A 右 B,备个画中画，大图行情，左下小窗上海记者，送预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳1秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳5秒以后再上他的姓名条，挂9秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,香港记者单人切稳3秒以后再上他的姓名条，挂8秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,香港记者单人切稳5秒以后再上他的姓名条，挂9秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳2秒以后再上他的姓名条，挂4秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳4秒以后再上他的姓名条，挂8秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳1秒以后再上他的姓名条，挂4秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳3秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,专家单人切稳5秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳4秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳1秒以后再上他的姓名条，挂4秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳3秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳3秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳1秒以后再上他的姓名条，挂8秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳3秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,香港记者单人切稳3秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳1秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳5秒以后再上他的姓名条，挂9秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳5秒以后再上他的姓名条，挂4秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳5秒以后再上他的姓名条，挂8秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,香港记者单人切稳5秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳5秒以后再上他的姓名条，挂8秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳5秒以后再上他的姓名条，挂9秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳4秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳4秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,香港记者单人切稳4秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳1秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,香港记者单人切稳5秒以后再上他的姓名条，挂4秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳5秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳2秒以后再上他的姓名条，挂9秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,专家单人切稳4秒以后再上他的姓名条，挂9秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳4秒以后再上他的姓名条，挂8秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳2秒以后再上他的姓名条，挂8秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,香港记者单人切稳1秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳2秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳3秒以后再上他的姓名条，挂4秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳5秒以后再上他的姓名条，挂6秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,专家单人切稳2秒以后再上他的姓名条，挂8秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳5秒以后再上他的姓名条，挂4秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,香港记者单人切稳3秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,专家单人切稳3秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳2秒以后再上他的姓名条，挂8秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳3秒以后再上他的姓名条，挂8秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,专家单人切稳2秒以后再上他的姓名条，挂4秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,上海记者单人切稳5秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳5秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,专家单人切稳2秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,香港记者单人切稳1秒以后再上他的姓名条，挂4秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,企业嘉宾单人切稳2秒以后再上他的姓名条，挂9秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时人名,ME2 左 A 右 B,交易员单人切稳2秒以后再上他的姓名条，挂5秒收掉,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过1秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过5秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过5秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过5秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过2秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过1秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过4秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备香港记者，然后香港记者切出后过1秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备香港记者，然后香港记者切出后过1秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备上海记者，然后上海记者切出后过1秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过5秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过5秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过4秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过3秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过1秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过2秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过5秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备香港记者，然后香港记者切出后过3秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过4秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过4秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过4秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过5秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备香港记者，然后香港记者切出后过5秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过4秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备上海记者，然后上海记者切出后过1秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过2秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备上海记者，然后上海记者切出后过2秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过3秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备上海记者，然后上海记者切出后过1秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过1秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过4秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备香港记者，然后香港记者切出后过1秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备上海记者，然后上海记者切出后过5秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备上海记者，然后上海记者切出后过5秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过3秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过4秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过3秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备香港记者，然后香港记者切出后过4秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过2秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备专家，然后专家切出后过1秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过3秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过5秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过1秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备香港记者，然后香港记者切出后过3秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备上海记者，然后上海记者切出后过2秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过3秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备企业嘉宾，然后企业嘉宾切出后过1秒再上标题2，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备上海记者，然后上海记者切出后过5秒再上标题1，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备交易员，然后交易员切出后过2秒再上标题4，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/延时标题,ME2 左 A 右 B,准备香港记者，然后香港记者切出后过2秒再上标题3，显示八秒,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片5，自动推声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片1，帮我给声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片7，自动推声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片4，帮我给声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片2，跟声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片4，自动推声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片3，帮我给声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片7，跟声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片6，帮我给声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片2，帮我给声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片8，帮我给声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片7，帮我给声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片3，跟声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片4，跟声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片2，自动推声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片5，帮我给声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片5，帮我给声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片4，跟声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片1，跟声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片4，帮我给声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片8，帮我给声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片6，帮我给声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片2，自动推声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片5，自动推声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片2，自动推声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片1，跟声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片8，帮我给声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片5，跟声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片3，跟声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片7，自动推声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片1，跟声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片3，自动推声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片1，自动推声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片3，自动推声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片6，帮我给声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片1，帮我给声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片6，跟声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片8，自动推声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片4，跟声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片7，帮我给声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片2，帮我给声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片2，跟声再上对应的标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片6，跟声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片2，跟声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片8，跟声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片3，自动推声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片5，自动推声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片8，跟声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片6，自动推声上对应标题，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/手切联动,ME2 左 A 右 B,等我手切小片5，跟声挂配套片条，片尾我回,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片2，然后小片2还剩5秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片5，然后小片5还剩8秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片3，然后小片3还剩6秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片3，然后小片3还剩1秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片7，然后小片7还剩7秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片2，然后小片2还剩4秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片6，然后小片6还剩3秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片4，然后小片4还剩4秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片8，然后小片8还剩2秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片1，然后小片1还剩3秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片3，然后小片3还剩9秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片3，然后小片3还剩7秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片4，然后小片4还剩7秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片5，然后小片5还剩7秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片3，然后小片3还剩5秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片1，然后小片1还剩4秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片8，然后小片8还剩1秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片7，然后小片7还剩3秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片2，然后小片2还剩1秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片4，然后小片4还剩8秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片8，然后小片8还剩3秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片5，然后小片5还剩5秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片5，然后小片5还剩1秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片7，然后小片7还剩5秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片2，然后小片2还剩2秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片1，然后小片1还剩5秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片7，然后小片7还剩4秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片6，然后小片6还剩5秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片5，然后小片5还剩9秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片1，然后小片1还剩7秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片6，然后小片6还剩2秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片7，然后小片7还剩1秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片6，然后小片6还剩9秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片8，然后小片8还剩5秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片8，然后小片8还剩8秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片4，然后小片4还剩9秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片6，然后小片6还剩8秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片6，然后小片6还剩6秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片7，然后小片7还剩2秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片1，然后小片1还剩8秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片7，然后小片7还剩6秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片4，然后小片4还剩3秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片4，然后小片4还剩6秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片1，然后小片1还剩6秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片6，然后小片6还剩1秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片2，然后小片2还剩6秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片3，然后小片3还剩4秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片2，然后小片2还剩8秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片1，然后小片1还剩1秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/余时提醒,ME2 左 A 右 B,提前准备小片6，然后小片6还剩4秒提醒我,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把上海记者声音降低半个分贝，然后查上海记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音降低2.5分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音加二分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把企业嘉宾声音加三分贝，然后查企业嘉宾声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把香港记者声音加2.5分贝，然后查香港记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音加2.5分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音加三分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音降2.5分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音推高三分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音降低半个分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把企业嘉宾声音降低半个分贝，然后查企业嘉宾声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把交易员声音降低三分贝，然后查交易员声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把上海记者声音加一分贝，然后查上海记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音加二分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音降二分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音降低半个分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把香港记者声音降半个分贝，然后查香港记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把交易员声音推高2.5分贝，然后查交易员声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把交易员声音推高半个分贝，然后查交易员声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把上海记者声音降低三分贝，然后查上海记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音降三分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把上海记者声音加二分贝，然后查上海记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把上海记者声音降低二分贝，然后查上海记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把交易员声音降2.5分贝，然后查交易员声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音降低二分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把交易员声音加一分贝，然后查交易员声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把企业嘉宾声音降三分贝，然后查企业嘉宾声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音降半个分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把上海记者声音推高半个分贝，然后查上海记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音加三分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把交易员声音降低一分贝，然后查交易员声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音降一分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把上海记者声音推高二分贝，然后查上海记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音降低2.5分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把香港记者声音降2.5分贝，然后查香港记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把企业嘉宾声音加2.5分贝，然后查企业嘉宾声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音降低二分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把香港记者声音推高2.5分贝，然后查香港记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把交易员声音降低二分贝，然后查交易员声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音加半个分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音推高一分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把香港记者声音降一分贝，然后查香港记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音推高2.5分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把香港记者声音推高一分贝，然后查香港记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把主持人声音降低一分贝，然后查主持人声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把上海记者声音降低一分贝，然后查上海记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音推高一分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把香港记者声音降低2.5分贝，然后查香港记者声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把专家声音降三分贝，然后查专家声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/增益调整,ME2 左 A 右 B,帮我把交易员声音推高三分贝，然后查交易员声音状态,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把专家推子给到负10分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把香港记者推子给到负4分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把专家推子给到负15分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把企业嘉宾推子给到负9分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把主持人推子给到负7分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把上海记者推子给到负11分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把香港记者推子给到负3分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把香港记者推子给到负10分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把主持人推子给到负5分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把专家推子给到负2分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把上海记者推子给到负8分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把企业嘉宾推子给到负7分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把上海记者推子给到负15分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把上海记者推子给到负2分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负9分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负3分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把上海记者推子给到负3分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把香港记者推子给到负2分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把专家推子给到负12分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负6分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把香港记者推子给到负12分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负13分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把主持人推子给到负12分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把上海记者推子给到负1分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把企业嘉宾推子给到负11分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负7分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把香港记者推子给到负1分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把上海记者推子给到负4分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负12分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把专家推子给到负11分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把主持人推子给到负14分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把香港记者推子给到负5分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负8分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把企业嘉宾推子给到负15分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把专家推子给到负3分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把专家推子给到负9分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把主持人推子给到负11分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把主持人推子给到负10分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把企业嘉宾推子给到负6分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负4分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负10分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负15分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把企业嘉宾推子给到负8分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负11分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把企业嘉宾推子给到负1分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把企业嘉宾推子给到负4分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把主持人推子给到负13分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把专家推子给到负5分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把主持人推子给到负1分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/绝对推子,ME2 左 A 右 B,请把交易员推子给到负2分贝，然后准备二机,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助1加4分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助2加3分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助1加3分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助1加2分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助1加2分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助3加3分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助1加1分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助1加1分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助3加1分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助2加4分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助1加3分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助3加4分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助3加2分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助2加2分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助1加1分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助1加6分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助3加6分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助2加5分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助1加3分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助3加1分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助3加5分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助2加6分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助3加6分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助1加5分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助2加6分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助3加4分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助1加6分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助3加2分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助2加4分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助1加4分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助3加5分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助2加1分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助2加1分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助2加6分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助2加3分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助2加5分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助1加5分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助2加3分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助2加2分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助3加3分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助3加3分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助3加1分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助3加6分贝，然后查辅助3开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助1加2分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助2加1分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助2加5分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,企业嘉宾往辅助2加4分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,主持人往辅助2加2分贝，然后查辅助2开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助1加6分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/独立发送,ME2 左 A 右 B,交易员往辅助1加4分贝，然后查辅助1开着吗,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负6分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负1分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负10分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负14分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负9分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负7分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负14分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负5分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负1分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负7分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负4分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负13分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负12分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负14分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负12分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负16分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负3分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负2分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负3分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负1分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负11分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负4分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负10分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负8分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负7分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负13分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负13分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负2分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负16分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负3分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负5分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负2分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负8分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负15分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负5分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负7分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负14分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负9分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负5分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负6分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负12分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负15分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负8分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助二推子调到负11分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负12分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,主输出推子调到负16分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负15分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助一推子调到负3分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负8分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/母线与监测,ME2 左 A 右 B,辅助三推子调到负4分贝，然后查主输出响度,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第2条，然后插入快讯保留返回点，然后恢复原流程，然后准备企业嘉宾,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第1条，然后插入快讯保留返回点，然后恢复原流程，然后准备香港记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第5条，然后插入快讯保留返回点，然后恢复原流程，然后准备香港记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第10条，然后插入快讯保留返回点，然后恢复原流程，然后准备企业嘉宾,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第12条，然后插入快讯保留返回点，然后恢复原流程，然后准备交易员,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第2条，然后插入快讯保留返回点，然后恢复原流程，然后准备上海记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第9条，然后插入快讯保留返回点，然后恢复原流程，然后准备主持人,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第11条，然后插入快讯保留返回点，然后恢复原流程，然后准备主持人,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第3条，然后插入快讯保留返回点，然后恢复原流程，然后准备专家,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第15条，然后插入快讯保留返回点，然后恢复原流程，然后准备上海记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第14条，然后插入快讯保留返回点，然后恢复原流程，然后准备交易员,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第12条，然后插入快讯保留返回点，然后恢复原流程，然后准备香港记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第4条，然后插入快讯保留返回点，然后恢复原流程，然后准备主持人,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第14条，然后插入快讯保留返回点，然后恢复原流程，然后准备上海记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第7条，然后插入快讯保留返回点，然后恢复原流程，然后准备交易员,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第11条，然后插入快讯保留返回点，然后恢复原流程，然后准备香港记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第14条，然后插入快讯保留返回点，然后恢复原流程，然后准备企业嘉宾,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第10条，然后插入快讯保留返回点，然后恢复原流程，然后准备香港记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第14条，然后插入快讯保留返回点，然后恢复原流程，然后准备专家,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第3条，然后插入快讯保留返回点，然后恢复原流程，然后准备上海记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第10条，然后插入快讯保留返回点，然后恢复原流程，然后准备交易员,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第8条，然后插入快讯保留返回点，然后恢复原流程，然后准备上海记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第8条，然后插入快讯保留返回点，然后恢复原流程，然后准备香港记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第1条，然后插入快讯保留返回点，然后恢复原流程，然后准备主持人,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第5条，然后插入快讯保留返回点，然后恢复原流程，然后准备主持人,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第9条，然后插入快讯保留返回点，然后恢复原流程，然后准备交易员,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第9条，然后插入快讯保留返回点，然后恢复原流程，然后准备专家,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第14条，然后插入快讯保留返回点，然后恢复原流程，然后准备主持人,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第6条，然后插入快讯保留返回点，然后恢复原流程，然后准备交易员,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第15条，然后插入快讯保留返回点，然后恢复原流程，然后准备企业嘉宾,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第9条，然后插入快讯保留返回点，然后恢复原流程，然后准备上海记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第13条，然后插入快讯保留返回点，然后恢复原流程，然后准备专家,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第6条，然后插入快讯保留返回点，然后恢复原流程，然后准备主持人,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第5条，然后插入快讯保留返回点，然后恢复原流程，然后准备交易员,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第2条，然后插入快讯保留返回点，然后恢复原流程，然后准备交易员,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第11条，然后插入快讯保留返回点，然后恢复原流程，然后准备企业嘉宾,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第10条，然后插入快讯保留返回点，然后恢复原流程，然后准备专家,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第13条，然后插入快讯保留返回点，然后恢复原流程，然后准备香港记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第4条，然后插入快讯保留返回点，然后恢复原流程，然后准备专家,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第3条，然后插入快讯保留返回点，然后恢复原流程，然后准备主持人,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第15条，然后插入快讯保留返回点，然后恢复原流程，然后准备专家,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第2条，然后插入快讯保留返回点，然后恢复原流程，然后准备香港记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第9条，然后插入快讯保留返回点，然后恢复原流程，然后准备企业嘉宾,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第8条，然后插入快讯保留返回点，然后恢复原流程，然后准备交易员,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第3条，然后插入快讯保留返回点，然后恢复原流程，然后准备香港记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第12条，然后插入快讯保留返回点，然后恢复原流程，然后准备主持人,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第7条，然后插入快讯保留返回点，然后恢复原流程，然后准备专家,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第9条，然后插入快讯保留返回点，然后恢复原流程，然后准备香港记者,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第13条，然后插入快讯保留返回点，然后恢复原流程，然后准备主持人,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/插播返回,ME2 左 A 右 B,流程跳到第15条，然后插入快讯保留返回点，然后恢复原流程，然后准备交易员,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备交易员，然后切出预监，然后上交易员人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切香港记者，然后切预监，然后上香港记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切企业嘉宾，然后切预监，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给香港记者，然后切出预监，然后上香港记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给专家，然后预监切出去，然后上专家人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切专家，然后切出预监，然后上专家人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给交易员，然后切出预监，然后上交易员人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给企业嘉宾，然后硬切预监，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备香港记者，然后预监切出去，然后上香港记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备交易员，然后硬切预监，然后上交易员人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切上海记者，然后预监切出去，然后上上海记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备香港记者，然后切预监，然后上香港记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切交易员，然后预监切出去，然后上交易员人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备企业嘉宾，然后切出预监，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切香港记者，然后切出预监，然后上香港记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备企业嘉宾，然后切预监，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切香港记者，然后硬切预监，然后上香港记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备专家，然后预监切出去，然后上专家人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备专家，然后切预监，然后上专家人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给上海记者，然后切预监，然后上上海记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给专家，然后切预监，然后上专家人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给企业嘉宾，然后切出预监，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切上海记者，然后硬切预监，然后上上海记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备上海记者，然后切出预监，然后上上海记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切专家，然后预监切出去，然后上专家人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给企业嘉宾，然后切预监，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切专家，然后硬切预监，然后上专家人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给上海记者，然后硬切预监，然后上上海记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备香港记者，然后硬切预监，然后上香港记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备上海记者，然后切预监，然后上上海记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备交易员，然后预监切出去，然后上交易员人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给交易员，然后切预监，然后上交易员人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给交易员，然后预监切出去，然后上交易员人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切企业嘉宾，然后预监切出去，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切交易员，然后切预监，然后上交易员人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给香港记者，然后预监切出去，然后上香港记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切上海记者，然后切出预监，然后上上海记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给专家，然后硬切预监，然后上专家人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备企业嘉宾，然后预监切出去，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备企业嘉宾，然后硬切预监，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给企业嘉宾，然后预监切出去，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备上海记者，然后预监切出去，然后上上海记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切交易员，然后切出预监，然后上交易员人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给专家，然后切出预监，然后上专家人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给上海记者，然后预监切出去，然后上上海记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切交易员，然后硬切预监，然后上交易员人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切企业嘉宾，然后切出预监，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预监给香港记者，然后切预监，然后上香港记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,预切企业嘉宾，然后硬切预监，然后上企业嘉宾人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/切换与包装,ME2 左 A 右 B,准备上海记者，然后硬切预监，然后上上海记者人名条,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,假如我说切小片一，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,能不能马上切专家，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,是不是要切上海记者，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,是不是要切小片一，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,他说先准备发布厅，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,假如我说切专家，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,他说先准备上海记者，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,假如我说切行情，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,能不能马上切上海记者，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,文稿里写着切香港记者，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,是不是要切香港记者，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,主持人刚才说切片头，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,文稿里写着切专家，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,是不是要切主持人，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,是不是要切片头，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,假如我说切主持人，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,能不能马上切发布厅，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,能不能马上切小片一，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,假如我说切企业嘉宾，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,主持人刚才说切上海记者，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,主持人刚才说切香港记者，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,能不能马上切主持人，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,主持人刚才说切主持人，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,文稿里写着切交易员，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,他说先准备片头，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,是不是要切发布厅，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,假如我说切上海记者，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,文稿里写着切主持人，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,主持人刚才说切发布厅，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,假如我说切香港记者，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,他说先准备行情，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,假如我说切片头，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,他说先准备香港记者，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,主持人刚才说切企业嘉宾，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,文稿里写着切发布厅，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,主持人刚才说切交易员，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,是不是要切交易员，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,他说先准备企业嘉宾，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,能不能马上切交易员，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,主持人刚才说切小片一，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,文稿里写着切片头，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,文稿里写着切行情，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,他说先准备小片一，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,他说先准备主持人，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,是不是要切专家，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,他说先准备交易员，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,是不是要切行情，然后切预监,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,文稿里写着切企业嘉宾，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,能不能马上切香港记者，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/转述拦截,ME2 左 A 右 B,能不能马上切企业嘉宾，然后切预监,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备上海记者，然后降负三分贝,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备香港记者，然后撤所有包装,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备主持人，然后停录,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备专家，然后推一点,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备专家，然后停录,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备企业嘉宾，然后撤所有包装,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备交易员，然后把它开起来,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备香港记者，然后开麦还是关麦,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备主持人，然后开麦还是关麦,拦截,疑问、条件或否定未消歧，保持现状,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备交易员，然后切黑场,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备上海记者，然后停推流,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备主持人，然后把它开起来,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备主持人，然后切到不存在的机位,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备主持人，然后上那个标题,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备香港记者，然后停录,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备专家，然后降负三分贝,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备主持人，然后降负三分贝,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备上海记者，然后推一点,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备交易员，然后撤所有包装,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备主持人，然后停推流,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备交易员，然后开麦还是关麦,拦截,疑问、条件或否定未消歧，保持现状,拦截,疑问、条件或否定未消歧，保持现状,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备企业嘉宾，然后停录,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备交易员，然后停推流,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备香港记者，然后推一点,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备企业嘉宾，然后降负三分贝,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备交易员，然后停录,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备香港记者，然后切到不存在的机位,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备香港记者，然后切黑场,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备专家，然后把它开起来,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备香港记者，然后上那个标题,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备专家，然后切到不存在的机位,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备上海记者，然后上那个标题,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备专家，然后切黑场,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备专家，然后上那个标题,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备企业嘉宾，然后切到不存在的机位,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备专家，然后撤所有包装,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备企业嘉宾，然后切黑场,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备上海记者，然后切到不存在的机位,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备企业嘉宾，然后上那个标题,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备香港记者，然后降负三分贝,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备交易员，然后上那个标题,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备企业嘉宾，然后停推流,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备企业嘉宾，然后把它开起来,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备上海记者，然后切黑场,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备企业嘉宾，然后推一点,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备专家，然后停推流,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备香港记者，然后停推流,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备主持人，然后推一点,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备主持人，然后切黑场,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/整句拦截,ME2 左 A 右 B,准备交易员，然后切到不存在的机位,拦截,无法唯一匹配信号，请按信号表重新指定,拦截,无法唯一匹配信号，请按信号表重新指定,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,上海记者送辅助1，然后流程跳到第1条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,香港记者送辅助2，然后流程跳到第2条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,专家送辅助3，然后流程跳到第3条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,上海记者送辅助1，然后流程跳到第4条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,香港记者送辅助2，然后流程跳到第5条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,专家送辅助3，然后流程跳到第6条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,上海记者送辅助1，然后流程跳到第7条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,香港记者送辅助2，然后流程跳到第8条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,专家送辅助3，然后流程跳到第9条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,上海记者送辅助1，然后流程跳到第10条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,香港记者送辅助2，然后流程跳到第11条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,专家送辅助3，然后流程跳到第12条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,上海记者送辅助1，然后流程跳到第13条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,香港记者送辅助2，然后流程跳到第14条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,专家送辅助3，然后流程跳到第15条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,上海记者送辅助1，然后流程跳到第16条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,香港记者送辅助2，然后流程跳到第17条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,专家送辅助3，然后流程跳到第18条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,上海记者送辅助1，然后流程跳到第19条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,香港记者送辅助2，然后流程跳到第20条,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第20条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第21条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第22条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第23条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第24条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第25条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第26条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第27条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第28条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第29条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第30条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第31条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第32条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第33条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第34条，然后ME2双窗左ME2右主持人,拦截,请完整指定双窗，例如“ME1准备，左一号机，右DDR1”，切出请另发口令,拦截,双窗请指定左右两路，改单窗请说“右窗换成 DDR2”,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第35条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第36条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第37条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第38条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第39条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第40条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第41条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第42条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第43条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第44条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第45条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第46条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第47条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第48条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2
+模拟题/回授与冲突,ME2 左 A 右 B,流程跳到第49条，然后上海声音加三分贝，然后上海声音降两分贝,拦截,未匹配支持的完整口令，没有执行。可用信号卡预监后再切。,拦截,角色或组合动作不明确，请单独发令,,input1 / ddr1 / ddr2 / ddr4,input1 / ddr1 / ddr2 / ddr4,v1 / v2 / v1 / v2

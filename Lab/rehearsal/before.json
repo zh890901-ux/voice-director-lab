@@ -1,0 +1,74 @@
+{
+  "input1": {
+    "long_name": "camera一",
+    "name": "INPUT 1",
+    "short_name": "1"
+  },
+  "input10": {
+    "long_name": "INPUT 10",
+    "name": "INPUT 10",
+    "short_name": "10"
+  },
+  "input11": {
+    "long_name": "INPUT 11",
+    "name": "INPUT 11",
+    "short_name": "11"
+  },
+  "input12": {
+    "long_name": "INPUT 12",
+    "name": "INPUT 12",
+    "short_name": "12"
+  },
+  "input2": {
+    "long_name": "INPUT 2",
+    "name": "INPUT 2",
+    "short_name": "2"
+  },
+  "input3": {
+    "long_name": "INPUT 3",
+    "name": "INPUT 3",
+    "short_name": "3"
+  },
+  "input4": {
+    "long_name": "INPUT 4",
+    "name": "INPUT 4",
+    "short_name": "4"
+  },
+  "input5": {
+    "long_name": "INPUT 5 主",
+    "name": "INPUT 5",
+    "short_name": "5"
+  },
+  "input6": {
+    "long_name": "INPUT 6",
+    "name": "INPUT 6",
+    "short_name": "6"
+  },
+  "input7": {
+    "long_name": "INPUT 7",
+    "name": "INPUT 7",
+    "short_name": "7"
+  },
+  "input8": {
+    "long_name": "INPUT 8",
+    "name": "INPUT 8",
+    "short_name": "8"
+  },
+  "input9": {
+    "long_name": "INPUT 9",
+    "name": "INPUT 9",
+    "short_name": "9"
+  },
+  "v1": {
+    "long_name": "M/E 1",
+    "short_name": "M/E 1"
+  },
+  "v2": {
+    "long_name": "M/E 2",
+    "short_name": "M/E 2"
+  },
+  "v3": {
+    "long_name": "M/E 3",
+    "short_name": "M/E 3"
+  }
+}

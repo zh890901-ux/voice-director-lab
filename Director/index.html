@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声控导播 · Director</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1016;color:#eef2f8;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;--line:#2a3341;--mint:#62e3bf;--low:#9aaabb}header,main{max-width:1500px;margin:auto;padding:18px 3vw}header,.row,.between{display:flex;align-items:center;gap:10px}.between,header{justify-content:space-between}header{border-bottom:1px solid var(--line)}h1,h2,p{margin:0}h1{font-size:20px;letter-spacing:1px}h2{font-size:15px;font-weight:600}small,.sub{color:var(--low);font-size:12px}.mono,time,badge,.num{font:12px ui-monospace,Consolas,monospace;letter-spacing:.7px}time{font-size:16px}badge{background:#203b37;color:var(--mint);padding:6px 10px;border-radius:5px}main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.stack{display:flex;flex-direction:column;gap:15px;min-width:0}.panel,article,dialog{background:#141b25;border:1px solid var(--line);border-radius:12px;padding:17px;color:inherit}button,input{font:inherit;border:1px solid #364152;border-radius:7px;padding:9px 13px;background:#202936;color:inherit}button{cursor:pointer;transition:background .12s}button:hover:enabled{border-color:#9bafbf;background:#2b3747}button:disabled{opacity:.44;cursor:default}.red{color:#ff8594;border-color:#743944;background:#3b202a}.go,.go:hover:enabled{background:var(--mint);border-color:var(--mint);color:#0b2621;font-weight:700}.go:hover:enabled{filter:brightness(1.1)}input{min-width:0;flex:1;background:#0c1119;outline-color:var(--mint)}.screens{display:grid;grid-template-columns:1fr 1fr;gap:14px}article{position:relative;overflow:hidden;border-top:3px solid var(--c);background:linear-gradient(130deg,#17202b,#101720)}article .mono{color:var(--c);font-weight:bold}article .windows{display:grid;gap:7px;grid-template-columns:1fr 1fr;background:#143152;border:1px solid #324e78;padding:8px;border-radius:7px;margin:10px 0}article .windows div{padding:9px 3px;background:#1b446a;text-align:center;border-radius:4px;font-size:13px}article .windows span{display:block;background:#e9f4ff;color:#142b4a;margin-top:5px;border-radius:3px;font-weight:650}article strong{display:block;font-size:clamp(22px,2.5vw,36px);padding:16px 0 5px}#tile{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}#tile button{text-align:left;display:flex;flex-direction:column;gap:5px;padding:10px}#tile .pgm{background:#39202b;border-color:#f36579}#tile .pvw{background:#143532;border-color:#54daba}.num{color:#acbed1;font-size:11px}#tile em{font:11px system-ui;color:#98abba}#tile b{font-weight:600}.wrap{flex-wrap:wrap}#cue{overflow-y:auto;max-height:490px;margin-top:12px;scrollbar-width:thin}#cue button{display:block;width:100%;text-align:left;border:0;border-radius:0;background:transparent;border-bottom:1px solid var(--line);padding:11px 7px}#cue button:hover,#cue button.sel{background:#1f3336}#cue button.sel{border-left:3px solid var(--mint)}#cue small{display:block;margin-bottom:4px}#log{max-height:185px;overflow:auto;font-size:12px;color:#b3c2d4}#log div{padding:8px 0;border-bottom:1px solid var(--line)}#proposal{background:#102e2c;border:1px solid #2e6054;padding:12px;border-radius:8px;margin-top:12px}#error{color:#ffb88a;margin:6px 0;white-space:pre-wrap}#examples button{font-size:12px;padding:5px 9px}#mic{touch-action:none;user-select:none}#mic.on{background:#ab3545}#task{color:var(--mint)}#note{padding:10px 0;color:#afc1ce;font-size:13px;white-space:pre-line}#status{color:#e8bd79}dialog{max-width:min(450px,95vw)}dialog::backdrop{background:#03070bd9}dialog p{margin:14px 0;color:#bbcadb}dialog input{width:100%}#brand{display:flex;align-items:center;gap:3px;height:32px}#brand i{background:var(--mint);width:4px;border-radius:4px;height:14px}#brand i:nth-child(2){height:28px}#brand i:nth-child(3){height:21px}[hidden]{display:none!important}@media(max-width:960px){main{grid-template-columns:1fr}#tile{grid-template-columns:repeat(3,1fr)}header{flex-wrap:wrap}time{display:none}}@media(max-width:580px){.row{flex-wrap:wrap}#msg{flex-basis:100%}.screens{gap:7px}.panel,article{padding:11px}#tile button{padding:7px}h1{font-size:17px}}
+</style>
+<header><div class="row"><div id="brand"><i></i><i></i><i></i><i></i></div><h1>声控导播</h1><badge id="mode">连接中</badge><small id="addr"></small></div><div class="row"><time id="clock"></time><button id="connect">连接 TC</button><button id="unlock" hidden>授权彩排</button><button class="red" id="stop">人工接管 · Esc</button></div></header>
+<main><div class="stack">
+<div class="between"><h2>主切换台 <small>　信号状态</small></h2><span id="status"></span></div>
+<div class="screens"><article style="--c:#ff6b80"><div class="between"><span class="mono">● PGM　播出</span><small id="pid"></small></div><strong id="pname">—</strong><div id="pdesc" class="sub"></div></article>
+<article style="--c:#59e0ba"><div class="between"><span class="mono">● PVW　预监</span><small id="vid"></small></div><strong id="vname">—</strong><div id="vdesc" class="sub"></div></article></div>
+<section class="panel"><div class="between"><h2>口令台</h2><small id="voice"></small></div>
+<div class="row" style="margin:13px 0"><input id="msg" placeholder="试试「上海记者准备」" maxlength="250" autocomplete="off"><button id="mic">按住讲话</button><button id="plan" class="go">解析口令</button></div>
+<div class="row wrap" id="examples"></div><div id="error" role="alert"></div>
+<div id="proposal" hidden><div class="between"><b id="desc"></b><span id="remain"></span></div><div class="row" style="margin-top:10px"><button id="confirm" class="go">确认执行</button><button id="cancel">取消</button></div></div>
+<div id="task"></div></section>
+<section class="panel"><div class="between"><h2>信号源 <small>　点选生成预监计划</small></h2><button id="take" class="red">切出预监　TAKE</button></div><div id="tile"></div><div class="sub" style="margin-top:12px" id="hint"></div></section>
+<section class="panel"><div class="between"><h2 id="current">选中条目</h2><button id="fill">带入口令</button></div><div id="note"></div><small>串联单仅作演练参考。条目选择不会自动改变设备状态。</small></section>
+</div><aside class="stack"><section class="panel"><div class="between"><h2>财经特别报道</h2><badge>90 MIN</badge></div><div id="cue"></div></section><section class="panel"><h2>操作记录</h2><div id="log"></div></section></aside></main>
+<dialog id="dlg"><h2>局域网连接</h2><p>输入 TC 所在的内网 IPv4 地址。请先打开对应会话。连接后仅获取主切换行和 Tally。</p><div class="row"><input id="host" placeholder="192.168.1.100"><input id="port" type="number" value="80" style="max-width:90px"></div><p>连接信息只保留到本次程序退出。</p><div class="row"><button id="link" class="go">只读连接</button><button id="sim">返回模拟台</button><button onclick="this.closest('dialog').close()">关闭</button></div></dialog>
+<dialog id="arm"><h2>开放彩排写入 · 120 秒</h2><p id="verify"></p><p>确认已使用隔离彩排工程，并核对 sources.json、自动播放、声音跟随、宏和转场设置。每次写入仍需手动确认。</p><input id="retype" placeholder="重新输入设备 IP"><div class="row" style="margin-top:16px"><button id="enable" class="red">允许预监与硬切</button><button onclick="this.closest('dialog').close()">取消</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), put=(k,x)=>$(k).textContent=x;
+let info,state,choice,req=0,drawn=0,oldMode='',locked=false,shownPlan='',version=0;
+async function api(path,value={}){
+ let r=await fetch('/'+path,{method:'POST',headers:{'X-Director':'TOKEN_HERE'},body:value instanceof ArrayBuffer?value:JSON.stringify(value)});let j=await r.json();if(!r.ok)throw Error(j.message||'控制服务连接失败');return j
+}
+function button(el,title,func){let b=document.createElement('button');b.textContent=title;b.onclick=func;$(el).append(b);return b}
+function fail(e){put('error',e.message||String(e))}
+async function action(op,opt={}){
+ const rev=state?.rev;if(op!='stop'&&locked)return;version++;
+ locked=true;put('error','');let n=++req;
+ try{let j=await api('action',{op,rev,...opt});if(n>=drawn){drawn=n;render(j)}}
+ catch(e){fail(e)}finally{locked=false}
+}
+function plan(s){version++;$('msg').value=s;action('plan',{text:s})}
+function render(s){
+ state=s;let sim=s.mode=='SIM',name=k=>info.sources[k]||k.toUpperCase()||'—';
+ put('mode',sim?'模拟演练':s.mode=='READ ONLY'?'只读':'彩排 '+s.armed+'s');put('addr',s.addr);$('unlock').hidden=sim||s.mode!='READ ONLY';$('unlock').disabled=!s.ready;
+ put('status',s.error||(s.busy?'等待回读':!s.ready?'读取中 / 转场未稳':sim?'模拟数据':'设备已连接'));
+ for(let [p,k] of [['p',s.pgm],['v',s.pvw]]){
+ let prev=$(p+'windows');if(prev)prev.remove();
+ if(sim&&k=='v1'&&s.layout.length){
+ let w=document.createElement('div');w.id=p+'windows';w.className='windows';
+ s.layout.forEach((v,i)=>{let d=document.createElement('div');d.textContent=(i?'右 · ':'左 · ')+name(v);
+ if(p=='p'&&s.gfx.includes(' | ')){let h=document.createElement('span');h.textContent=s.gfx.split(' | ')[i].split(' · ').pop();d.append(h)}w.append(d)});$(p+'desc').before(w)}
+ put(p+'id',k.toUpperCase());put(p+'name',name(k));put(p+'desc',sim?[(k=='v1'&&s.layout.length?'蓝版双视窗':'模拟信号'),p=='p'&&!s.gfx.includes(' | ')?s.gfx:'',p=='p'&&s.sound?'片声开启':''].filter(Boolean).join('　'):'主切换行 · 状态回读')}
+ if(oldMode!=s.mode){oldMode=s.mode;$('examples').replaceChildren();let a=['上海记者准备','切预监','现在播的谁'];if(sim)a.push('上标题一','下标题一','准备双窗左主持人右上海记者','双窗切稳两秒后上两边姓名条','等我手切小片一再推声上对应标题','上海声音降三分贝');for(let x of a)button('examples',x,()=>plan(x))}
+ for(let [k,t] of Object.entries(info.sources)){
+ let b=$('src'+k);b.className=k==s.pgm?'pgm':k==s.pvw?'pvw':'';b.disabled=s.busy||s.mode=='READ ONLY';
+ b.lastChild.textContent=sim?s.levels[k]+' dB':!s.lights[k]?'Tally 未知':s.lights[k][0]?'PGM 可见':s.lights[k][1]?'PVW 可见':'未亮灯'
+ }
+ put('hint',sim?'推子为模拟值。先准备，再确认，最后切出预监。':'信号名取自本机配置。真实设备仅开放预监和背景硬切。');
+ $('take').disabled=s.busy||!s.ready||s.mode=='READ ONLY';$('proposal').hidden=!s.plan;
+ if(s.plan){if(shownPlan!==s.plan.id){$('confirm').disabled=true}shownPlan=s.plan.id;put('desc',s.plan.name);put('remain',s.plan.left.toFixed(1)+' s');$('confirm').disabled=s.busy||!s.ready}
+ put('task',s.task?'联动 · '+name(s.task.target)+'  /  '+s.task.stage+(s.task.deadline<1e14?'  '+Math.max(0,s.task.deadline-s.now).toFixed(1)+' s':''):'');
+ if($('log').dataset.h!=s.history.join('|')){$('log').dataset.h=s.history.join('|');$('log').replaceChildren(...s.history.map(x=>{let d=document.createElement('div');d.textContent=x;return d}))}
+}
+async function poll(){
+ put('clock',new Date().toLocaleTimeString('zh-CN',{hour12:false}));let n=++req;
+ try{let j=await api('state');if(!locked&&n>drawn){drawn=n;render(j)}}catch{put('status','控制服务已断开');$('proposal').hidden=true}
+ setTimeout(poll,250)
+}
+function select(i){choice=info.cues[i];let c=choice;put('current',c[0]+'　'+c[5]);put('note',[c[6],c[7],'声音　'+c[8],'包装　'+c[9],'退出　'+c[10]].join('\n'));[...$('cue').children].forEach((b,k)=>b.classList.toggle('sel',i==k))}
+async function init(){
+ info=await api('init');put('voice',info.asr?'千问 ASR · 松开送识别':'文字模式 · 未设置千问密钥');$('mic').disabled=!info.asr;
+ for(let [k,t] of Object.entries(info.sources)){let b=button('tile','',()=>plan(k+'准备'));b.id='src'+k;for(let x of ['span','b','em'])b.append(document.createElement(x));b.firstChild.className='num';b.firstChild.textContent=k.toUpperCase();b.children[1].textContent=t}
+ info.cues.forEach((c,i)=>{let b=button('cue',c[5],()=>select(i)),e=document.createElement('small');e.textContent=c[0]+'　'+c[1]+'　'+c[4];b.prepend(e)});select(0);poll()
+}
+$('plan').onclick=()=>plan($('msg').value);$('msg').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)plan(e.target.value)};
+$('fill').onclick=()=>{version++;$('msg').value=choice[7];$('msg').focus()};
+$('confirm').onclick=()=>action('confirm',{id:shownPlan});$('cancel').onclick=()=>action('cancel');$('take').onclick=()=>plan('切预监');
+$('connect').onclick=()=>$('dlg').showModal();$('link').onclick=()=>{$('dlg').close();action('connect',{host:$('host').value.trim(),port:$('port').value})};
+$('sim').onclick=()=>{$('dlg').close();action('sim')};
+$('unlock').onclick=()=>{put('verify','当前设备 '+state.addr);$('retype').value='';$('arm').showModal()};
+$('enable').onclick=()=>{$('arm').close();action('arm',{host:$('retype').value.trim()})};
+let rec=null;
+function cleanup(r){if(r.stream)r.stream.getTracks().forEach(t=>t.stop());if(r.ctx)r.ctx.close();clearTimeout(r.timer);$('mic').classList.remove('on');put('mic','按住讲话')}
+async function begin(e){
+ if(rec||locked||state.plan){put('error','请先确认或取消当前计划');return}e.preventDefault();$('mic').setPointerCapture(e.pointerId);let r=rec={id:++version,pcm:[],rev:state.rev,epoch:state.epoch};
+ try{
+ r.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true}});
+ if(rec!==r){cleanup(r);return}
+ let ctx=r.ctx=new AudioContext({sampleRate:16000});await ctx.resume();if(rec!==r)return;
+ if(ctx.sampleRate!=16000)throw Error('浏览器不支持 16kHz 采样');
+ let src=ctx.createMediaStreamSource(r.stream),proc=ctx.createScriptProcessor(2048,1,1);
+ proc.onaudioprocess=e=>{if(rec===r)r.pcm.push(...e.inputBuffer.getChannelData(0))};src.connect(proc);proc.connect(ctx.destination);
+ $('mic').classList.add('on');put('mic','松开识别');r.timer=setTimeout(()=>end(false),14500)
+ }catch(e){if(rec===r){rec=null;cleanup(r);fail(e)}}
+}
+async function end(abort){
+ let r=rec;if(!r)return;rec=null;cleanup(r);if(abort||!r.pcm.length)return;
+ put('voice','千问识别中…');
+ try{let raw=Int16Array.from(r.pcm,x=>Math.max(-32768,Math.min(32767,x*32767)));
+ let j=await api('asr',raw.buffer);
+ if(version===r.id&&state.rev==r.rev&&state.epoch==r.epoch&&!state.plan){$('msg').value=j.text;plan(j.text)}else if(version===r.id){put('error','状态已变化，忽略本次转写')}
+ }catch(e){fail(e)}finally{put('voice','千问 ASR · 松开送识别')}
+}
+$('mic').onpointerdown=begin;$('mic').onpointerup=()=>end(false);$('mic').onpointercancel=()=>end(true);window.onblur=()=>end(true);
+$('stop').onclick=()=>{version++;end(true);action('stop')};document.addEventListener('keydown',e=>{if(e.key=='Escape')$('stop').click()});
+$('msg').oninput=()=>{version++};init().catch(fail)
+</script></html>

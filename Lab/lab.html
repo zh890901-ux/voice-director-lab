@@ -1,0 +1,820 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="lab-session" content="SESSION_TOKEN"><title>导播实验室 · Director Lab</title>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:#0b1017;color:#edf2f8;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;--muted:#9bacc0;--mint:#61e5c1;--line:#293443;--red:#ff7c8c}button,select,input,textarea{border:1px solid #344152;color:inherit;background:#1c2736;font:inherit;border-radius:7px;padding:9px 13px;min-width:0}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--mint);filter:brightness(1.12)}button:disabled{opacity:.42;cursor:not-allowed}select{padding:7px 10px}h1,h2,p{margin:0}h1{font-size:19px}h2{font-size:15px;letter-spacing:.4px}.row,header,.spread{display:flex;align-items:center;gap:10px}.spread,header{justify-content:space-between}.stack{display:flex;flex-direction:column;gap:14px;min-width:0}.wrap{flex-wrap:wrap}header{padding:15px 2.3vw;border-bottom:1px solid var(--line);background:#101720}.muted,small{color:var(--muted);font-size:12px}.mono,code,time{font:12px ui-monospace,Consolas,monospace;letter-spacing:.3px}code{color:#9abff6}main{display:grid;grid-template-columns:minmax(480px,1.4fr) minmax(345px,1fr) minmax(250px,.74fr);gap:15px;margin:17px auto;padding:0 2.3vw;max-width:1850px}.box{background:#131c27;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.mint{color:var(--mint)}.positive{background:var(--mint);color:#09281f;font-weight:700;border-color:var(--mint)}.warn{background:#38202a;color:var(--red);border-color:#71333f}.pill{font-size:12px;color:var(--mint);padding:4px 9px;background:#15342f;border-radius:6px}.bars{display:flex;align-items:center;gap:3px;height:30px}.bars i{width:4px;border-radius:2px;background:var(--mint);height:13px}.bars i:nth-child(2){height:27px}.bars i:nth-child(3){height:21px}.bars i:nth-child(4){height:9px}textarea{width:100%;margin:12px 0 6px;resize:vertical;min-height:86px;background:#0b131e;font-size:16px;outline-color:var(--mint)}#talk{touch-action:none;user-select:none;min-width:118px;background:#153c38;color:var(--mint);border-color:#27685f}#talk.hot{background:#863544;color:white}#meter{display:flex;align-items:center;gap:3px;height:27px;flex:1}#meter i{height:4px;flex:1;max-width:5px;background:#447069;border-radius:3px}#voice{font-size:12px;color:var(--muted);margin:9px 0 0}#steps{max-height:368px;overflow:auto;margin:12px 0}#steps div{display:grid;grid-template-columns:26px 1fr;align-items:start;padding:9px 0;border-bottom:1px solid var(--line);gap:9px}#steps span{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#203445;color:#7ce2ce;font:12px monospace}#steps code{display:block;margin:0 0 4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:220px;overflow:auto}summary{color:var(--muted);cursor:pointer}#error,#reason{color:#ffc281}#examples{gap:6px;margin-top:12px}#examples button{font-size:12px;padding:5px 9px}#steps:empty{display:none}#commit{flex:1}.screen{background:#0b121d;border-radius:9px;border:1px solid #364455;border-top:3px solid var(--accent);overflow:hidden}.screen>.spread{padding:8px 12px;color:var(--accent);font-weight:bold}.image{margin:0 10px 10px;min-height:118px;border-radius:6px;display:flex;align-items:stretch;justify-content:center;gap:6px;background:radial-gradient(ellipse at 80% 10%,#23435b,transparent 70%),linear-gradient(120deg,#121e31,#163958);padding:10px;position:relative;overflow:hidden;flex-direction:column}.scene{display:flex;gap:6px;min-height:80px;flex:1}.pane{background:linear-gradient(135deg,#3b5c76,#173249);display:flex;flex:1;min-width:0;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:8px 3px;border-radius:5px;position:relative;overflow:hidden}.pane b{font-size:17px;text-align:center}.pane small{color:#c2d7e6}.quad{display:grid;grid-template-columns:1fr 1fr}.quad .pane b{font-size:14px}.tag{background:#d6ebff;color:#0b304f;padding:2px 12px;border-radius:3px;font-size:12px}.art{width:38px;height:35px;position:relative;opacity:.65}.art:before,.art:after{position:absolute;content:"";background:#a3cce1;left:11px;width:16px;height:16px;border-radius:50%}.art:after{left:1px;bottom:0;width:36px;height:16px;border-radius:24px 24px 4px 4px}.key .pane{background:linear-gradient(100deg,#245e67,#13505855)}.key .art:before,.key .art:after{background:#9bf8d2}.ticker{background:#e5f5ff;color:#112f45;padding:3px 8px;font-size:13px;font-weight:bold}.route{background:#0e1621;padding:10px 12px;border-radius:8px;margin-top:7px;font-size:13px}#routes:empty:after{content:'选择多 M/E 示例，执行后显示信号路径';color:var(--muted);font-size:12px}#routes{margin-top:9px}.list{max-height:450px;overflow:auto;margin-top:8px}.list button{display:block;border-radius:0;text-align:left;border:0;border-bottom:1px solid var(--line);width:100%;background:transparent;padding:10px 4px;font-size:13px}.list button:hover{background:#1e3040}.list small{display:block;margin-bottom:4px}.seg{display:flex;gap:4px;padding:4px;border-radius:9px;background:#0a131f;margin:10px 0}.seg button{border:0;background:transparent;flex:1;padding:5px;color:var(--muted);font-size:13px}.seg .active{background:#263b48;color:var(--mint)}#filter,#search{width:100%;margin-top:5px;font-size:13px}#history{max-height:190px;overflow:auto;color:var(--muted);font-size:12px;line-height:2}#history div{border-bottom:1px solid var(--line);padding:5px 0}#phrase{color:#d4dfea;font-size:14px;margin:10px 0}#audio{font-size:12px;color:#c5d2e0;margin-top:6px;overflow-wrap:anywhere}#jobs{color:var(--mint);font-size:13px}#take{width:100%}#evidence{color:#ffce8a;margin-top:5px;font-size:12px}#stop{white-space:nowrap}*{scrollbar-width:thin;scrollbar-color:#354658 transparent}[hidden]{display:none!important}@media(max-width:1130px){main{grid-template-columns:1.25fr 1fr}aside{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr}.list{max-height:235px}}@media(max-width:760px){main{display:flex;flex-direction:column}header,.row,.spread{flex-wrap:wrap}aside{display:flex!important}.box{padding:12px}time{display:none}}
+#talk{font-size:17px;padding:13px 24px;background:#66ebc7;color:#09251e;font-weight:700}#talk.hot{color:white;background:#a22d47}#cloud,#heard,#matchStatus,#error{margin-top:6px;font-size:13px;overflow-wrap:anywhere}#cloud{color:#a8c9ff}#steps{max-height:230px}#steps div{padding:6px 0}#input{min-height:65px;margin:9px 0}#connection{font-size:12px}details.settings{margin-top:12px;border-top:1px solid var(--line);padding-top:9px}details.settings .row{margin-top:8px}summary{font-size:13px}#apiKey{flex:1}#examples{margin-top:7px}#timings{color:#97b6db}#steps code{display:inline;margin-right:8px}#steps p p{display:inline}#voice{min-height:19px}#clips:empty{display:none}
+#talk{width:100%;font-size:21px;letter-spacing:1px;min-height:66px;border-radius:12px;touch-action:none}
+#meter{justify-content:center;height:24px}#meter i{max-width:7px}#voice{text-align:center;margin:0 0 10px}
+#input{min-height:65px;margin:0;flex:1;font-size:17px}#analyze{align-self:stretch}
+#cloud:empty,#heard:empty,#error:empty,#matchStatus:empty{display:none}
+summary{font-size:14px}#settings summary{color:var(--muted)}
+main{grid-template-columns:minmax(420px,1.35fr) minmax(340px,1fr)}
+aside.stack{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:840px){main{display:flex;flex-direction:column}aside.stack{display:flex!important}}
+</style>
+<header><div class="row"><div class="bars"><i></i><i></i><i></i><i></i></div><h1>导播实验室</h1><span class="pill" id="modeLabel">SIM · 仅模拟</span><small>Director Lab　1.2</small></div><div class="row"><time id="clock"></time><select id="profile" title="切换机型并重置演练"><option>TC1</option><option>2 Elite</option><option>Mini X / 4K</option><option>Mini Go</option></select><button id="reset">重置</button><button class="warn" id="stop">人工接管 · Esc</button></div></header>
+<main><div class="stack">
+<section class="box">
+<div class="spread"><h2>导播口令</h2><span id="routeWarning" role="alert"></span><span id="connection" class="mint">连接中</span></div>
+<div id="meter"></div>
+<button id="talk" disabled>按住讲话</button>
+<div class="row"><button id="browserSpeech">浏览器听写</button><button id="wavSpeech">千问录音转写</button></div>
+<p id="voice" role="status">正在连接麦克风服务…</p>
+<div class="row"><textarea id="input" rows="2" placeholder="识别文字会显示在这里，也可以直接打字"></textarea><button id="analyze">解析 ↵</button></div>
+<div id="renameBox" hidden><p id="renameInfo"></p><button id="renameSend">确认写入真机</button> <button id="renameCancel">取消改名</button></div>
+<details id="studioBox"><summary>彩排测试图 · 12 路 / ME1–3 本地合成</summary><p>说「把 ME3 改成另一个双视窗」「ME2 三视窗模板，左主持人中上海记者右深圳记者」「ME3 撤人名条」。只更新本机测试图及运行中的 NDI 合成流，不改 TC 原生效果。</p><button id="findTest">在 TC2 查找测试源</button><select id="indexBase"><option value="">请核实 INPUT1 的设备索引</option><option value="0">INPUT1 索引为 0</option><option value="1">INPUT1 索引为 1</option></select><p>真机选源口令「输入二换成测试图三」会更换视频路由。请先核实索引，不确定时不要选择。</p><div class="row wrap" id="cards"></div><img id="studioPic" style="width:100%" alt="本地测试图"><p id="studioStatus"></p></details>
+<p id="error" role="alert"></p><div id="bindNow" hidden><span id="bindInfo"></span> <select id="chooseOrder"></select> <button id="retryWindow">登记并准备原口令</button></div><p id="heard"></p><small id="timings"></small>
+<details class="settings"><summary>节目信息表 · 双窗模板与信号　<span id="programHint"></span></summary>
+<p class="muted">演练映射。上海嘉宾暂用 S（上海记者），如嘉宾另有线路，请在下表修改。别名用于预监和双窗。真机默认按名称匹配。角色选 CAM 跟随机位改名，选 INPUT 或 DDR 固定通道。重名时暂停该叫法。播放器一至四对应 DDR1 至 DDR4，选源不会启动播放。</p>
+<div class="row wrap"><select id="profileList" aria-label="已存节目"></select><button id="loadProfile">加载节目</button><button id="newProfile">新建空表</button></div>
+<small>使用新节目名保存为独立方案，同名保存更新当前节目。切换节目将清空待执行任务及真机授权。</small>
+<label>节目名称 <input id="showTitle" maxlength="60" style="width:75%"></label>
+<div class="row wrap"><label>默认双窗 <select id="preferred"><option value="M1">ME1</option><option value="M2">ME2</option><option value="M3">ME3</option><option value="M4">ME4</option><option value="M5">ME5</option><option value="M6">ME6</option><option value="M7">ME7</option><option value="M8">ME8</option></select></label>
+<label>底板 <select id="backdrop"><option>蓝版</option><option>红版</option><option>金融街</option><option>夜景</option><option>财经演播室</option></select></label></div>
+<small>口令指定优先，其次沿用已确认且可用的双窗，再选默认和备用。已有模板保留底板。</small>
+<details id="assignPanel" open><summary>逐通道信号分配表</summary>
+<small>真机列为长名 / 短名。节目叫法仅在本档生效。用「输入一长名改为上海记者」单独写入设备。灰色未回读通道只可预填。</small>
+<div class="row wrap"><input id="channelFilter" placeholder="筛选编号、名称或备注"><button id="importLabels">用真机名补空白</button></div>
+<div style="overflow:auto;max-height:330px"><table style="min-width:640px;text-align:left"><thead><tr><th>通道</th><th>真机</th><th>节目叫法</th><th>其他别名</th><th>内容 / 包装备注</th></tr></thead><tbody id="allocRows"></tbody></table></div></details>
+<details><summary>角色、素材与固定叫法</summary><div style="max-height:320px;overflow:auto"><table style="width:100%;text-align:left"><thead><tr><th>信号 / 人名条</th><th>附加叫法（逗号分隔）</th><th>真机绑定</th></tr></thead><tbody id="signalRows"></tbody></table></div></details>
+<button class="positive" id="saveShow">保存节目信息</button> <span id="savedShow"></span>
+<p id="titleCatalog"></p><h3>当前串联单</h3><p id="activeCue"></p><small>下表按节目表展示，不自动执行。切换环节可说“流程跳到第5条”。</small>
+<div style="overflow:auto;max-height:245px"><table style="text-align:left"><thead><tr><th>环节</th><th>画面</th><th>声源</th><th>包装</th></tr></thead><tbody id="cueRows"></tbody></table></div>
+</details>
+<details id="settings"  class="settings"><summary>语音设置　<span id="configured"></span></summary>
+<p class="muted"><span id="modelInfo">连接语音服务中</span>。真机按完整终稿匹配。保存密钥时不会发起网络验证；密钥只保存在本次服务运行期间，重启后需重新填写。</p>
+<div class="row wrap"><select id="region"><option value="cn">北京地域</option><option value="intl">新加坡地域</option></select>
+<input type="password" id="apiKey" autocomplete="off" placeholder="百炼 API Key"></div>
+<div class="row wrap"><button class="positive" id="saveKey">保存并启用</button><button id="clearKey">清除密钥</button></div><p id="keyNotice" role="status" style="color:#ffce8a"></p></details>
+</section>
+<section id="simPlan" class="box"><div class="spread"><h2>动作预览</h2><span id="result" class="pill">等待口令</span></div><p id="matchStatus" class="mint"></p><p id="cloud"></p><p id="phrase"></p><div id="reason"></div><div id="steps"></div>
+<div class="row"><button id="commit" disabled class="positive">确认执行</button></div><details style="margin-top:12px"><summary>指令详情</summary><button id="copy">复制结果</button><pre id="json"></pre></details></section>
+<details class="box"><summary>试讲评分与示例</summary><div class="spread"><button id="firstCue">测一号机准备</button></div>
+<input id="reference" style="width:100%;margin:9px 0" placeholder="标准口令，仅用于评分，留空自由试讲">
+<small id="accuracy">填标准口令后开始统计，留空自由试讲</small><div class="row wrap" id="examples"></div></details>
+<details class="box"><summary>录音与历史记录</summary><div class="spread"><button id="export">导出记录</button></div><small>按住讲话时录音，松开后存入当前浏览器。清除站点数据会删除录音。重要样本请下载 WAV。</small><h2>录音回放与复测</h2><small id="saved">正在打开录音库</small><div id="clips" style="max-height:300px;overflow:auto"></div><small>本页解析记录</small><div id="mine" class="list" style="max-height:150px"></div></details></div>
+<div class="stack">
+<section id="tcpanel" class="box" hidden>
+<div class="spread"><h2>TC2 · 局域网</h2><span id="tcMode" class="mint"></span></div>
+<div class="row wrap"><input id="tcHost" value="10.80.39.209" placeholder="TC2 的 IPv4 地址" aria-label="TC2 IP" style="flex:1">
+<input id="tcPort" value="80" aria-label="端口" style="width:70px"><button id="tcLink">只读连接</button></div>
+<div id="tcLive" hidden>
+<a id="tcManual" target="_blank" rel="noopener">本机完整命令目录 ↗</a><h3 id="tcRows"></h3>
+<div class="row wrap" style="margin:4px 0 2px"><label><input type="checkbox" id="freeMode"> <b>彩排直控</b>（明确口令直接切出、修改 PGM 与在播 ME，不再逐条确认）</label></div><p id="freeNote" style="color:#ffce8a;margin:0 0 6px"></p>
+<div class="row wrap"><span>ME 模式</span><select id="meModeTarget" aria-label="目标 ME"><option value="v1">ME1</option><option value="v2">ME2</option><option value="v3">ME3</option><option value="v4">ME4</option><option value="v5">ME5</option><option value="v6">ME6</option><option value="v7">ME7</option><option value="v8">ME8</option></select><select id="meModeValue" aria-label="模式"><option value="effect">Effect · 多窗口合成</option><option value="mix">Mix · 切换模式</option></select><button id="meModeSet">切换并回读</button><button id="meTemplateSet">按 PNG 重建 ME1–3 多窗</button></div><div class="row wrap"><span id="tcNames" class="mint"></span><button id="tcSync">同步名称</button></div>
+<details id="tcSignals"><summary>真机信号表 · 通道编号与机位叫法</summary>
+<small>机位名称来自 TC2，改名后点“同步名称”。下表列出软件支持的编号，未命名的输入请说“输入几”。</small>
+<div style="max-height:255px;overflow:auto"><table style="width:100%;text-align:left"><thead><tr><th>通道</th><th>可说的名称</th><th>主行</th></tr></thead><tbody id="tcSignalRows"></tbody></table></div>
+<p id="tcConflicts"></p><details><summary>ME、播放器与包装回读</summary><small id="tcDetails"></small></details><small>按层改源示例「准备 ME2 的 A 通道换摄像机一，B 通道换 DDR1」。只改指定层，不切主画面。</small>
+</details><p id="tcTally"></p><p id="tcError" style="color:#ffbc92"></p>
+<details><summary>真机双窗 · <span id="windowList">未登记</span></summary>
+<p>在 TC 上加载双窗，核对左右层后登记。本次连接有效。同一效果槽换了模板也要重新登记。背景沿用原设置。</p>
+<div class="row wrap"><select id="windowME"><option value="v1">ME1</option><option value="v2">ME2</option><option value="v3">ME3</option><option value="v4">ME4</option><option value="v5">ME5</option><option value="v6">ME6</option><option value="v7">ME7</option><option value="v8">ME8</option></select>
+<select id="windowOrder"><option value="ab">左 A · 右 B</option><option value="ba">左 B · 右 A</option><option value="ac">左 A · 右 C</option><option value="ad">左 A · 右 D</option><option value="bc">左 B · 右 C</option><option value="bd">左 B · 右 D</option><option value="ca">左 C · 右 A</option><option value="cb">左 C · 右 B</option><option value="cd">左 C · 右 D</option><option value="da">左 D · 右 A</option><option value="db">左 D · 右 B</option><option value="dc">左 D · 右 C</option><option value="">解除登记</option></select><button id="bindWindows">登记窗位</button></div>
+<p>试说「ME1准备，左边一号机，右边DDR1」。说「双视窗准备，左一号机右DDR1」可自动选空闲模板。只改登记的两层和预监。可说“右窗换成 DDR2”或“左右对调”。</p></details>
+<div class="row wrap"><select id="tcScope"><option value="pvw">仅预监</option><option value="both">彩排 · 含主输出硬切</option></select>
+<button id="tcResume" hidden>恢复预监直送</button><button id="tcArm">授权 120 秒</button><button id="tcLock">立即锁定</button><button id="tcExit">断开</button></div>
+<p>按通道改源可直接说「ME2 的 A 通道改成 DDR1，B 通道改成摄像机1」，无需登记左右窗。按住讲话或输入「ME1准备」「直接切北京嘉宾」「切预监」即可；ME1–3 模板已就绪时，ME 本身就是可预监/切出的信号，不需要再补左右窗。仅语音终稿和手动输入可直送预监。切出仍需确认；开启<b>彩排直控</b>后，「切预监」「切一号机」「ME1直接切出」「ME1切换到Effect模式」「ME1的A通道换成主持人」等明确口令会直接执行并回读，不再逐条确认（仅限测试彩排）。Esc 或立即锁定会关闭直控。</p>
+<button id="tcRound" disabled>彩排 · 切出并恢复</button>
+<pre id="tcReport" style="white-space:pre-wrap"></pre>
+<p class="mint" id="tcHint"></p>
+<button id="tcSend" class="positive" disabled>确认发送至 TC2</button><p id="tcLog"></p>
+</div></section>
+<div id="simRack" class="stack"><div class="spread"><h2>模拟切换台</h2><small>仅示意 · 不连接 TC</small></div>
+<div class="screen" style="--accent:#ff8190"><div class="spread"><span>● PGM　播出</span><span class="mono" id="on"></span></div><div class="image" id="pgm"></div></div>
+<div class="screen" style="--accent:#5ce1bc"><div class="spread"><span>● PVW　预监</span><span class="mono" id="next"></span></div><div class="image" id="pvw"></div></div>
+<button class="warn" id="take">手动切出预监　TAKE</button><div id="jobs"></div>
+<section class="box"><div class="spread"><h2>M/E 信号路径</h2><small id="mecount"></small></div><div id="routes"></div><div id="evidence"></div></section>
+<section class="box"><h2>声音与返送</h2><div id="audio"></div></section></div></div>
+<aside class="stack"><details class="box"><summary>口令库与串联单</summary><div class="spread"><span class="pill" id="score">1000</span></div><div class="seg"><button class="active" id="bank">口令库</button><button id="run">串联单</button></div><input id="search" placeholder="搜索信号、动作或人物"><select id="filter"><option value="">全部场景</option></select><div class="list" id="list"></div><p id="info" class="muted"></p></details>
+<details class="box"><summary>执行记录</summary><div id="history"></div></details></aside></main>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).textContent=v,el=(tag,t='',cl='')=>{let e=document.createElement(tag);e.textContent=t;e.className=cl;return e};
+let data,last,mode='bank',records=[],seq=0,shown=0,prev='',lastPlan='',rev=0,recording=null,busy=false;
+let offline=false,session=document.querySelector('meta[name="lab-session"]').content;
+let recovery=null;
+function disconnected(){
+ if(!offline){
+  invalidate();rev++;offline=true;
+  $('commit').disabled=$('take').disabled=$('talk').disabled=true;
+  $('apiKey').value='';
+  put('configured','服务离线');
+  put('voice','连接恢复后请重新试讲');
+ }
+ put('connection','服务离线 · 请双击启动器，页面会自动重连')
+}
+async function reconnect(){
+ const html=await fetch('/',{cache:'no-store',signal:AbortSignal.timeout(3500)});
+ const tag=(await html.text()).match(/<meta name="lab-session" content="([a-zA-Z0-9_-]+)">/);
+ if(!tag||session===tag[1])throw Error('无法恢复会话，请刷新页面');
+ session=tag[1];
+ put('keyNotice','服务已重启。若密钥未从环境变量载入，请重新填写并保存。');
+ ownPlan=false;put('matchStatus','已重新连接，请重新解析。旧操作不会重放');$('steps').replaceChildren();put('phrase','');put('reason','');put('result','等待口令');put('json','');
+ put('timings','');put('heard','');
+ lastPlan='';prev='';last=null;
+}
+
+async function api(p,b={},limit=2000){
+ let r;
+ try{r=await fetch('/'+p,{method:'POST',headers:{'X-Lab':session},body:b instanceof ArrayBuffer?b:JSON.stringify(b),signal:AbortSignal.timeout((p==='suggest'||p==='tc-hint')?limit:p==='config'?26000:22000)})}catch(err){
+ if(err.name==='TimeoutError')throw Error('请求超时，已停止等待');
+ disconnected();throw Error('本机服务暂时不可用，等待重连')
+ }
+ if(r.status===403){
+  disconnected();
+  if(p==='agent'&&b.op==='view'){
+   if(!recovery)recovery=reconnect().finally(()=>{recovery=null});
+   await recovery;
+  }
+  throw Error('会话变更，等待重连')
+ }
+ put('connection','● 本机服务在线');if(offline){offline=false;put('error','');if(data)data.revision=-1}
+ let j=await r.json();if(!r.ok)throw Error(j.error||'连接失败');return j}
+const name=k=>data.names[k]||k;
+function errors(e){put('error',e.message||e)}
+function showScene(id,k,s){
+ let o=$(id),me=s.me[k],parts=me?Object.entries(me.slots):[['',k]],box=el('div','','scene'+(parts.length===4?' quad':''));o.replaceChildren();o.classList.toggle('key',!!me?.key);
+ if(me)o.append(el('small',me.kind+' · '+me.bg+'　'+(me.key?'LiveMatte 预置':'')));
+ for(let [p,v] of parts){let card=el('div','','pane');if(p)card.append(el('small',p));if(['H','S','K','B','E','T','G'].includes(v))card.append(el('div','','art'));card.append(el('b',name(v)));if(s.me[v])card.append(el('small',s.me[v].bg+' · '+Object.values(s.me[v].slots).map(name).join('/')+(s.me[v].overlay?' · '+s.me[v].overlay:'')));if(me?.names?.[p])card.append(el('div',me.names[p],'tag'));box.append(card)}
+ o.append(box);if(me?.overlay)o.append(el('div',me.overlay,'ticker'));if(id=='pgm')for(let t of Object.values(s.gfx))o.append(el('div',t,'ticker'))
+}
+let ownPlan=false,approved='';
+let renameDraft=null;
+function closeRename(){renameDraft=null;$('renameBox').hidden=true}
+function showRename(t,real){
+ renameDraft={...t,real,original:$('input').value.trim()};
+ put('renameInfo',(real?'真机 · ':'仅更新节目表草稿 · ')+t.channel.toUpperCase()+' '+(t.field==='long_name'?'长名':'短名')+' '+(t.old||'空')+' → '+t.value+(real?' · 30 秒内确认':''));
+ put('renameSend',real?'确认写入真机':'填入节目表');$('renameBox').hidden=false
+}
+$('renameCancel').onclick=closeRename;
+$('renameSend').onclick=async()=>{
+ const t=renameDraft;closeRename();
+ if(!t||t.original!==$('input').value.trim()||linked()!==t.real)return put('error','状态已变化，请重新发令');
+ if(t.real)return tcCall('renameApply',{id:t.id});
+ const row=alloc.get(t.channel);row.name.value=t.value;
+ $('assignPanel').closest('.settings').open=true;$('assignPanel').open=true;$('channelFilter').value=t.channel;filterRows();
+ put('savedShow','仅填入草稿，点击保存节目信息后生效')
+};
+function invalidate(){
+ $('bindNow').hidden=true;
+ closeRename();
+ dropTicket();
+ approved='';$('commit').disabled=true;
+ put('cloud','');
+}
+function eligible(j){
+ return !!j?.token&&j.token===approved&&!busy&&!recording&&$('input').value.trim()===j.plan?.text
+}
+function showConfig(j){
+ put('modelInfo',j.asrModel ? j.asrModel+' · 即时热词已关闭' : '旧服务，请重新双击启动语音导播');
+ if(j.revision!==data.revision)invalidate();
+ Object.assign(data,{qwen:j.qwen,region:j.region,revision:j.revision,layerControl:j.layerControl});
+ put('configured',j.qwen?'已填写 · '+(j.region==='intl'?'新加坡':'北京')+' · 调用时反馈结果':'未填写');
+ $('clearKey').disabled=!j.qwen;
+ put('saveKey',j.qwen?'保存新密钥':'保存并启用');
+ $('apiKey').placeholder=j.qwen?'输入新密钥以替换':'百炼 API Key'
+}
+function render(j){
+ if(j.revision!==undefined&&!$('saveKey').disabled&&j.revision!==data.revision)showConfig(j);
+
+ last=j;let s=j.state,p=j.plan,a=s.jobs[0];
+ $('commit').disabled=!eligible(j);$('take').disabled=!!j.token||s.pgm==s.pvw;
+ $('talk').disabled=!recording&&(busy||!j.qwen);
+ if(!recording&&!busy)put('voice',!j.qwen?'请先填写百炼 API Key':linked()?(device.quick||device.armed?'TC2 · 准备直送预监，切出需确认':'TC2 · 只读，未发送'):j.qwen?'千问实时 · 短句准备自动送模拟预监':'请先填写百炼 API Key');
+ put('jobs',a?'联动 · '+name(a.k)+'　'+a.phase+' '+(a.due===null?'随片退出':Math.max(0,(a.due??a.expires)-j.now).toFixed(1)+' 秒'):'');
+ let hash=JSON.stringify(s);if(prev!==hash){
+ if(s.program){
+  put('programHint','默认 ME'+s.program.me.slice(1)+' · C'+String(s.cue).padStart(2,'0'));
+  const c=data.cues[s.cue-1];put('activeCue',[c[0],c[5],c[6],c[8],c[9]].join(' · '));
+ }
+ prev=hash;$('profile').value=s.profile;put('on',name(s.pgm));put('next',name(s.pvw));showScene('pgm',s.pgm,s);showScene('pvw',s.pvw,s);
+ put('mecount',Object.keys(s.me).length+' / '+({'TC1':4,'2 Elite':8,'Mini Go':2,'Mini X / 4K':4}[s.profile]));
+ $('routes').replaceChildren(...Object.entries(s.me).map(([k,v])=>el('div',name(k)+' · '+v.bg+(v.overlay?' + '+v.overlay:'')+'　'+Object.entries(v.slots).map(([pos,x])=>pos+' ← '+name(x)).join(' / '),'route')));
+ let vals=Object.entries(s.db).filter(([k,v])=>v!=-12||['H','S','K','MASTER'].includes(k)||s.mute[k]===false);
+ $('audio').replaceChildren(...vals.map(([k,v])=>el('div',name(k)+'　'+v+' dB　'+(s.mute[k]?'静音':'开启'),'route')),...Object.entries(s.sends).map(([k,v])=>el('div',k+'　'+(v.enabled?v.db+' dB':'断开'),'route')),el('div','响度 · '+s.policy+'　单听 · '+(s.monitor?name(s.monitor):'无')+'　片声跟随 · '+(s.follow?name(s.follow):'无'),'route'))
+ }
+ $('history').replaceChildren(...j.logs.map(x=>el('div',x)));
+ if(!ownPlan||recording)return;let ps=JSON.stringify(p)+j.token;if(ps==lastPlan)return;lastPlan=ps;
+ put('phrase',p?.text||'试说「二号机准备」');put('reason',p?.reason||'');put('result',p?(p.ok?p.steps.length+' 步 · '+(j.token?'待确认':'已执行或失效'):'拦截 · 未执行'):'等待口令');
+ put('json',p?JSON.stringify(p,null,2):'');$('steps').replaceChildren();
+ (p?.steps||[]).forEach((step,i)=>{let d=el('div'),b=el('p');b.append(el('code',step.op),el('p',step.desc));d.append(el('span',i+1),b);$('steps').append(d)})
+}
+function cueHint(raw){
+ const t=raw.normalize('NFKC').replaceAll('號','号').replaceAll('機','机').replaceAll('準','准').replaceAll('備','备').replace(/[\s，。,.！!]/g,'');
+ if(t.length>256)return '';
+ const m=t.match(/^(([一二三四五六123456]号)的?(?:机|基|鸡|姬|几)(?:准备|准没|准背|准被|准煤))$/);
+ if(!m)return '';
+ const n=m[2][0];
+ return (n==='你'?'一':'123456'.includes(n)?'一二三四五六'[Number(n)-1]:n)+'号机准备'
+}
+const cleanScore=t=>t.normalize('NFKC').replace(/[\s，。,.！!]/g,'').replace(/([1-6])号机/g,(_,n)=>'一二三四五六'[n-1]+'号机');
+const trials=[];
+function scoreView(){
+ const target=cleanScore($('reference').value);
+ if(!target)return put('accuracy','填标准口令后开始统计，留空自由试讲');
+ const rows=trials.filter(x=>x.target===target);
+ const pct=k=>rows.length?(100*rows.filter(x=>x[k]).length/rows.length).toFixed(1)+'%':'—';
+ put('accuracy','本页 '+rows.length+' 次 · 原文整句准确率 '+pct('raw')+' · 纠错后 '+pct('fixed')+' · 无文本 '+rows.filter(x=>!x.text).length+' 次')
+}
+$('reference').oninput=scoreView;
+$('firstCue').onclick=()=>{$('reference').value='一号机准备';scoreView()};
+function score(r,text,fixed){
+ if(!r.target||r.scored)return;
+ r.scored=true;
+ const item={target:r.target,text,raw:cleanScore(text)===r.target,fixed:cleanScore(fixed)===r.target};
+ trials.push(item);scoreView();
+ if(r.clip){r.clip.score=item;r.describe();storeClip(r.clip).catch(saveError)}
+}
+function speechPlan(r,raw,ms){
+ if(!raw.trim())throw Error('没有识别到文字');
+
+ noteClip(r,ms+" ms · "+raw);
+ const hint=cueHint(raw);
+ const repeat=/(.{4,24})\1\1/u.test(raw.replace(/[\s，。,.]/g,''));
+ const normalized=raw.replaceAll('號','号').replaceAll('機','机').replaceAll('準','准').replaceAll('備','备').replaceAll('預','预').replaceAll('監','监');
+ const corrected=repeat?'':hint&&hint!==raw.trim()&&!(linked()&&cleanScore(hint)===cleanScore(raw))?hint:normalized!==raw?normalized:'';
+ score(r,raw,corrected||raw);
+ const label=r.wav?'千问录音转写':'千问实时 · '+r.model;
+ put('timings','按下至首帧 '+r.first+' ms · 松开至终稿 '+ms+' ms');
+ $('input').value=corrected||raw;
+ put('heard',label+' · '+(repeat?'重复异常，请重说 · ':corrected?'推测为「'+corrected+'」，请核对机位 · ':'')+'原文 '+raw.slice(0,70));
+ return act('parse',corrected||raw,ms,{engine:'qwen',label,raw,corrected,repeat,target:r.target})
+}
+let device=null,tcTicket='',tcText='',tcSeq=0;
+const linked=()=>!!device?.addr;
+function dropTicket(){tcTicket='';$('tcSend').disabled=true}
+let lastSignals='';
+function renderSignals(j){
+ if(j.catalog){
+  const {signals,conflicts,readback,unresolved}=j.catalog;
+  const stamp=JSON.stringify([signals,conflicts,readback,unresolved,j.ready,j.pgm,j.pvw]);
+  if(stamp===lastSignals)return;
+  lastSignals=stamp;
+  const rows=signals.map(r=>{
+   const tr=el('tr'),id=r.id;
+   const words=[...new Set([...r.labels,...r.words])].filter(Boolean);
+   tr.append(el('td',id.toUpperCase()),el('td',words.join(' / ')),el('td',[r.observed?'已回读':'未读到名称',j.pgm===id?'PGM':'',j.pvw===id?'PVW':''].filter(Boolean).join(' · ')));
+   return tr
+  });
+  $('tcSignalRows').replaceChildren(...rows);
+  put('tcConflicts',Object.entries(unresolved||{}).map(([w,id])=>w+' 待同步 '+id).join(' · ')+' '+Object.entries(conflicts).map(([w,ids])=>w+' 重名 → '+ids.join(' / ')).join(' · '));
+  put('tcDetails',Object.entries(readback).map(([k,v])=>k.replace(/^v([1-8])_/,'ME$1 ').replace('_row_named_input',' 层').replace('set_mix_effect_bin_index','效果槽').replace('toggle_mix_effect_mode','效果模式')+' → '+v).join(' · ')||'未读到层、播放或包装状态');
+  return
+ }
+ const cams=j.ready&&!j.syncError?j.camMap||{}:{};
+ const stamp=JSON.stringify([cams,j.ready,j.pgm,j.pvw]);
+ if(lastSignals===stamp)return;
+ lastSignals=stamp;
+ const rows=[];
+ for(const [prefix,count,label] of [['input',16,'输入'],['ddr',4,'播放器'],['v',8,'ME']]){
+  for(let n=1;n<=count;n++){
+   const id=prefix+n,words=[label+n];
+   for(const [cam,ids] of Object.entries(cams)){
+    if(ids.includes(id))words.push(ids.length===1?'CAM'+cam+' / 摄像机'+cam+' / '+cam+'号机':'CAM'+cam+' 重名，请按编号');
+   }
+   const tr=el('tr','');
+   tr.append(el('td',id.toUpperCase()),el('td',words.join(' · ')),el('td',j.ready?[j.pgm===id?'PGM':'',j.pvw===id?'PVW':''].filter(Boolean).join(' / '):'—'));
+   rows.push(tr)
+  }
+ }
+ $('tcSignalRows').replaceChildren(...rows)
+}
+function offerBinding(me,text){
+ const box=$('bindNow'),select=$('chooseOrder'),version=rev,epoch=device.epoch,serial=device.rev,end=performance.now()+30000;
+ select.innerHTML=$('windowOrder').innerHTML;
+ select.remove(select.length-1);
+ select.selectedIndex=-1;
+ put('bindInfo','ME'+me.slice(1)+' · 确认 TC 已加载双窗后选择左右层');
+ box.hidden=false;
+ $('retryWindow').onclick=async()=>{
+  if(!select.value)return put('error','请先选择左右层');
+  box.hidden=true;
+  const valid=()=>version===rev&&epoch===device?.epoch&&device.ready&&performance.now()<end&&$('input').value.trim()===text;
+  if(!valid()||serial!==device.rev)return put('error','口令或台面已变化，请重新发令');
+  const order=select.value;
+  const result=await tcCall('windows',{me,order});
+  if(result?.windows?.[me]?.[1]===order&&valid()&&result.rev===device.rev)await act('parse',text,0,false,true)
+ }
+}
+async function tcCall(op,extra={}){
+ if(op!=='view')$('bindNow').hidden=true;
+ const n=++tcSeq,requestRev=rev,sourceEpoch=device?.epoch,sourceRev=device?.rev;
+ if(op!=='view'){dropTicket();put('tcHint','');put('error','')}
+ try{
+  const j=await api('tc',{op,host:$('tcHost').value.trim(),port:$('tcPort').value,rev:device?.rev,epoch:device?.epoch,...extra});
+  if(n!==tcSeq&&op==='view')return;
+  if(j.quick===undefined&&device&&j.addr===device.addr){j.quick=device.quick;j.camMap=device.camMap;j.syncError=device.syncError}
+  device=j;
+  if(j.rename&&requestRev===rev&&extra.text===$('input').value.trim())showRename(j.rename,true);
+  if(j.renamed)put('tcHint',j.renamed.channel.toUpperCase()+' 已回读 · '+j.renamed.value);
+  if(op!=='view'||j.catalog)refreshLabels(j.catalog?.channelNames||{});
+  const connected=linked();
+  $('tcLive').hidden=!connected;
+  $('simRack').hidden=$('simPlan').hidden=connected;
+  $('profile').disabled=$('reset').disabled=$('tcHost').disabled=$('tcPort').disabled=$('tcLink').disabled=connected;
+  put('analyze',connected&&(j.quick||j.armed||j.free)?'准备直送 ↵':'解析 ↵');
+  put('tcMode',connected?j.addr+(j.free?' · 彩排直控':''):'未连接');
+  $('freeMode').checked=!!j.free;
+  put('freeNote',j.free?'⚠ 彩排直控已开启：语音/文字口令会直接切出并修改主输出与在播 ME，不再逐条确认。仅限测试彩排；Esc 或“立即锁定”会关闭直控。':'');
+  if((op==='free'||op==='meMode'||op==='template')&&j.hint)put('tcHint',j.hint);
+  put('modeLabel',!connected?'SIM · 仅模拟':j.free?'TC2 · 彩排直控':j.armed?(j.preview_only?'TC2 · 仅预监 ':'TC2 · 允许切出 ')+j.armed+'s':j.quick?'TC2 · 预监直送':'TC2 · 只读');
+  if(!connected)return;
+  if(j.addr!==$('tcHost').value.trim()+':'+$('tcPort').value){[$('tcHost').value,$('tcPort').value]=j.addr.split(':')}
+  $('tcManual').href='http://'+j.addr+'/#shortcuts';
+  renderSignals(j);
+  const maps=Object.entries(j.camMap||{}).map(([n,ids])=>'CAM'+n+' → '+ids.join(' / ').toUpperCase()+(ids.length>1?' 重名':'')).join('　');
+  put('tcNames',j.camMap===undefined?'旧服务 · 请重新双击 TC2联调.command':j.syncError||maps||'未发现 CAM 编号');
+  $('bindWindows').disabled=!j.ready||!j.windows;
+  put('windowList',!j.windows?'请重新双击 TC2联调.command':Object.entries(j.windows).map(([k,[slot,order]])=>'ME'+k.slice(1)+' 槽'+slot+' 左'+order[0].toUpperCase()+'右'+order[1].toUpperCase()).join(' / ')||'未登记');
+  $('tcSync').disabled=j.camMap===undefined;
+  $('tcResume').hidden=!(j.failures!==undefined&&j.ready&&!j.quick&&!j.armed&&j.addr==='10.80.39.209:80');
+  put('tcRows',(j.ready?'':'上次回读 · ')+'PGM  '+(j.pgm||'—')+'　 /　 PVW  '+(j.pvw||'—'));
+  put('tcTally','Tally · '+(Object.keys(j.lights).length?Object.entries(j.lights).filter(([k,v])=>v[0]||v[1]).map(([k,v])=>k+(v[0]?' 播出':'')+(v[1]?' 预监':'')).join(' / '):'未读到'));
+  put('tcError',j.error?.includes('Operation not permitted')?'本机进程无法访问局域网，请双击 TC2联调.command 启动本机服务':j.error||(!j.ready?'等待稳定回读，禁止发送':''));
+  if(j.failures)put('tcError','TC2 断连 · 已锁定，自动重连中（'+j.failures+' 次） · '+j.error.replace('读取失败，已锁定 · ',''));
+  if(j.error&&j.failures===undefined)put('tcError','旧版服务 · 请重新双击 TC2联调.command · '+j.error);
+  $('tcRound').disabled=!j.ready||!!j.armed||j.busy||!!j.plan||roundRunning;
+  if(j.report)put('tcReport',j.report.join('\n'));
+  $('tcArm').disabled=!j.ready||!!j.armed||j.busy;
+  put('tcLog',j.history[0]||'');
+  if(op==='plan'){
+   tcTicket=j.plan?.id||'';tcText=extra.text;
+   put('tcHint',j.hint||(j.plan?'待确认 · '+j.plan.name:''))
+  }
+  if(!tcTicket||j.plan?.id!==tcTicket||!j.ready||!j.armed||j.busy||$('input').value.trim()!==tcText)dropTicket();
+  else $('tcSend').disabled=false;
+  if(op==='confirm')put('tcHint','已发送并核对设备回读')
+  if(!j.plan&&op==='view'&&$('tcHint').textContent.startsWith('待确认'))put('tcHint','候选已失效，请重新发令')
+  return j
+ }catch(e){dropTicket();if(op!=='view'){
+   const missing=/^ME([1-8]) .*登记/.exec(e.message);
+   if(op==='plan'&&missing&&extra.direct&&requestRev===rev){
+    const me='v'+missing[1],d=device.catalog?.readback;
+    offerBinding(me,extra.text);
+    if(d?.[me+'_toggle_mix_effect_mode']==='false')return put('error','ME'+missing[1]+' 回读为 Mix，先在 TC 上启用双窗效果，再选择下方窗位。')
+   }
+   if(op==='plan'&&data.qwen&&extra.budget>100&&/未匹配支持|双窗请指定|未同步或未登记|请明确单路/.test(e.message)){
+    try{
+     const ans=await api('tc-hint',{text:extra.text,epoch:sourceEpoch,rev:sourceRev},extra.budget);
+     if(requestRev!==rev||device?.epoch!==sourceEpoch||device?.rev!==sourceRev||!linked()||$('input').value.trim()!==extra.text)return;
+     if(ans.text){put('tcHint','千问建议 · '+ans.text+' · 未发送，核对后请重新发令');return}
+    }catch(err){if(requestRev===rev)put('tcHint',err.message)}
+   }
+   if(op==='plan'&&/信号表|CAM[0-9]+ (?:重名|未同步)/.test(e.message)){
+    $('tcSignals').open=true;
+    put('error',e.message+' · 已展开「TC2 · 局域网」下的真机信号表')
+   }else put('error',e.message)
+  }if(op==='rehearse')put('tcReport','停止 · '+e.message)}
+}
+let roundRunning=false;
+$('tcRound').onclick=async()=>{
+ if(roundRunning||!device?.ready)return;
+ const target=device.pgm==='v1'&&device.pvw==='ddr1'?'v2':['input2','input1','input3'].find(x=>![device.pgm,device.pvw].includes(x));
+ if(!confirm(device.addr+' · 主输出将从 '+device.pgm+' 硬切至 '+target+' 再切回，并恢复预监。操作可能联动音频和宏，仅限空闲彩排。'))return;
+ roundRunning=true;$('tcRound').disabled=true;put('tcReport','核对台面中，发生异常时请核实实体台');
+ try{await tcCall('rehearse')}finally{roundRunning=false}
+};
+$('bindWindows').onclick=()=>tcCall('windows',{me:$('windowME').value,order:$('windowOrder').value});
+$('tcSync').onclick=()=>tcCall('sync');
+$('tcLink').onclick=()=>{rev++;invalidate();tcCall('connect')};
+$('tcExit').onclick=()=>{rev++;invalidate();tcCall('sim')};
+$('tcResume').onclick=()=>tcCall('resumePreview');
+$('tcLock').onclick=()=>{rev++;tcCall('stop')};
+$('tcArm').onclick=()=>{const scope=$('tcScope').value;if(scope==='both'&&!confirm('允许把当前预监硬切至主输出？仅限空闲彩排。'))return;tcCall('arm',{scope})};
+$('tcSend').onclick=()=>{if(tcTicket&&$('input').value.trim()===tcText)tcCall('confirm',{id:tcTicket})};
+$('freeMode').onchange=()=>{const on=$('freeMode').checked;if(on&&!confirm('开启彩排直控？\n\n明确语音/文字口令将直接切出、修改主输出(PGM)与在播 ME，不再逐条确认。\n仅限测试彩排阶段，按 Esc 或立即锁定可关闭。')){$('freeMode').checked=false;return}tcCall('free',{on}).then(()=>{$('freeMode').checked=!!device?.free})};
+$('meModeSet').onclick=()=>tcCall('meMode',{me:$('meModeTarget').value,mode:$('meModeValue').value});
+$('meTemplateSet').onclick=()=>{if(confirm('按 rehearsal/registry.json 的 PNG 布局重建 ME1/ME2/ME3 多窗模板？\n将切到 Effect 模式并写入 A/B/C 层信号、位置与缩放，会覆盖这三个 ME 现有模板。'))tcCall('template')};
+$('input').addEventListener('input',dropTicket);
+$('findTest').onclick=async()=>{
+ const j=await tcCall('testDiscover');
+ if(j?.discovered)put('studioStatus','真机发现 '+j.discovered.length+' 路 · '+j.discovered.join(' / '))
+};
+$('studioBox').ontoggle=()=>{
+ if(!$('studioBox').open||$('cards').children.length)return;
+ for(let i=1;i<=15;i++){
+  const k=i<=12?'TX'+String(i).padStart(2,'0'):'ME'+(i-12);
+  const b=el('button',k);b.onclick=()=>{$('studioPic').src='/rehearsal/'+k+'.png?'+Date.now();put('studioStatus','本地预览 · '+k)};$('cards').append(b)
+ }
+ if(!$('studioPic').hasAttribute('src'))$('cards').children[12].click()
+};
+async function act(op,text='',ms=0,fromSpeech=false,manual=false){
+ if(op==='parse'&&/测试图|测试信号/.test(text)&&!/模板/.test(text)){
+  $('studioBox').open=true;
+  if(!linked()||!device.ready||!device.quick||(!manual&&!fromSpeech)||fromSpeech?.repeat||fromSpeech?.corrected||fromSpeech?.label==='云端建议')return put('error','请检查真机权限后重新发令');
+  const j=await tcCall('testSignal',{text,base:$('indexBase').value});
+  if(j?.routing)put('studioStatus',j.routing);
+  return
+ }
+ if(op==='parse'&&/模板|人名条|(?:做成|改成|制作|生成|改为).{0,6}(?:双|三|3)视?窗/.test(text)&&/(?:m\/?e|艾美|米易)\s*[123一二三]/i.test(text)){
+  invalidate();rev++;put('error','');
+  if(!manual&&!fromSpeech||fromSpeech?.repeat||fromSpeech?.corrected||fromSpeech?.label==='云端建议')return put('error','请直接说或输入模板口令');
+  try{
+   const p=await api('studio',{text});
+   $('studioPic').src='/rehearsal/'+p.key+'.png?'+Date.now();$('studioBox').open=true;
+   put('studioStatus','本地合成 · '+p.key+' → '+p.inputs.map((v,i)=>p.layers[i]+' 层 INPUT'+v).join(' / ')+(p.titles?' → 上人名条':' → 撤人名条')+' · 未写入真机')
+  }catch(e){put('error',e.message)}
+  return
+ }
+ if(op==='stop')closeRename();
+ if(op==='parse'&&data?.channels&&/改名|命名|改叫|名字|长名|短名|改称/.test(text)){
+  invalidate();put('error','');
+  if(fromSpeech?.repeat||fromSpeech?.corrected||fromSpeech?.label==='云端建议')return put('error','改名请使用清晰原话或手动输入');
+  const seqId=++rev;
+  if(linked())return tcCall('plan',{text:text.trim(),direct:false});
+  try{const t=await api('rename-preview',{text});if(seqId===rev)showRename(t,false)}catch(e){errors(e)}
+  return
+ }
+ if(linked()&&op!=='view'){
+   if(op==='stop')return tcCall('stop');
+   if(op!=='parse'||(busy&&!fromSpeech)||recording)return;
+   if(!device.ready)return put('error','TC2 未稳定，口令已丢弃，恢复后请重新发令');
+   if(fromSpeech?.repeat||fromSpeech?.corrected||fromSpeech?.label==='云端建议')return put('error','真机模式不接受重复或纠错口令，请重说');
+   if(device.camMap===undefined)return put('error','旧版服务仍在运行，请双击 TC2联调.command 打开新版');
+   if(!device.windows&&/双窗|双视窗|左|右/.test(text))return put('error','双窗需要新版服务，请双击 TC2联调.command');
+   if(!data.layerControl&&/[abcd]通道/i.test(text))return put('error','旧服务不支持按层改源，请重新启动 TC2 联调');
+   const start=performance.now();
+   if(!fromSpeech||fromSpeech.label==='浏览器听写')put('timings','');
+   rev++;await tcCall('plan',{text:text.trim(),direct:!!fromSpeech||manual,budget:Math.min(2600,4800-ms)});
+   put('timings',($('timings').textContent?$('timings').textContent+' · ':'')+'解析及设备往返 '+Math.round(performance.now()-start)+' ms');
+   return
+ }
+ let my=++seq;try{
+ if((recording||busy)&&['parse','commit'].includes(op)&&!fromSpeech)return;
+ if(op==='commit'&&!eligible(last))return;
+ if(op==='parse')ownPlan=true;
+ if(op!='view'){rev++;invalidate();put('error','')}
+ const requestRev=rev;
+ let j=await api('agent',{op,text,token:last?.token});if(requestRev!==rev||my<shown&&op=='view')return;shown=Math.max(my,shown);render(j);
+ if(op=='parse'){
+ if(!fromSpeech)put('heard','');
+ if(fromSpeech&&!fromSpeech.corrected&&!fromSpeech.repeat&&j.plan?.ok&&j.token&&j.plan.steps.length===1&&j.plan.steps[0].op==='video.preview'&&/^(?:[一二三四五六1-6]号?机|主持人|上海记者|香港记者)准备[。！!]?$/.test(text.trim())){
+  const applied=await api('agent',{op:'commit',token:j.token});
+  if(requestRev!==rev)return;
+  render(applied);put('result','已送模拟预监 · 未切出');j.token='';fromSpeech.applied=true
+ }
+ if(!j.plan.ok&&fromSpeech?.label!=='浏览器听写'&&data.qwen&&(j.plan.reason.startsWith('没把握')||(/双视窗|双窗|双框|两分屏/.test(text)&&/^(请明确窗位|信号不唯一)/.test(j.plan.reason)))&&!fromSpeech?.repeat){
+  const start=performance.now();put('cloud','本地未匹配，检查是否可交给千问…');
+  try{
+   const remaining=fromSpeech?Math.min(3600,4800-ms):3600;
+   if(remaining<100)throw Error('本次剩余时间不足，保持当前画面');
+   const choice=await api('suggest',{text},remaining);
+   if(rev!==requestRev)return;
+   if(choice.text){
+    const msg='云端建议 · '+text+' → '+choice.text+' · '+Math.round(performance.now()-start)+' ms';
+    $('input').value=choice.text;
+    await act('parse',choice.text,ms,{...fromSpeech,label:'云端建议',raw:text,corrected:choice.text,repeat:true});
+    if(rev===requestRev+1)put('cloud',msg);
+    return
+   }
+   put('cloud','未获得可靠建议，请核对信号表或补充口令');
+  }catch(e){if(rev!==requestRev)return;put('cloud',e.message)}
+ }
+ put('matchStatus',fromSpeech?.label==='云端建议'?'千问建议 · 本地复核通过 · 待确认':j.plan.ok?'本地规则命中 · 未调用语义模型':'本地规则未通过 · 未执行');
+ records.unshift({speech:fromSpeech||null,time:new Date().toLocaleString(),ms,parse_ms:j.ms,profile:j.state.profile,...j.plan});
+ put('timings',(fromSpeech?'松开至转写 '+ms+' ms　':'')+'本地解析 '+j.ms+' ms');
+  if(j.plan?.ok&&j.token){approved=j.token;$('commit').disabled=!eligible(j)}
+ let b=el('button',fromSpeech?.corrected?fromSpeech.raw+' → '+text:text);b.prepend(el('small',(fromSpeech?.label||'文本')+' · '+(fromSpeech?.applied?'已预监':j.plan.ok?'候选':'拦截')+'　'+(ms?'转写 '+ms+' ms　':'')+'解析 '+j.ms+' ms'));b.onclick=()=>tryText(text);$('mine').prepend(b)
+ }
+ }catch(e){errors(e)}}
+function tryText(x){$('input').value=x;act('parse',x)}
+function list(){let q=$('search').value.trim().toLowerCase(),v=$('filter').value;let rows=(mode=='bank'?data.cases:data.cues).filter(x=>(mode=='run'||!v||x[1]==v)&&x.join(' ').toLowerCase().includes(q));$('list').replaceChildren();
+ for(let r of rows.slice(0,100)){let b=el('button',mode=='bank'?r[2]:r[5]);b.prepend(el('small',mode=='bank'?'#'+r[0]+'　'+r[1]:r[0]+'　'+r[1]+' · '+r[4]));b.onclick=()=>tryText(mode=='bank'?r[2]:r[7]);$('list').append(b)}
+ put('info',rows.length+' 条 · '+(rows.length>100?'显示前 100 条，请选择场景':'点选即可解析，按当前台面校验'))}
+function choose(k){mode=k;$('filter').hidden=k=='run';$('bank').classList.toggle('active',k=='bank');$('run').classList.toggle('active',k=='run');$('search').value='';list()}
+const alloc=new Map();
+function filterRows(){
+ const q=$('channelFilter').value.toLowerCase().trim();
+ for(const [k,r] of alloc)r.tr.hidden=![k,r.tr.textContent,r.name.value,r.aliases.value,r.note.value].some(x=>x.toLowerCase().includes(q))
+}
+function refreshLabels(table){
+ for(const [k,r] of alloc){
+  const d=table[k],label=d?[d.long_name,d.short_name].filter(Boolean).join(' / ')||d.name||'空':'未回读';
+  if(r.live.textContent!==label)r.live.textContent=label
+ }
+}
+$('channelFilter').oninput=filterRows;
+$('importLabels').onclick=()=>{
+ if(!device?.ready||device.syncError)return put('savedShow','请先连接真机并同步名称');
+ for(const [k,r] of alloc){
+  const d=device.catalog?.channelNames[k];
+  const label=(d?.long_name||d?.short_name||'').trim();if(!r.name.value&&/^[a-zA-Z0-9一-鿿 _-]{1,32}$/.test(label))r.name.value=label
+ }
+ put('savedShow','已填入草稿，请核对再保存')
+};
+$('newProfile').onclick=()=>{programForm({...data.program,title:'',routes:{},aliases:{},allocation:{}});$('showTitle').focus()};
+$('loadProfile').onclick=async()=>{
+ try{const j=await api('program',{previous:data.program,load:$('profileList').value});invalidate();rev++;data.program=j.program;programForm(j.program);put('savedShow','已加载 '+j.program.title);await act('view')}
+ catch(e){put('savedShow',e.message)}
+};
+function programForm(cfg){
+ $('profileList').replaceChildren(...(data.profiles||[]).map(x=>new Option(x,x)));$('profileList').value=cfg.title;
+ alloc.clear();$('allocRows').replaceChildren();$('channelFilter').value='';
+ for(const [k,label] of Object.entries(data.channels||{})){
+  const tr=el('tr'),live=el('td'),row={tr,live};tr.append(el('td',k.toUpperCase()),live);
+  for(const f of ['name','aliases','note']){
+   const td=el('td'),box=el('input');box.value=cfg.allocation?.[k]?.[f]||'';box.maxLength=f==='name'?32:100;
+   box.style.width='125px';box.setAttribute('aria-label',label+({name:'节目叫法',aliases:'别名',note:'备注'})[f]);td.append(box);tr.append(td);row[f]=box
+  }
+  alloc.set(k,row);$('allocRows').append(tr)
+ }
+ refreshLabels(device?.catalog?.channelNames||{});
+
+ $('showTitle').value=cfg.title;$('preferred').value=cfg.me;$('backdrop').value=cfg.bg;
+ $('signalRows').replaceChildren();
+ for(const [k,label] of Object.entries(data.names)){
+  if(k.startsWith('M'))continue;
+  const n=data.people[k]||'';
+  const words=Object.entries(data.signalWords||{}).filter(([a,id])=>id===k).map(([a])=>a);
+  const tr=el('tr'),td=el('td'),box=el('input');
+  box.dataset.source=k;box.style.width='100%';box.setAttribute('aria-label',data.names[k]+'别名');
+  box.value=Object.keys(cfg.aliases).filter(a=>cfg.aliases[a]===k).join('，');
+  td.append(box);const cell=el('td',k+' '+label+(n?' / '+n:''));cell.append(el('div',words.join(' · '),'muted'));const route=el('td');
+  if(n&&data.routeOptions){
+   const select=el('select');select.dataset.role=k;select.setAttribute('aria-label',label+'真机绑定');
+   select.add(new Option('按名称',''));
+   for(const id of data.routeOptions)select.add(new Option(id.toUpperCase(),id));
+   select.value=cfg.routes?.[k]||'';route.append(select)
+  }
+  tr.append(cell,td,route);$('signalRows').append(tr)
+ }
+}
+$('saveShow').onclick=async()=>{
+ try{
+  const aliases=Object.create(null);
+  for(const box of $('signalRows').querySelectorAll('input')){
+   for(const a of box.value.split(/[，,、]/).map(x=>x.trim()).filter(Boolean)){
+    if(Object.hasOwn(aliases,a))throw Error('别名重复 '+a);
+    aliases[a]=box.dataset.source
+   }
+  }
+  const routes=Object.fromEntries([...$('signalRows').querySelectorAll('select')].filter(x=>x.value).map(x=>[x.dataset.role,x.value]));
+  const allocation={};
+  for(const [k,r] of alloc)allocation[k]={name:r.name.value,aliases:r.aliases.value,note:r.note.value};
+  const program={allocation,routes,title:$('showTitle').value,me:$('preferred').value,bg:$('backdrop').value,aliases};
+  const j=await api('program',{program,previous:data.program});rev++;invalidate();data.profiles=j.profiles;data.program=j.program;
+  programForm(j.program);put('savedShow','已保存 · 请重新解析');await act('view')
+ }catch(e){put('savedShow',e.message)}
+};
+async function checkSpeechRoute(){
+ try{
+  const info=await (await fetch('/ping',{cache:'no-store'})).json();
+  put('routeWarning',info.network==='stale'?'千问代理已失效，请从访达双击启动语音导播.command，切换到新页面':info.voice!=='tc2-studio1'?'当前是旧服务，请双击 TC2联调.command 打开新版真机页面':'')
+ }catch{}
+}
+async function init(){
+ checkSpeechRoute();setInterval(checkSpeechRoute,15000);
+ data=await api('init');
+ if(!data.channels){
+  $('saveShow').disabled=true;
+  put('savedShow','服务版本较旧，请重启后再保存节目绑定')
+ }
+ put('score','文本测试 '+data.passed+' / '+data.cases.length);
+ $('region').value=data.region;
+ showConfig(data);
+ programForm(data.program);
+ put('titleCatalog','节目包装 · '+Object.entries(data.titles||{}).map(([id,t])=>id+' '+t).join(' / '));
+ for(const c of data.cues){
+  const row=el('tr');for(const v of [c[0]+' '+c[5],c[6],c[8],c[9]])row.append(el('td',v));$('cueRows').append(row)
+ }
+ async function configure(action){
+
+  if(action==='replace'&&!$('apiKey').value.trim())return put('keyNotice','请填写 API Key');
+  const cfg={action,revision:data.revision};
+  if(action==='replace'){cfg.key=$('apiKey').value.trim();cfg.region=$('region').value}
+  $('apiKey').value='';
+  for(const id of ['apiKey','region','saveKey','clearKey'])$(id).disabled=true;
+  put('keyNotice',action==='clear'?'正在清除…':'正在保存到当前服务内存…');
+  try{
+   const j=await api('config',cfg);invalidate();Object.assign(data,j);
+   $('region').value=j.region;
+   put('keyNotice',j.qwen?'已保存。API Key 将在下次语音请求时调用；此处未做网络验证。':'已清除本机服务内存中的密钥。');
+  }catch(e){put('keyNotice',e.message+(action==='replace'?' · 当前密钥未更改':''))}
+  finally{
+   for(const id of ['apiKey','region','saveKey','clearKey'])$(id).disabled=false;
+   showConfig(data)
+  }
+ }
+ $('saveKey').onclick=()=>configure('replace');
+ $('clearKey').onclick=()=>configure('clear');
+ for(let g of new Set(data.cases.map(x=>x[1])))$('filter').add(new Option(g,g));
+ for(let [t,x] of Object.entries({'自然双窗':'把主持人放在双视窗左边，然后上海的嘉宾放在双视窗的右边。','多 M/E 抠像':'ME1主持人绿幕抠像，背景用金融街，然后ME1叠加标题一，然后ME2做双窗左ME1右上海记者','左右窗配名条':'ME2准备双视窗，左边主持人右边上海记者，背景用蓝版，分别配人名条','手切双窗跟条':'准备双视窗，左边主持人右边上海记者，我手动切，两秒后分别上人名条','手切小片':'准备小片一，然后等我手切小片一，再推声上对应标题','返送调节':'上海记者往辅助二加两分贝，然后查辅助二开着吗','改口':'切二机，不对，切香港记者','冲突拦截':'上海记者送辅助一，然后切预监'})){let b=el('button',t);b.onclick=()=>tryText(x);$('examples').append(b)}
+ list();await act('view');
+ if(data.tcEnabled){$('tcpanel').hidden=false;await tcCall('view')}
+ async function poll(){
+  put('clock',new Date().toLocaleTimeString('zh-CN',{hour12:false}));
+  await act('view');
+  if(linked())await tcCall('view');
+  setTimeout(poll,offline?2000:document.hidden?2500:400)
+ }
+ setTimeout(poll,400)
+}
+$('bank').onclick=()=>choose('bank');$('run').onclick=()=>choose('run');$('search').oninput=list;$('filter').onchange=list;
+$('commit').onclick=()=>act('commit');$('take').onclick=()=>act('take');$('profile').onchange=$('reset').onclick=()=>act('reset',$('profile').value);
+$('analyze').onclick=()=>act('parse',$('input').value,0,false,true);$('input').oninput=()=>{rev++;invalidate()};$('input').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('analyze').click()}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('json').textContent);put('copy','已复制');setTimeout(()=>put('copy','复制结果'),1200)}catch{errors('请展开 JSON 手动复制')}};
+$('export').onclick=()=>{let a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));a.download='Director-trials.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+for(let i=0;i<24;i++)$('meter').append(el('i'));
+const archive=new Promise((resolve,reject)=>{
+ const req=indexedDB.open('DirectorLabAudio',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('clips',{keyPath:'id'});
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+});
+async function storeClip(c){
+ const db=await archive;
+ await new Promise((ok,no)=>{
+  const tx=db.transaction('clips','readwrite');
+  tx.oncomplete=ok;tx.onabort=()=>no(tx.error);
+  tx.objectStore('clips').put(c)
+ });
+ put('saved','已保存到此浏览器 · '+new Date(c.id).toLocaleString())
+}
+function wav(pcm){
+ const buf=new ArrayBuffer(44),v=new DataView(buf);
+ for(const [off,t] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])Array.from(t).forEach((x,i)=>v.setUint8(off+i,x.charCodeAt(0)));
+ for(const [i,n] of [[4,36+pcm.byteLength],[16,16],[24,16000],[28,32000],[40,pcm.byteLength]])v.setUint32(i,n,true);
+ for(const [i,n] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(i,n,true);
+ return new Blob([buf,pcm],{type:'audio/wav'})
+}
+function saveError(e){put('saved','保存失败，请立即下载 WAV · '+e.message)}
+function drawClip(c){
+ const card=el('div','','route'),player=el('audio'),link=el('a','下载 WAV','mint'),info=el('div'),row=el('div','','row wrap');
+ player.controls=true;player.preload='none';player.style.width='100%';
+ player.src=link.href=URL.createObjectURL(wav(c.pcm));link.download='cue-'+c.id+'.wav';
+ const describe=()=>info.textContent=(c.runs.join(' ｜ ')||'已采集 · 暂无终稿')+(c.score?' ｜ 标准「'+c.score.target+'」 · 原文'+(c.score.raw?'正确':'未命中')+' · 纠错后'+(c.score.fixed?'正确':'未命中'):'');
+ describe();row.append(link);
+ for(const [mode,title] of [['listen','流式复测'],['qwen','录音复测']]){
+  const btn=el('button',title);
+  btn.onclick=async()=>{
+   if(busy||recording)return;
+   if(!data?.qwen)return errors('请先填写百炼 API Key');
+   busy=true;btn.disabled=true;put('error','');info.textContent='正在复测…';
+   try{
+    if(mode==='listen'){
+     const pcm=c.pcm;
+     const {id}=await api('listen');
+     const path='pcm/'+id;
+     for(let pos=0;pos<pcm.byteLength;pos+=2048){
+      await Promise.all([api(path,pcm.slice(pos,pos+2048)),new Promise(ok=>setTimeout(ok,64))])
+     }
+     const start=performance.now(),j=await api(path,new ArrayBuffer(0));
+     c.runs.push(title+' '+(pcm.byteLength/32000).toFixed(2)+' 秒 '+(j.model||'旧版')+' · 收尾 '+Math.round(performance.now()-start)+' ms · '+j.text)
+    }else{
+     const j=await api(mode,c.pcm);c.runs.push(title+' '+j.ms+' ms · '+j.text)
+    }
+   }
+   catch(e){c.runs.push(title+' · '+e.message)}
+   finally{busy=false;$('talk').disabled=offline||!data?.qwen;btn.disabled=false;describe();storeClip(c).catch(saveError)}
+  };row.append(btn)
+ }
+ card.append(el('small',new Date(c.id).toLocaleString()+' · '+c.engine+' · '+(c.pcm.byteLength/32000).toFixed(2)+' 秒'),player,info,row);
+ $('clips').prepend(card);return describe
+}
+archive.then(db=>{
+ const req=db.transaction('clips').objectStore('clips').openCursor();
+ req.onsuccess=()=>{const cursor=req.result;if(cursor){drawClip(cursor.value);cursor.continue()}else put('saved','本机浏览器录音库已就绪')};
+ req.onerror=()=>saveError(req.error)
+}).catch(saveError);
+function captureClip(r){
+ if(r.clip||!r.pcm.length)return;
+ let ratio=r.ctx.sampleRate/16000,raw=new Int16Array(Math.floor(r.pcm.length/ratio));
+ for(let i=0;i<raw.length;i++)raw[i]=Math.max(-32768,Math.min(32767,r.pcm[Math.floor(i*ratio)]*32767));
+
+ r.clip={id:Date.now(),pcm:raw.buffer,engine:'qwen',runs:[]};
+ try{r.describe=drawClip(r.clip);storeClip(r.clip).catch(saveError)}catch(e){r.describe=()=>{};saveError(e)}
+}
+function noteClip(r,msg){
+ if(!r.clip)return;
+ r.clip.runs.push(msg);r.describe();storeClip(r.clip).catch(saveError)
+}
+function closeMic(r){put('wavSpeech','千问录音转写');clearTimeout(r.timer);r.proc?.disconnect();r.source?.disconnect();r.stream?.getTracks().forEach(t=>t.stop());if(r.ctx&&r.ctx.state!=="closed")r.ctx.close().catch(()=>{});captureClip(r);if(recording&&recording!==r)return;put('talk','按住讲话');$('talk').classList.remove('hot');for(let i of $('meter').children)i.style.height='4px'}
+function pushAudio(r,final=false){
+ const end=r.pcm.length;
+ if(!final&&end-r.sent<1024)return;
+ const frame=Int16Array.from(r.pcm.slice(r.sent),v=>Math.max(-32768,Math.min(32767,v*32767)));
+ r.sent=end;
+ r.pipe=r.pipe.then(async()=>{
+  if(r.failure||rev!==r.id)return;
+  if(frame.length){
+   const j=await api('pcm/'+r.sid,frame.buffer);
+   if(recording===r&&j.text&&rev===r.id)$('input').value=j.text;
+  }
+  if(final&&rev===r.id){
+   const done=await api('pcm/'+r.sid,new ArrayBuffer(0));
+   r.answer=done.text;r.model=done.model
+  }
+ }).catch(e=>{r.failure=e;if(recording===r)errors(e)});
+}
+async function begin(e){
+ e.preventDefault();
+ if(recording?.wav)return;
+ if(recording?.latched){finish(false);return}
+ if(busy||recording||offline||e.button!==0)return;
+ if(!e.wav)$('talk').setPointerCapture(e.pointerId);
+ if(!data?.qwen)return put('error','请先在语音设置填写并保存百炼 API Key');
+ invalidate();put('timings','');put('heard','');let r=recording={pointer:e.pointerId,pressed:performance.now(),engine:'qwen',target:cleanScore($('reference').value),pcm:[],id:++rev};put('error','');
+ try{
+ $('input').value='';put('matchStatus','');put('voice','正在打开麦克风…');put('talk','准备中…');
+ $('steps').replaceChildren();put('result','等待识别');put('phrase','');put('reason','');put('json','');
+ if(!navigator.mediaDevices?.getUserMedia)throw Error('当前浏览器无法录音，请在 Chrome 打开本机地址');
+ 
+ r.wav=e.wav===true;
+ r.sent=0;
+ if(!r.wav)r.pipe=api('listen').then(j=>r.sid=j.id).catch(e=>r.failure=e);
+ r.ctx=new AudioContext({sampleRate:16000});r.ctx.resume().catch(()=>{});
+ r.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true}});if(recording!==r){closeMic(r);return}
+ await r.ctx.resume();if(recording!==r)return;if(r.ctx.sampleRate!==16000)throw Error('请换用支持16 kHz的浏览器');
+ let source=r.source=r.ctx.createMediaStreamSource(r.stream),p=r.ctx.createScriptProcessor(1024,1,1);r.proc=p;
+ p.onaudioprocess=evt=>{if(recording!==r)return;if(r.first===undefined)r.first=Math.round(performance.now()-r.pressed);let x=evt.inputBuffer.getChannelData(0);r.pcm.push(...x);if(!r.wav)pushAudio(r);for(let i=0;i<24;i++)$('meter').children[i].style.height=Math.max(4,Math.min(26,Math.abs(x[i*20])*220))+'px'};source.connect(p);p.connect(r.ctx.destination)
+ $('talk').classList.add('hot');put('talk',r.latched?'点击结束':'松开确认原话');put('voice',r.wav?'录音中 · 再点停止录音':'正在听 · 最长 28 秒');r.timer=setTimeout(()=>{if(recording===r)finish(false)},28000)
+ }catch(e){if(recording===r){recording=null;errors(({NotAllowedError:'请允许麦克风权限，再按住讲话',NotFoundError:'没有找到麦克风',NotReadableError:'麦克风无法打开，请检查输入设备'})[e.name]||e);put('matchStatus','');put('result','等待口令')}closeMic(r)}
+}
+async function transcribeClip(r){
+ if(!r.clip)throw Error('未录到声音，请重新按住，看到“正在听”后讲话');
+ put('voice','录音已采集 · 正在发送千问听写');
+ const j=await api('qwen',r.clip.pcm);
+ if(!j.text?.trim())throw Error('千问没有返回识别文字');
+ if(rev===r.id)await speechPlan(r,j.text,Math.round(performance.now()-r.released))
+}
+function failedText(r,e){
+ if(rev!==r.id)return;
+ const draft=$('input').value.trim();
+ if(draft){
+  put('heard','临时文字 · 未执行 · '+draft.slice(0,100));
+  $('input').value='';
+ }
+ score(r,'','');noteClip(r,e.message);errors(e);
+ put('result','请重说');put('matchStatus','')
+}
+async function finish(abort){
+ let r=recording;if(!r)return;
+ if(r.ending&&!abort)return;
+ r.ending=true;r.released=performance.now();
+ recording=null;closeMic(r);
+ if(abort){rev++;put('result','已取消');put('matchStatus','');return}
+ busy=true;
+ try{
+ if(!r.pcm.some(v=>Math.abs(v)>.002))throw Error('没有检测到声音');
+ if(!r.clip||r.clip.pcm.byteLength<6400)throw Error('录音过短，请重说');
+ put('voice','等待最终文字');
+ if(r.wav){await transcribeClip(r);return}
+ pushAudio(r,true);
+ let timer;
+ try{
+  await Promise.race([r.pipe,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('听写超时，录音可在历史中复测')),Math.max(0,4600-performance.now()+r.released))})])
+ }finally{clearTimeout(timer)}
+ if(r.failure)throw r.failure;
+ if(rev===r.id)await speechPlan(r,r.answer||'',Math.round(performance.now()-r.released))
+ }catch(e){failedText(r,e)}finally{busy=false;$('talk').disabled=offline||!data?.qwen}
+}
+let nativeASR=null;
+$('wavSpeech').onclick=()=>{
+ if(recording?.wav)return finish(false);
+ if(busy||recording)return;
+ if(!data?.qwen)return errors('请先填写百炼 API Key');
+ put('wavSpeech','停止录音');
+ begin({button:0,wav:true,preventDefault(){}})
+};
+$('browserSpeech').onclick=()=>{
+ if(nativeASR){nativeASR.stop();return}
+ if(recording||busy)return;
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Speech)return errors('当前浏览器不支持浏览器听写，请用 Chrome 打开本页或使用千问录音转写');
+ const rec=new Speech(),id=++rev;
+ nativeASR=rec;busy=true;invalidate();put('error','');$('input').value='';
+ rec.lang='zh-CN';rec.interimResults=true;rec.continuous=false;
+ let final='',err='';
+ put('browserSpeech','停止听写');put('voice','浏览器听写中 · 此模式不保存录音');
+ rec.onresult=e=>{
+  if(id!==rev)return;
+  const parts=Array.from(e.results);
+  $('input').value=parts.map(x=>x[0].transcript).join('');
+  final=parts.filter(x=>x.isFinal).map(x=>x[0].transcript).join('').trim()
+ };
+ rec.onerror=e=>{err='浏览器听写失败 · '+e.error};
+ rec.onend=()=>{
+  if(nativeASR!==rec)return;
+  nativeASR=null;busy=false;$('talk').disabled=offline||!data?.qwen;put('browserSpeech','浏览器听写');
+  if(id!==rev)return;
+  if(err||!final)return errors(err||'未获得最终文字，请重说');
+  $('input').value=final;put('heard','浏览器听写 · '+final);
+  act('parse',final,0,{label:'浏览器听写',raw:final})
+ };
+ try{rec.start()}catch(e){err=e.message;rec.onend()}
+};
+$('talk').onpointerdown=begin;
+$('talk').onpointerup=e=>{
+ const r=recording;if(!r||r.pointer!==e.pointerId)return;
+ if(performance.now()-r.pressed<250){
+  r.latched=true;put('talk','点击结束');return
+ }
+ finish(false)
+};
+$('talk').onpointercancel=()=>finish(true);
+window.onblur=()=>{if(recording?.proc)finish(true)};
+
+$('stop').onclick=()=>{nativeASR?.abort();finish(true);act('stop')};document.onkeydown=e=>{if(e.key=='Escape')$('stop').click()};init().catch(function retry(err){
+ errors(err);
+ if(!data&&offline)setTimeout(()=>location.reload(),3000)
+})
+</script></html>
