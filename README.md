@@ -18,7 +18,7 @@
 - **设备控制**：`Director/tricaster.py` 直连 TC2 HTTP 接口（`/v1/dictionary`、`/v1/shortcut`），支持主切换行、Tally、按层改源与回读、逐层核对、彩排直控（`free`）、故障锁定、名称同步与改名事务。
 - **ME1–3 多视窗模板**：`Lab/tc_template.py` 依据 `Lab/rehearsal/registry.json` 的 PNG 框坐标写入 TC2 Effect 模式层信号、位置与缩放；实测固件 `scale_x/scale_y` 为倍数（1.0=100%）、`position_x/position_y` 单位为 540px。已通过 LivePanel 视频 WebSocket 抓帧核对 ME1/ME2/ME3 三个布局与 PNG 一致；页面有「按 PNG 重建 ME1–3 多窗」按钮。
 - **信号测试环境**：`Lab/rehearsal/` 可生成 12 路测试卡（TX01–TX12）、三套 ME 合成图与 NDI 测试流；TC2 的 INPUT1–INPUT11 当前已设为本地 Test Signal Generator 图案，INPUT12 仍为 Black（需在 TC 桌面手动设置）。
-- **离线验证与测试**：`Lab/tc_offline.py` 离线拦截统计与回放页面；`Lab/TC2离线拦截明细.csv`、`Lab/导播口令映射.csv` 等语料；当前 **85 项单元测试**（Director 18 + Lab 67）全部通过。
+- **离线验证与测试**：`Lab/tc_offline.py` 离线拦截统计与回放页面；`Lab/TC2离线拦截明细.csv`、`Lab/导播口令映射.csv` 等语料；当前 **85 项单元测试**（Director 18 + Lab 67）全部通过。CI 工作流模板保存在 `ci/tests.yml`（复制到 `.github/workflows/tests.yml` 即可启用 GitHub Actions）。
 
 最新一次真机状态（测试后）：PGM=`INPUT4`、PVW=`INPUT6`、ME1–3=Effect 多窗模板、彩排直控关闭。详细变更日志见 [`接入说明.md`](接入说明.md) 与 [`Lab/README.md`](Lab/README.md)。
 
