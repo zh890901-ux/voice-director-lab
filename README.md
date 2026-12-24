@@ -52,6 +52,7 @@ voice-director/
 │   └── test_*.py             Lab 67 项单元测试
 ├── outputs/                  早期交付物（技术规划、口令表、V2 回放包）
 ├── 系统框架与重构方案_2026-12-17.html   现状框架、问题清单与重构路线图
+├── 测试与优化计划_2026-12-24.html       拦截口径、解析动作、真机演练与分阶段测试计划
 ├── 接入说明.md               来源、启动方式与逐日变更记录
 └── .gitignore                忽略虚拟环境、日志与本地文件
 ```
@@ -89,7 +90,7 @@ cd Lab && ./.venv/bin/python launcher.py
 - 所有真机动作必须保持：先校验整句 → 再校验权限/Tally/主行 → 写入后逐层回读；异常时锁定并保留原因，绝不静默重试。
 - 改口令理解时请同步补测试：`Lab/test_nlu.py`、`Lab/test_signals.py`、`Lab/test_tc2.py`、`Lab/test_direct.py` 等；至少保证 `Lab` 与 `Director` 的全部测试通过。
 - 不提交真实设备密钥或与本次彩排无关的个人数据；新增测试依赖请同步更新 `Lab/requirements-live.txt`。
-- 更详细的口令语义、阈值与排查方法见 `Lab/README.md`；系统性重构蓝图见 `系统框架与重构方案_2026-12-17.html`。
+- 更详细的口令语义、阈值与排查方法见 `Lab/README.md`；系统性重构蓝图见 `系统框架与重构方案_2026-12-17.html`；测试与优化路线见 `测试与优化计划_2026-12-24.html`（拦截分类统计可用 `cd Lab && ./.venv/bin/python analyze_intercepts.py` 重算）。
 
 ## 已知边界 / 下一步
 
