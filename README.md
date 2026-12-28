@@ -77,10 +77,10 @@ cd Lab && ./.venv/bin/python launcher.py
 - macOS 也可直接双击 `Lab/启动语音导播.command`；Windows 可双击 `Lab/Start-Windows.cmd`（需先按上法建好 `Lab\.venv`）。
 - 常用环境变量：
   - `LAB_PORT=18778`：指定本机服务端口
-  - `LAB_TC2=10.80.39.209`：启动后只读连接该 TC2 彩排机并开启预监直送（本实验室默认地址）
+  - `LAB_TC2=192.168.100.2`：启动后只读连接该 TC2 彩排机并开启预监直送（当前实验室默认地址；更换网段只改这里）
   - `DASHSCOPE_API_KEY=...`：百炼 Key；也可在页面「语音设置」临时填写（仅存进程内存，重启失效）
   - `TC_REGION=intl`：使用新加坡地域（默认北京）
-- TC2 真机联调：`Lab/TC2联调.command`（连接 `10.80.39.209`）。页面地址默认 `http://127.0.0.1:18778/`。
+- TC2 真机联调：`Lab/TC2联调.command`（默认连接 `192.168.100.2`，可用 `LAB_TC2` 覆盖）。页面地址默认 `http://127.0.0.1:18778/`。
 
 > 安全约定：**不要把 `DASHSCOPE_API_KEY`、个人路径、`.venv/`、`*.log` 提交到仓库**；`.gitignore` 已屏蔽。API Key 只在进程内存中使用，不落盘。
 

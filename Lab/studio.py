@@ -49,7 +49,7 @@ def patch(tc,r):
  n,key=signal(r['text'])
  with tc.io:
   dev=tc.dev
-  if not dev or dev.host!='10.80.39.209':raise ValueError('未连接彩排 TC2')
+  if not dev:raise ValueError('未连接彩排 TC2')
   if r.get('base') not in ('0','1'):raise ValueError('请在测试图面板核实设备索引起点')
   source=discovered(dev).get(key)
   if not source:raise ValueError('TC2 未发现本机 '+key+'，未改动。请先启动测试图，核对 NDI 网络。')

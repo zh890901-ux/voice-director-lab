@@ -25,7 +25,7 @@ def running(starting=False):
             raise RuntimeError(f"端口 {PORT} 已被其他服务使用。")
         if starting and info.get("network")=="stale":
             raise RuntimeError("新进程的本机代理不可用，请检查代理客户端后双击启动。")
-        if info.get("tc2")!=(os.getenv("LAB_TC2")=="10.80.39.209") or info.get("voice")!="tc2-studio2" or info.get("network")=="stale":
+        if info.get("tc2")!=(bool(os.getenv("LAB_TC2"))) or info.get("voice")!="tc2-studio2" or info.get("network")=="stale":
             if starting:raise RuntimeError("启动端口已被其他版本占用，请再次启动。")
             if PORT>=18805:raise RuntimeError("请检查本机代理或重启导播服务")
             PORT+=1
@@ -44,7 +44,7 @@ def start():
     if running():
         print("导播服务已经启动，继续使用当前台面。")
         return
-    if sys.platform=='darwin' and os.getenv('LAB_TC2')=='10.80.39.209':
+    if sys.platform=='darwin' and os.getenv('LAB_TC2'):
         print('TC2 联调期间请保持此终端打开，按 Control+C 停止。',flush=True)
         os.environ['LAB_PORT']=str(PORT)
         os.execv(sys.executable,[sys.executable,'-u',str(BASE/'server.py')])

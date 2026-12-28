@@ -6,7 +6,7 @@ positioner uses scale 100 = full frame and position 0 = centre, with a range of
 single shortcuts; the TC then re-reads mode/rows, and the caller can grab a
 frame over the LivePanel video websocket to confirm.
 """
-import argparse,json,time
+import argparse,json,os,time
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -81,7 +81,7 @@ def apply_all(dev,keys=('ME1','ME2','ME3'),dry=False):
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('--apply',action='store_true')
-    ap.add_argument('--host',default='10.80.39.209')
+    ap.add_argument('--host',default=os.getenv('LAB_TC2','192.168.100.2'))
     ap.add_argument('--me',nargs='*',default=['ME1','ME2','ME3'])
     ap.add_argument('--dry',action='store_true')
     a=ap.parse_args()
