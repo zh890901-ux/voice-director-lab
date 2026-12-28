@@ -340,7 +340,7 @@ async function tcCall(op,extra={}){
   put('tcLog',j.history[0]||'');
   if(j.schedule){
    const st={armed:'等待切出',waiting:'倒计时',running:'执行中',done:'已完成',failed:'失败',cancelled:'已取消'};
-   const fmt=x=>'联动 #'+x.id+'：切到 '+(x.triggerName||x.trigger).toUpperCase()+' 后 '+x.delay+'s → '+x.steps.join(' / ')+' · '+(st[x.state]||x.state)+(x.error?'：'+x.error.slice(0,70):'');
+   const fmt=x=>((x.kind==='timer'?'延时 #'+x.id+'：'+x.delay+'s 后 → ':'联动 #'+x.id+'：切到 '+(x.triggerName||x.trigger)+' 后 '+x.delay+'s → ')+x.steps.join(' / ')+' · '+(st[x.state]||x.state)+(x.error?'：'+x.error.slice(0,70):''));
    const act=j.schedule.filter(x=>['armed','waiting','running'].includes(x.state)),last=j.schedule.slice(-1)[0];
    put('tcSched',(act.length?act.map(fmt).join('　'):(last?'上次 '+fmt(last):'')).slice(0,280));
   }

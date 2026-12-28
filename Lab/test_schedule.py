@@ -13,13 +13,29 @@ class ScheduleParse(unittest.TestCase):
     def test_shanghai_reporter_sentence(self):
         p=schedule.parse('一会儿我会切上海记者，然后呢，等我切出上海记者之后，过五秒钟，把财经小片作为DSK一的信号源，放在画面的右上角。')
         self.assertEqual((p['trigger'],p['delay'],p['steps']),('上海记者',5.0,['把财经小片作为DSK一的信号源','放在画面的右上角']))
-        self.assertIsNone(schedule.parse('一会儿我会切上海记者，然后切出之后过五秒钟，把财经小片作为DSK一的信号源，放在画面的右上角。'))
+        p2=schedule.parse('一会儿我会切上海记者，然后切出之后过五秒钟，把财经小片作为DSK一的信号源，放在画面的右上角。')
+        self.assertEqual((p2['trigger'],p2['delay']),('上海记者',5.0))
         ctx={'dsk':None}; res=lambda l:'input9' if '财经' in l else 'input2'
         a=dsk.parse(p['steps'][0],res,ctx)
         self.assertEqual((a['action'],a['source'],a['dsk']),('show','input9',1))
         ctx['dsk']=a['dsk']
         b=dsk.parse(p['steps'][1],res,ctx)
         self.assertEqual((b['action'],b['corner'],b['dsk']),( 'corner','tr',1))
+
+    def test_singapore_reporter_anaphora_and_timer(self):
+        t='一会儿我会切新加坡记者，然后切出之后，呃，三秒钟之后把行情图表作为 DS 一的信号源，放在画面的右上角。'
+        p=schedule.parse(t)
+        self.assertEqual((p['trigger'],p['delay'],p['steps']),('新加坡记者',3.0,['把行情图表作为 DS 一的信号源','放在画面的右上角']))
+        ctx={'dsk':None};res=lambda l:'input8' if '行情' in l else 'input7'
+        a=dsk.parse(p['steps'][0],res,ctx)
+        self.assertEqual((a['action'],a['source'],a['dsk']),('show','input8',1))
+        ctx['dsk']=1
+        b=dsk.parse(p['steps'][1],res,ctx)
+        self.assertEqual((b['action'],b['corner']),('corner','tr'))
+        tm=schedule.parse_timer('三秒之后把DSK一下掉。')
+        self.assertEqual((tm['delay'],tm['steps']),(3.0,['把DSK一下掉']))
+        for txt in ('把DSK1下掉','DSK1切掉','把DS一下掉','DS1切掉','关闭DS1'):
+            self.assertEqual(dsk.parse(txt,res,{},strict=False),dict(action='hide',dsk=1))
 
     def test_variants(self):
         p=schedule.parse('切到北京嘉宾后 2.5 秒，切预监')
@@ -44,6 +60,21 @@ class ScheduleParse(unittest.TestCase):
 
 class SchedulerTick(unittest.TestCase):
     def tearDown(self):schedule.clear()
+    def test_plain_timer_runs_without_cut(self):
+        schedule.clear(); calls=[]
+        base=time.monotonic()
+        schedule.add('','',0.4,['把DSK1下掉'],trigger_name='延时',exec_steps=['关闭DSK1'],timer=True)
+        schedule.tick('input4',base,lambda s:calls.append(s))
+        schedule.tick('input4',base+0.5,lambda s:calls.append(s))
+        for _ in range(100):
+            if calls:break
+            time.sleep(.01)
+        self.assertEqual(calls,['关闭DSK1'])
+        for _ in range(100):
+            if schedule.view()[-1]['state']=='done':break
+            time.sleep(.01)
+        self.assertEqual(schedule.view()[-1]['state'],'done')
+
     def test_exec_steps_are_used(self):
         schedule.clear(); calls=[]
         schedule.tick('input4',0.0,lambda s:calls.append(s))

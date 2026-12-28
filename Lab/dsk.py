@@ -41,19 +41,20 @@ def parse(text,resolve=None,ctx=None,strict=True):
     s=_clean(text)
     ctx=ctx or {}
     suffix=r'(?:里面|里|中|上)?'
-    # hide / take off
-    m=re.fullmatch(r'(?:把|将)?(?:关掉|关闭|撤下|撤掉|下掉|取消)?dsk([1-4])(?:关掉|关闭|撤下|撤掉|下掉|关|撤|取消|下)?',s)
-    if m and re.search('关|撤|取消|下',s):return dict(action='hide',dsk=_dsk_num(m[1]))
-    m=re.fullmatch(r'(?:把|将)?(?:关掉|关闭|撤下|撤掉|下掉)(?:dsk)?([1-4])',s)
+    # hide / take off（下掉/切掉/收掉/撤掉/关掉 等口语）
+    HIDE=r'(?:关掉|关闭|关上|撤下|撤掉|下掉|切掉|收掉|切走|撤走|取消|关|撤|下)'
+    m=re.fullmatch(r'(?:把|将)?(?:'+HIDE+r')?dsk?([1-4])(?:'+HIDE+r')?',s)
+    if m and re.search(r'关|撤|取消|下|切掉|收掉|切走|撤走',s):return dict(action='hide',dsk=_dsk_num(m[1]))
+    m=re.fullmatch(r'(?:把|将)?(?:'+HIDE+r')(?:dsk)?([1-4])',s)
     if m:return dict(action='hide',dsk=_dsk_num(m[1]))
     # scale: 把DSK1缩放到35% / DSK1大小百分之三十 / DSK1显示比例调到30%
-    m=re.fullmatch(r'(?:把|将)?dsk([1-4])(?:的)?(?:显示)?(?:大小|缩放|比例|画面|尺寸)?(?:调到|调成|调至|设为|设置为|改为|改成|缩放到|缩放为|缩放|放大到|缩小到|至|到|为)?(?:百分之)?([0-9.]+)%?(?:左右)?',s)
+    m=re.fullmatch(r'(?:把|将)?dsk?([1-4])(?:的)?(?:显示)?(?:大小|缩放|比例|画面|尺寸)?(?:调到|调成|调至|设为|设置为|改为|改成|缩放到|缩放为|缩放|放大到|缩小到|至|到|为)?(?:百分之)?([0-9.]+)%?(?:左右)?',s)
     if m and ('%' in s or '百分之' in text or '缩放' in s or '大小' in s or '比例' in s):
         pct=m[2]
         if '%' not in s and '百分之' not in text and float(pct)<=2: pct=float(pct)*100
         return dict(action='scale',dsk=_dsk_num(m[1]),scale=_scale_from(pct))
     # corner / position: DSK1放到右上角, 作为包装上到右上角, 把DSK1移到右上角
-    m=re.fullmatch(r'(?:把|将)?(?:dsk([1-4]))?(?:作为)?(?:包装|角标|画面|它|片子|小片)?(?:放在|放到|放进|放入|移到|移|摆到|摆在|调到|调至|上到|到|至|在|上)?(?:画面的?|屏幕的?)?(右上角|左上角|右下角|左下角|居中)',s)
+    m=re.fullmatch(r'(?:把|将)?(?:dsk?([1-4]))?(?:作为)?(?:包装|角标|画面|它|片子|小片)?(?:放在|放到|放进|放入|移到|移|摆到|摆在|调到|调至|上到|到|至|在|上)?(?:画面的?|屏幕的?)?(右上角|左上角|右下角|左下角|居中)',s)
     if m and ('角' in s or '居中' in s):
         n=_dsk_num(m[1]) if m[1] else ctx.get('dsk')
         if not n:
@@ -61,13 +62,13 @@ def parse(text,resolve=None,ctx=None,strict=True):
             return None
         return dict(action='corner',dsk=n,corner=CORNERS[m[2]],scale=PKG_SCALE)
     # explicit position: DSK1位置 x=1.0 y=-0.6 / DSK1坐标1.0,-0.6
-    m=re.fullmatch(r'(?:把|将)?dsk([1-4])(?:的)?(?:位置|坐标)(?:调到|设为|设置为|改为|移到|放到|到|至)?x?[=＝]?([-+]?[0-9.]+)y?[=＝]?([-+]?[0-9.]+)',s)
+    m=re.fullmatch(r'(?:把|将)?dsk?([1-4])(?:的)?(?:位置|坐标)(?:调到|设为|设置为|改为|移到|放到|到|至)?x?[=＝]?([-+]?[0-9.]+)y?[=＝]?([-+]?[0-9.]+)',s)
     if m:
         return dict(action='position',dsk=_dsk_num(m[1]),x=float(m[2]),y=float(m[3]))
     # show source on DSK: 把X上到DSK1 / X放到DSK1里面 / 把X送进DSK1
-    m=re.fullmatch(r'(?:把|将)?(.+?)(?:作为|上到|上至|放到|放进|放入|送到|送进|加进|加到|上|进到|接进|接入|切到|切进)dsk([1-4])(?:的)?(?:信号源|信号|来源|输入源|画面源)?'+suffix,s)
+    m=re.fullmatch(r'(?:把|将)?(.+?)(?:作为|上到|上至|放到|放进|放入|送到|送进|加进|加到|上|进到|接进|接入|切到|切进)dsk?([1-4])(?:的)?(?:信号源|信号|来源|输入源|画面源)?'+suffix,s)
     if not m:
-        m=re.fullmatch(r'(?:把|将)?dsk([1-4])(?:上到|切到|换到|换成|改成|设为|用|放)(.+)',s)
+        m=re.fullmatch(r'(?:把|将)?dsk?([1-4])(?:上到|切到|换到|换成|改成|设为|用|放)(.+)',s)
         if m:label,nt=m[2],m[1]
         else:label=None
     else:label,nt=m[1],m[2]
