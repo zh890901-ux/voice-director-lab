@@ -44,6 +44,17 @@ class ScheduleParse(unittest.TestCase):
 
 class SchedulerTick(unittest.TestCase):
     def tearDown(self):schedule.clear()
+    def test_exec_steps_are_used(self):
+        schedule.clear(); calls=[]
+        schedule.tick('input4',0.0,lambda s:calls.append(s))
+        schedule.add('input6','input6',1.0,['把新加坡记者作为 DSK 一的信号源','放在画面的右上角'],
+                     trigger_name='香港连线',exec_steps=['input7上到DSK1','DSK1放到右上角'])
+        schedule.tick('input6',0.1,lambda s:calls.append(s))
+        schedule.tick('input6',1.2,lambda s:calls.append(s))
+        for _ in range(100):
+            if len(calls)>=2:break
+            time.sleep(.01)
+        self.assertEqual(calls,['input7上到DSK1','DSK1放到右上角'])
     def test_trigger_then_delay_then_run(self):
         schedule.clear()
         calls=[]

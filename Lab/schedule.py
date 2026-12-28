@@ -47,12 +47,13 @@ def parse(text):
     if not steps:return None
     return dict(trigger=trigger,delay=delay,steps=steps,raw=text)
 
-def add(trigger,target,delay,steps,trigger_name=''):
+def add(trigger,target,delay,steps,trigger_name='',exec_steps=None):
     global _seq
     with _lock:
         _seq+=1
         job=dict(id=_seq,trigger=trigger,target=target,triggerName=trigger_name or trigger,delay=delay,
-                 steps=list(steps),state=STATE,created=time.time(),due=None,results=[],error='')
+                 steps=list(steps),exec_steps=list(exec_steps) if exec_steps else None,
+                 state=STATE,created=time.time(),due=None,results=[],error='')
         _jobs.append(job)
         del _jobs[:-12]
         return dict(job)
@@ -88,7 +89,7 @@ def tick(pgm,now,runner):
 def _run(job,runner):
     results=[]
     ok=True
-    for step in job['steps']:
+    for step in (job.get('exec_steps') or job['steps']):
         try:
             msg=runner(step) or ''
             results.append(dict(step=step,ok=True,message=str(msg)[:160]))

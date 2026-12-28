@@ -141,17 +141,31 @@ def apply(tc,cmd,r=None):
         if r is not None and (r.get('epoch'),r.get('rev'))!=(tc.epoch,tc.rev):raise ValueError('台面已变化，请重新发令')
         if act=='show':
             src=cmd['source']; name=_expected_name(src)
+            _,before=_dsk(dev,n)
+            was_on=before=='true'
             _sc(dev,f'main_dsk{n}_select_named_input',name)
             ok=_wait(dev,lambda: _dsk(dev,n)[0].lower()==src,timeout=2.0)
             if not ok:raise ValueError(f'DSK{n} 切换信号后回读不符（期望 {src}）')
-            _sc(dev,f'main_dsk{n}_take','true')
+            # TC 的 main_dskN_take 是切换动作而不是置位：已开启时再发一次会把它关掉
+            if was_on:
+                if not _wait(dev,lambda: _dsk(dev,n)[1]=='true',timeout=0.7):
+                    _sc(dev,f'main_dsk{n}_take','true')
+            else:
+                _sc(dev,f'main_dsk{n}_take','true')
             on=_wait(dev,lambda: _dsk(dev,n)[1]=='true',timeout=3.5)
             if not on:raise ValueError(f'DSK{n} 已选 {src} 但切入未回读，请检查 TC 画面')
-            msg=f'DSK{n} ← {src.upper()} · 已切入并回读'
+            msg=(f'DSK{n} ← {src.upper()} · 原已开启，切换信号并保持回读' if was_on
+                 else f'DSK{n} ← {src.upper()} · 已切入并回读')
             with tc.guard:
                 tc.updated=time.monotonic();tc.invalidate();tc.log(msg)
             return msg
         if act=='hide':
+            _,before=_dsk(dev,n)
+            if before!='true':
+                msg=f'DSK{n} 已是关闭状态，未重复发送'
+                with tc.guard:
+                    tc.updated=time.monotonic();tc.invalidate();tc.log(msg)
+                return msg
             _sc(dev,f'main_dsk{n}_take','false')
             off=_wait(dev,lambda: _dsk(dev,n)[1]=='false',timeout=3.5)
             msg=f'DSK{n} 已关闭' if off else f'DSK{n} 已发送关闭，但回读未确认'

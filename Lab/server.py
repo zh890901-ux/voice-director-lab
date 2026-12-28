@@ -207,7 +207,8 @@ def _handle_scheduled(text,r):
         if not re.fullmatch(r'input\d+|ddr[1-4]|v[1-8]',target):raise ValueError('触发目标必须是输入、播放器或 ME')
     except ValueError as e:
         raise ValueError('已识别为延时联动，但触发信号「'+info['trigger']+'」无法确认：'+str(e)) from None
-    bad=[];ctx={'dsk':None};resolver=_dsk_resolver();has_dsk=False
+    bad=[];ctx={'dsk':None};resolver=_dsk_resolver();has_dsk=False;canon=[]
+    CORNER_CN={'tr':'右上角','tl':'左上角','br':'右下角','bl':'左下角','c':'居中'}
     for step in info['steps']:
         try:
             cmd=dsk.parse(step,resolver,ctx,strict=False)
@@ -216,9 +217,16 @@ def _handle_scheduled(text,r):
         if cmd:
             has_dsk=True
             if cmd.get('dsk'):ctx['dsk']=cmd['dsk']
+            n=cmd['dsk']
+            if cmd['action']=='show':canon.append(f"{cmd['source']}上到DSK{n}")
+            elif cmd['action']=='hide':canon.append(f"关闭DSK{n}")
+            elif cmd['action']=='scale':canon.append(f"DSK{n}缩放到{round(cmd['scale']*100,1)}%")
+            elif cmd['action']=='corner':canon.append(f"DSK{n}放到{CORNER_CN[cmd['corner']]}")
+            else:canon.append(f"DSK{n}位置x={cmd['x']}y={cmd['y']}")
             continue
         ok,why=_step_support(step)
         if not ok:bad.append((step,why))
+        else:canon.append(step)
     if bad:
         detail='；'.join('「'+s+'」— '+w for s,w in bad)
         raise ValueError('已理解为延时联动：切到「'+info['trigger']+'」('+target.upper()+') 后 '+str(info['delay'])+' 秒，依次执行：'
@@ -227,7 +235,7 @@ def _handle_scheduled(text,r):
         raise ValueError('请先开启预监直送或彩排直控，再登记联动计划')
     if has_dsk and not getattr(tc,'free',False):
         raise ValueError('该联动包含 DSK 操作（会修改主输出画面），请先开启「彩排直控」再登记')
-    job=schedule.add(target,target,info['delay'],info['steps'],trigger_name=info['trigger'])
+    job=schedule.add(target,target,info['delay'],info['steps'],trigger_name=info['trigger'],exec_steps=canon)
     hint=('已登记联动 #'+str(job['id'])+'：切到 '+info['trigger']+'('+target.upper()+') 后 '+str(info['delay'])+' 秒执行 '
           +'；'.join(info['steps'])+'（每步仍按当前权限与回读校验）')
     return dict(tc_dispatch(dict(op='view')),hint=hint,schedule=schedule.view())
@@ -390,8 +398,15 @@ def tick():
             pass
         time.sleep(.025)
 def run_scheduled(step):
-    with tc.guard:epoch,rev=tc.epoch,tc.rev
-    out=tc_action(dict(op='plan',text=step,direct=True,epoch=epoch,rev=rev,budget=1800))
+    for attempt in range(20):
+        with tc.guard:epoch,rev=tc.epoch,tc.rev
+        try:
+            out=tc_action(dict(op='plan',text=step,direct=True,epoch=epoch,rev=rev,budget=1800))
+            break
+        except ValueError as e:
+            if '正在核对' in str(e) and attempt<19:
+                time.sleep(.25);continue
+            raise
     hint=(out.get('hint') or '').strip()
     if not hint or '未发送' in hint or '只读预演' in hint:
         raise ValueError(hint or '步骤未执行')
