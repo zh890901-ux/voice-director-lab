@@ -168,7 +168,7 @@ class TC2(unittest.TestCase):
             self.c.poll()
             self.assertIn('No route',self.c.err)
             self.assertEqual(self.c.read_failures,2)
-        with patch.dict(server.os.environ,LAB_TC2=self.c.dev.host):
+        with patch.dict(server.os.environ,LAB_TC2=self.c.dev.host,LAB_TC2_PORT=str(self.c.dev.port)):
             self.c.poll()
             self.assertRaises(ValueError,self.run_cmd,'resumePreview',host=self.c.dev.host)
             self.c.poll()

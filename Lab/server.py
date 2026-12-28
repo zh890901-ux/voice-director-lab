@@ -202,7 +202,7 @@ def tc_dispatch(r):
             tc.tick()
             if (not tc.dev or tc.busy or tc.arm or not tc.ready() or tc.epoch!=r.get('epoch')
                 or tc.rev!=r.get('rev') or r.get('host')!=tc.dev.host
-                or tc.dev.port!=80 or os.getenv('LAB_TC2')!=tc.dev.host):
+                or tc.dev.port!=int(os.getenv('LAB_TC2_PORT','5952')) or os.getenv('LAB_TC2')!=tc.dev.host):
                 raise ValueError('请核对 TC2 地址，等待两次稳定回读')
             tc.stop()
             tc.quick=True
@@ -271,7 +271,7 @@ class Handler(BaseHTTPRequestHandler):
     def host(self):return self.headers.get('Host')=='127.0.0.1:'+str(self.server.server_port)
     def do_GET(self):
         if not self.host():return self.out({},403)
-        if self.path=='/ping':return self.out({'app':'director-lab-2','voice':'tc2-studio2','tc2':bool(os.getenv('LAB_TC2')),'tc2Host':os.getenv('LAB_TC2',''),'network':network_status()})
+        if self.path=='/ping':return self.out({'app':'director-lab-2','voice':'tc2-studio2','tc2':bool(os.getenv('LAB_TC2')),'tc2Host':os.getenv('LAB_TC2',''),'tc2Port':int(os.getenv('LAB_TC2_PORT','5952')),'network':network_status()})
         if re.fullmatch('/rehearsal/(?:ME[123]|TX(?:0[1-9]|1[012]))[.]png',self.path.split('?')[0]):
             data=(BASE/self.path.split('?')[0][1:]).read_bytes()
             self.send_response(200);self.send_header('Content-Type','image/png');self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(data);return
@@ -422,7 +422,7 @@ if __name__=='__main__':
             if json.load(r).get('app')!='director-lab-2':raise
         webbrowser.open(url);sys.exit()
     if os.getenv('LAB_TC2'):
-        tc.action(dict(op='connect',host=os.getenv('LAB_TC2'),port=int(os.getenv('LAB_TC2_PORT','80'))))
+        tc.action(dict(op='connect',host=os.getenv('LAB_TC2'),port=int(os.getenv('LAB_TC2_PORT','5952'))))
         tc.quick=True
     threading.Thread(target=poll_names,daemon=True).start()
     threading.Thread(target=poll_tc,daemon=True).start()

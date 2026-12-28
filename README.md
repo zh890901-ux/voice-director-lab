@@ -78,9 +78,10 @@ cd Lab && ./.venv/bin/python launcher.py
 - 常用环境变量：
   - `LAB_PORT=18778`：指定本机服务端口
   - `LAB_TC2=192.168.100.2`：启动后只读连接该 TC2 彩排机并开启预监直送（当前实验室默认地址；更换网段只改这里）
+  - `LAB_TC2_PORT`：TC2 的 HTTP/WebSocket 端口，默认 **5952**（TriCaster 除 80 外的内置备用 HTTP API 端口，LivePanel 与 WebSocket 视频流同样可用；若 TC 的 80 端口被其它服务占用可改用它）
   - `DASHSCOPE_API_KEY=...`：百炼 Key；也可在页面「语音设置」临时填写（仅存进程内存，重启失效）
   - `TC_REGION=intl`：使用新加坡地域（默认北京）
-- TC2 真机联调：`Lab/TC2联调.command`（默认连接 `192.168.100.2`，可用 `LAB_TC2` 覆盖）。页面地址默认 `http://127.0.0.1:18778/`。
+- TC2 真机联调：`Lab/TC2联调.command`（默认连接 `192.168.100.2:5952`，可用 `LAB_TC2` / `LAB_TC2_PORT` 覆盖）。页面地址默认 `http://127.0.0.1:18778/`。
 
 > 安全约定：**不要把 `DASHSCOPE_API_KEY`、个人路径、`.venv/`、`*.log` 提交到仓库**；`.gitignore` 已屏蔽。API Key 只在进程内存中使用，不落盘。
 

@@ -82,6 +82,7 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('--apply',action='store_true')
     ap.add_argument('--host',default=os.getenv('LAB_TC2','192.168.100.2'))
+    ap.add_argument('--port',type=int,default=int(os.getenv('LAB_TC2_PORT','5952')))
     ap.add_argument('--me',nargs='*',default=['ME1','ME2','ME3'])
     ap.add_argument('--dry',action='store_true')
     a=ap.parse_args()
@@ -96,6 +97,6 @@ if __name__=='__main__':
     import sys
     sys.path.insert(0,str(BASE.parent))
     from Director.tricaster import TriCaster
-    dev=TriCaster(a.host,80)
+    dev=TriCaster(a.host,a.port)
     res=apply_all(dev,a.me,dry=a.dry)
     print(json.dumps(res,ensure_ascii=False,indent=2))
