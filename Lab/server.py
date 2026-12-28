@@ -5,7 +5,7 @@ from pathlib import Path
 from agent import Agent,NAMES,PROFILES
 import channel_plan as cp
 rename=cp.Rename()
-import qwen_api,logging,live,nlu,schedule
+import qwen_api,logging,live,nlu,schedule,dsk
 from agent import compile_plan,program_config,PROGRAM_PATH,PEOPLE,clean
 import copy
 stream=None
@@ -90,6 +90,15 @@ def set_me_mode(tc,me,want,r):
                 return 'ME'+me[1:]+(' · Effect 模式' if want=='effect' else ' · Mix 模式')+' · 已回读'
         raise ValueError('ME'+me[1:]+' 模式切换后回读不符，请核对真机')
 
+def _dsk_resolver():
+    with tc.guard:
+        table=names.sync(tc.dev) if tc.dev else {}
+        pvw=tc.rows[1]
+    program=controller.st['program']
+    def resolve_label(label):
+        return DeviceSignals(table,sources,program).resolve(label)
+    return resolve_label
+
 def _plan_once(r,text):
     with tc.guard:
         dev=tc.dev
@@ -108,6 +117,13 @@ def _plan_once(r,text):
         msg=set_me_mode(tc,me_mode[0],me_mode[1],r)
         return dict(tc_dispatch(dict(op='view')),hint=msg)
     program=controller.st['program']
+    try:
+        dsk_cmd=dsk.parse(text,_dsk_resolver(),{})
+    except ValueError as e:
+        raise ValueError(str(e)+'，未发送') from None
+    if dsk_cmd:
+        hint=dsk.apply(tc,dsk_cmd,r)
+        return dict(tc_dispatch(dict(op='view')),hint=hint)
     try:
         layout=tc_windows.parse_layout(text,program['me'])
     except ValueError as e:
@@ -154,8 +170,6 @@ def _plan_miss(exc):
 
 def _step_support(text):
     program=controller.st['program']
-    if re.search(r'dsk|包装|角标|右上角|左上角|右下角|左下角|字幕条|人名条位',text,re.I):
-        return False,'DSK/包装角标定位尚未接入 TC2 控制（需先绑定素材与位置预设）'
     try:
         if tc_windows.parse_layout(text,program['me']):return True,''
     except ValueError as e:return False,str(e)
@@ -193,8 +207,16 @@ def _handle_scheduled(text,r):
         if not re.fullmatch(r'input\d+|ddr[1-4]|v[1-8]',target):raise ValueError('触发目标必须是输入、播放器或 ME')
     except ValueError as e:
         raise ValueError('已识别为延时联动，但触发信号「'+info['trigger']+'」无法确认：'+str(e)) from None
-    bad=[]
+    bad=[];ctx={'dsk':None};resolver=_dsk_resolver();has_dsk=False
     for step in info['steps']:
+        try:
+            cmd=dsk.parse(step,resolver,ctx,strict=False)
+        except ValueError as e:
+            bad.append((step,str(e)));continue
+        if cmd:
+            has_dsk=True
+            if cmd.get('dsk'):ctx['dsk']=cmd['dsk']
+            continue
         ok,why=_step_support(step)
         if not ok:bad.append((step,why))
     if bad:
@@ -203,6 +225,8 @@ def _handle_scheduled(text,r):
                          +'；'.join(info['steps'])+'。其中 '+detail+'。未登记执行；请先确认素材/位置预设或改用已支持的步骤。')
     if not (tc.quick or tc.arm or getattr(tc,'free',False)):
         raise ValueError('请先开启预监直送或彩排直控，再登记联动计划')
+    if has_dsk and not getattr(tc,'free',False):
+        raise ValueError('该联动包含 DSK 操作（会修改主输出画面），请先开启「彩排直控」再登记')
     job=schedule.add(target,target,info['delay'],info['steps'],trigger_name=info['trigger'])
     hint=('已登记联动 #'+str(job['id'])+'：切到 '+info['trigger']+'('+target.upper()+') 后 '+str(info['delay'])+' 秒执行 '
           +'；'.join(info['steps'])+'（每步仍按当前权限与回读校验）')

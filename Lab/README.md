@@ -385,3 +385,19 @@ ME 原生多窗模板仍需在 TC 的 Effect 模式里逐层设置位置/缩放/
 - 延时联动（新增 `Lab/schedule.py`）：支持「切 X 之后 N 秒，依次执行步骤」——按 PGM 变化触发，延迟 N 秒后把每一步送进正常 `tc_action(plan)` 管线逐条校验执行（不直写设备）；支持「取消联动」；界面 TC 面板显示联动状态（等待切出 / 倒计时 / 执行中 / 已完成 / 失败），`/tc view` 返回 `schedule`。真机实测「切远程专家之后 2 秒，ME1准备」：切到 INPUT10 后 2 秒自动把预监送到 V1 并回读。
 - 复合句「一会儿我会切远程专家，切远程专家之后五秒钟，把财经小编上到DSK一里面，然后作为包装上到右上角。」现在能解析出触发信号、延迟和两步动作，并明确报出：「把财经小编上到DSK一里面」与「作为包装上到右上角」尚未接入（DSK/包装角标定位未接入 TC2 控制）。已核对 TC2 当前 12 路信号名、文件浏览器（1692 条素材，无中文名）、DDR 列表、shortcut_states 与 macros_list：没有名为「财经小编」的信号/素材（最接近的是 INPUT9 财经小片）；`main_dsk1_select_named_input` 快捷指令可返回执行成功但回读不变，DSK 选择与右上角定位没有可用的 HTTP 控制路径。两步都不支持时联动不登记，避免假成功。
 - 测试：Lab 77 项（新增 `test_schedule.py` 4 项）+ Director 18 项通过。
+
+## 2026-12-28 16:45 · DSK1 显示/缩放/定位与「财经小编」纠错
+
+- **语音纠错**：`DeviceSignals.resolve` 增加唯一一字之差模糊匹配（长度≥3 且候选唯一），「财经小编」自动解析为 `input9`（财经小片）；系统 ASR 上下文仍以信号名「财经小片」为准。
+- **DSK 控制（Lab/dsk.py）**：支持主输出 DSK1–4；已实测固件要点：
+  - `main_dsk1_select_named_input` 值需大写 `INPUT9`（小写不生效），回读 `main_dsk1_select_named_input=input9`；
+  - `main_dsk1_take=true/false` 切入/关闭，淡入约 2 秒后 `take/value` 回读变化；
+  - 定位器快捷键 `main_dsk1_positioning_and_crop_enable`、`main_dsk1_keep_aspectratio`、`main_dsk1_scale_x/_scale_y`（0.35=35%）、`main_dsk1_position_x/_position_y`（单位与 ME 层一致，px/540）可用；位置/缩放无 shortcut_states 回读，以 TC 画面为准（`main_dsk1_scale_reset` / `_positioning_and_crop_reset` 复位）。
+- **语音口令**（需在 TC2 面板开启「彩排直控」，DSK 改动会影响主输出）：
+  - 「把财经小片（或财经小编）上到 DSK1」→ 选源并切入（回读确认）；
+  - 「DSK1 缩放到 35%」「DSK1 大小百分之三十」；
+  - 「DSK1 放到右上角 / 左上角 / 右下角 / 左下角 / 居中」→ 默认作为包装 35% + 对应角（x=1.1, y=-0.606 为右上）；
+  - 「DSK1 位置 x=1.0 y=-0.6」→ 直接指定位置；「关闭 DSK1」。
+- **延时联动**：复合句「一会儿我会切远程专家，切远程专家之后五秒钟，把财经小编上到 DSK1 里面，然后作为包装上到右上角」现在两步都能解析支持（`财经小编→input9`、`作为包装上到右上角→DSK1 35% 右上`）；因含 DSK 操作，登记时会要求先开启「彩排直控」。
+- **真机实测**：彩排直控下依次执行「把财经小编上到DSK一里面」→ DSK1 回读 input9/take=true，抓帧全屏青色画面；「DSK1缩放到35%」→ 画面缩到约 35%；「DSK1放到右上角」→ 抓帧确认缩放画面位于右上角；「关闭DSK1」→ 回读 take=false 画面恢复 INPUT4。测试后已关闭彩排直控。
+- 测试：Lab 78 项 + Director 18 项通过。

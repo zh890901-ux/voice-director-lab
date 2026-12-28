@@ -1,7 +1,7 @@
 import sys,time,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-import schedule, server
+import schedule, server, dsk
 
 class ScheduleParse(unittest.TestCase):
     def test_user_sentence(self):
@@ -17,11 +17,17 @@ class ScheduleParse(unittest.TestCase):
         self.assertEqual(p['steps'],['ME1准备','切预监'])
         self.assertIsNone(schedule.parse('三视窗准备'))
 
-    def test_unsupported_steps_are_named(self):
-        ok,why=server._step_support('把财经小编上到DSK一里面')
-        self.assertFalse(ok); self.assertIn('DSK',why)
-        ok,why=server._step_support('作为包装上到右上角')
-        self.assertFalse(ok); self.assertIn('包装',why)
+    def test_dsk_steps_parsed_with_context(self):
+        res=lambda l:'input9' if '财经' in l else 'input10'
+        ctx={'dsk':None}
+        a=dsk.parse('把财经小编上到DSK一里面',res,ctx)
+        self.assertEqual((a['action'],a['dsk'],a['source']),('show',1,'input9'))
+        ctx['dsk']=a['dsk']
+        b=dsk.parse('作为包装上到右上角',res,ctx)
+        self.assertEqual((b['action'],b['dsk'],b['corner']),('corner',1,'tr'))
+        c=dsk.parse('DSK1缩放到35%',res,ctx)
+        self.assertEqual((c['action'],c['scale']),('scale',0.35))
+        self.assertEqual(dsk.parse('关闭DSK1',res,ctx)['action'],'hide')
         ok,_=server._step_support('ME1准备')
         self.assertTrue(ok)
 

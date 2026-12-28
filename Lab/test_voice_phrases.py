@@ -16,6 +16,12 @@ class WindowPhrases(unittest.TestCase):
         self.assertEqual(reg.resolve(parsed[1]['左'],window=True),'input1')
         self.assertEqual(reg.resolve(parsed[1]['右'],window=True),'input7')
 
+    def test_fuzzy_one_char_signal(self):
+        reg=signals.DeviceSignals(TABLE,sources,None)
+        self.assertEqual(reg.resolve('财经小编'),'input9')
+        self.assertEqual(reg.resolve('财经小片'),'input9')
+        with self.assertRaises(ValueError):reg.resolve('财经大字')
+
     def test_role_suffix_synonyms(self):
         reg=signals.DeviceSignals(TABLE,sources,None)
         for w in ('新加坡的专家','新加坡专家','新加坡的记者','上海的专家','北京的嘉宾'):

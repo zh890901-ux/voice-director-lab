@@ -76,6 +76,20 @@ def safe_label(s):
     return bool(re.fullmatch(r'[a-z0-9一-龥_-]{1,36}',s)) and not re.search(
         '切|别|不要|取消|如果|还是|然后|准备|预监|上屏|播出|吗|先等|停止|延时|秒|左右|再上|推子|静音|分贝',s)
 
+def _edit1(a,b):
+    if a==b:return True
+    la,lb=len(a),len(b)
+    if abs(la-lb)>1:return False
+    if la==lb:return sum(x!=y for x,y in zip(a,b))==1
+    if la>lb:a,b=b,a;la,lb=lb,la
+    i=j=diff=0
+    while i<la and j<lb:
+        if a[i]==b[j]:i+=1;j+=1
+        else:
+            diff+=1;j+=1
+            if diff>1:return False
+    return True
+
 class DeviceSignals:
     def __init__(self,table,channels,program=None):
         self.table=table
@@ -168,6 +182,10 @@ class DeviceSignals:
                         if variant in self.aliases:ids.add(self.aliases[variant])
                 if len(ids)==1:k=next(iter(ids))
                 elif len(ids)>1:raise ValueError(x.upper()+' 重名 · '+', '.join(sorted(ids)))
+        if not k and len(x)>=3:
+            # 语音同音/近形纠错：只接受唯一的一字之差候选（如 财经小编 → 财经小片）
+            cand=[lid for label,lid in self.aliases.items() if len(label)>=3 and _edit1(x,label)]
+            if len(set(cand))==1:k=cand[0]
         if not k:raise ValueError(x.upper()+' 未同步或未登记，请核对真机信号表')
         if window and k.startswith('v'):raise ValueError('当前窗位只允许输入或播放器')
         return k
