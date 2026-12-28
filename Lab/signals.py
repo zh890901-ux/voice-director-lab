@@ -92,6 +92,24 @@ class DeviceSignals:
                     if a and a not in self.fixed:self.lookup[a].add(k)
                 if re.fullmatch(r'.+(?:嘉宾|记者|连线)',x) and '的' not in x:
                     self.lookup[x[:-2]+'的'+x[-2:]].add(k)
+        # 同一地区/前缀下的角色叫法互通：如「新加坡的专家 / 新加坡专家」→ 新加坡记者。
+        # 只扩展已被真机名称确认的前缀，冲突交给 conflicts 报出。
+        ROLE_SUFFIX=('主持人','记者','嘉宾','连线','专家','老师','代表','研究员','分析师')
+        extra={}
+        for k,fields in table.items():
+            if k not in channels:continue
+            for label in fields.values():
+                x=word(label)
+                if not safe_label(x):continue
+                for suf in ROLE_SUFFIX:
+                    if x.endswith(suf) and len(x)>len(suf)+1:
+                        base=x[:-len(suf)]
+                        for target_suf in ROLE_SUFFIX:
+                            for variant in (base+target_suf,base+'的'+target_suf):
+                                if variant in self.fixed or camera(variant) or variant in self.lookup:continue
+                                extra.setdefault(variant,set()).add(k)
+                        break
+        for variant,ids in extra.items():self.lookup[variant].update(ids)
         self.unresolved={}
         if program:
             # Resolve roles against original observations, never against other derived aliases.
@@ -127,14 +145,29 @@ class DeviceSignals:
 
     def resolve(self,label,window=False):
         x=word(label)
+        # 口语填充词：呃/嗯/啊/额/那个/这个 等不影响实体
+        x=re.sub(r'^(?:呃|嗯|啊|额|唉|那个|这个|就是)+','',x)
+        x=re.sub(r'(?:呃|嗯|啊|额)+$','',x)
         n=camera(x)
         if n:x='cam'+n
         if x in self.unresolved:raise ValueError('节目绑定 '+self.unresolved[x].upper()+' 未同步，请核对真机信号表')
         if x in self.conflicts:raise ValueError(x.upper()+' 重名 · '+', '.join(self.conflicts[x]))
-        if x not in self.aliases and '的' in x and re.fullmatch(r'.+的(?:嘉宾|记者|连线)',x):
-            x=x.replace('的','')
-            if x in self.conflicts:raise ValueError(x+' 重名 · '+', '.join(self.conflicts[x]))
         k=self.aliases.get(x)
+        if not k and '的' in x and re.fullmatch(r'.+的(?:主持人|嘉宾|记者|连线|专家|老师|代表|研究员|分析师)',x):
+            y=x.replace('的','')
+            if y in self.conflicts:raise ValueError(y+' 重名 · '+', '.join(self.conflicts[y]))
+            k=self.aliases.get(y)
+        if not k:
+            # 角色后缀互换：新加坡的专家 → 新加坡记者 / 新加坡的记者
+            m=re.fullmatch(r'(.+?)的?(主持人|嘉宾|记者|连线|专家|老师|代表|研究员|分析师)',x)
+            if m:
+                ids=set()
+                for suf in ('主持人','记者','嘉宾','连线','专家','老师','代表','研究员','分析师'):
+                    for variant in (m[1]+suf,m[1]+'的'+suf):
+                        if variant in self.conflicts:raise ValueError(variant+' 重名 · '+', '.join(self.conflicts[variant]))
+                        if variant in self.aliases:ids.add(self.aliases[variant])
+                if len(ids)==1:k=next(iter(ids))
+                elif len(ids)>1:raise ValueError(x.upper()+' 重名 · '+', '.join(sorted(ids)))
         if not k:raise ValueError(x.upper()+' 未同步或未登记，请核对真机信号表')
         if window and k.startswith('v'):raise ValueError('当前窗位只允许输入或播放器')
         return k

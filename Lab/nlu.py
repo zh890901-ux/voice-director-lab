@@ -29,13 +29,18 @@ def compact_context(context):
     return dict(当前主输出=context.get('pgm'),当前预监=context.get('pvw'),
                 信号=signals,ME登记=context.get('windows') or {},
                 模板={k:dict(层=v.get('layers'),输入=v.get('inputs')) for k,v in (context.get('templates') or {}).items()},
+                最近口令=context.get('recent') or [],
                 节目=(context.get('program') or {}).get('title',''))
 
 SYSTEM=('你是直播导播口令理解器，把一句口语改写成一条最短的标准口令。只输出 JSON，格式 {"cmd":"...","confidence":0到1}。'
         '规则：1) 目标信号只能使用上下文「信号」里出现过的名称或 id，禁止编造；2) 准备/备/预监/看一下 → "X准备"；'
         '硬切/切/切到/直接切/切出去/上主输出 → "切X"；窗口或ME模板名可直接作为信号，如 "ME1准备"；'
         '3) 一次只输出一条口令，多个动作用分号也视为无效；4) 疑问、否定、条件、转述、闲聊、含糊、目标不在列表或拿不准 → '
-        '{"cmd":"","confidence":0}；5) 不得添加原话没有的动作、数字或方向。')
+        '{"cmd":"","confidence":0}；5) 不得添加原话没有的动作、数字或方向。'
+        '6) 窗数不是 ME 编号：「双视窗/两窗」=2 窗，「三视窗/三窗/三分屏」=3 窗（对应 3 层模板，例如 ME2），'
+        '绝不能把「三视窗」写成 ME3，「四窗」写成 ME4；原话没明确说 ME 几时，cmd 里不要写 ME 编号（直接写「双窗…」「三视窗准备」即可）。'
+        '7) 原话可能含语音识别错字或同音词（如「双十创」≈「双视窗」、「背」≈「准备」），'
+        '请结合信号表、模板层数、当前 PGM/PVW 和最近口令推断；只在很有把握时输出，否则输出空。')
 
 def _parse(reply):
     if not isinstance(reply,str):return '',''
@@ -63,6 +68,32 @@ def interpret(text,context,key,region,timeout=1.8):
     cmd,_=_parse(reply)
     return clean_cmd(cmd)
 
+def _window_count(text):
+    t=re.sub(r'\s+','',text)
+    m=re.search(r'([二两2三3四4])\s*(?:视窗|窗|框|分屏)',t)
+    if not m:return None
+    return {'二':2,'两':2,'2':2,'三':3,'3':3,'四':4,'4':4}[m[1]]
+
+def _consistent(text,cmd,context):
+    """LLM 改写不得把「N 视窗」误映射到层数不符的 ME，也不得偷换显式 ME 编号。"""
+    try:
+        count=_window_count(text)
+        explicit=re.search(r'me\s*([1-8])',word(text))
+        tpl=(context or {}).get('templates') or {}
+        m=re.search(r'me\s*([1-8])',word(cmd))
+        if explicit and m and m[1]!=explicit[1]:return False
+        if count:
+            if m and not explicit:
+                info=tpl.get('ME'+m[1]) or tpl.get('me'+m[1]) or {}
+                layers=info.get('层') or info.get('layers')
+                # 没有模板信息时不能证明层数一致，同样拒绝（宁可不执行）
+                if not layers or int(layers)!=count:return False
+            if '双窗' in cmd and count!=2:return False
+            if count==3 and ('me3' in word(cmd).replace('me3窗','')):return False
+        return True
+    except Exception:
+        return True
+
 def suggest_correction(text,context,key,region,budget=2000,miss=True):
     """Return one locally-validated-looking canonical command, or ''. Never raises."""
     if not miss or not key:return ''
@@ -74,6 +105,7 @@ def suggest_correction(text,context,key,region,budget=2000,miss=True):
     timeout=max(.8,min(2.2,(budget or 2000)/1000-.35))
     try:cmd=clean_cmd(interpret(text,context,key,region,timeout))
     except Exception:cmd=''
+    if cmd and not _consistent(text,cmd,context):cmd=''
     if cmd and cmd!=text:
         _cache[k]=(time.monotonic(),cmd)
         if len(_cache)>64:

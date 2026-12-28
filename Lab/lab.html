@@ -166,7 +166,7 @@ function eligible(j){
  return !!j?.token&&j.token===approved&&!busy&&!recording&&$('input').value.trim()===j.plan?.text
 }
 function showConfig(j){
- put('modelInfo',j.asrModel ? j.asrModel+' · 即时热词已关闭' : '旧服务，请重新双击启动语音导播');
+ put('modelInfo',j.asrModel ? j.asrModel+' · 边听边显示 · 松开后整段复核终稿' : '旧服务，请重新双击启动语音导播');
  if(j.revision!==data.revision)invalidate();
  Object.assign(data,{qwen:j.qwen,region:j.region,revision:j.revision,layerControl:j.layerControl});
  put('configured',j.qwen?'已填写 · '+(j.region==='intl'?'新加坡':'北京')+' · 调用时反馈结果':'未填写');
@@ -234,7 +234,7 @@ function speechPlan(r,raw,ms){
  const normalized=raw.replaceAll('號','号').replaceAll('機','机').replaceAll('準','准').replaceAll('備','备').replaceAll('預','预').replaceAll('監','监');
  const corrected=repeat?'':hint&&hint!==raw.trim()&&!(linked()&&cleanScore(hint)===cleanScore(raw))?hint:normalized!==raw?normalized:'';
  score(r,raw,corrected||raw);
- const label=r.wav?'千问录音转写':'千问实时 · '+r.model;
+ const label=r.finalLabel||(r.wav?'千问录音转写':'千问实时 · '+r.model);
  put('timings','按下至首帧 '+r.first+' ms · 松开至终稿 '+ms+' ms');
  $('input').value=corrected||raw;
  put('heard',label+' · '+(repeat?'重复异常，请重说 · ':corrected?'推测为「'+corrected+'」，请核对机位 · ':'')+'原文 '+raw.slice(0,70));
@@ -435,7 +435,7 @@ async function act(op,text='',ms=0,fromSpeech=false,manual=false){
    if(!data.layerControl&&/[abcd]通道/i.test(text))return put('error','旧服务不支持按层改源，请重新启动 TC2 联调');
    const start=performance.now();
    if(!fromSpeech||fromSpeech.label==='浏览器听写')put('timings','');
-   rev++;await tcCall('plan',{text:text.trim(),direct:!!fromSpeech||manual,budget:Math.min(2600,4800-ms)});
+   rev++;await tcCall('plan',{text:text.trim(),direct:!!fromSpeech||manual,budget:Math.max(900,Math.min(2600,8000-ms))});
    put('timings',($('timings').textContent?$('timings').textContent+' · ':'')+'解析及设备往返 '+Math.round(performance.now()-start)+' ms');
    return
  }
@@ -759,12 +759,26 @@ async function finish(abort){
  put('voice','等待最终文字');
  if(r.wav){await transcribeClip(r);return}
  pushAudio(r,true);
- let timer;
+ let timer,rtErr=null;
  try{
   await Promise.race([r.pipe,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('听写超时，录音可在历史中复测')),Math.max(0,4600-performance.now()+r.released))})])
- }finally{clearTimeout(timer)}
- if(r.failure)throw r.failure;
- if(rev===r.id)await speechPlan(r,r.answer||'',Math.round(performance.now()-r.released))
+ }catch(e){rtErr=e}finally{clearTimeout(timer)}
+ if(r.failure)rtErr=r.failure;
+ let text=(r.answer||'').trim();
+ // 整段复核：完整 16k PCM 调 qwen3-asr-flash（带导播词表上下文）作为权威终稿；超时或失败则沿用实时终稿
+ if(r.clip?.pcm?.byteLength>=8000&&data.qwen){
+  put('voice','整段复核终稿');
+  let t2;
+  try{
+   const j=await Promise.race([api('qwen',r.clip.pcm),new Promise((_,rej)=>{t2=setTimeout(()=>rej(Error('整段复核超时')),text?3000:5000)})]);
+   clearTimeout(t2);
+   const refined=(j?.text||'').trim();
+   if(refined&&refined!==text)noteClip(r,'整段复核 '+(j.ms||'')+' ms · '+refined);
+   if(refined){r.answer=refined;r.finalLabel='千问整段终稿';text=refined}
+  }catch(e){clearTimeout(t2);noteClip(r,'整段复核未完成：'+e.message)}
+ }
+ if(!text)throw rtErr||Error('没有识别到文字');
+ if(rev===r.id)await speechPlan(r,text,Math.round(performance.now()-r.released))
  }catch(e){failedText(r,e)}finally{busy=false;$('talk').disabled=offline||!data?.qwen}
 }
 let nativeASR=null;

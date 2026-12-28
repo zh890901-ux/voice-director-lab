@@ -12,7 +12,7 @@ def clean(s):
     s=s.replace('再低半个分贝','低0.5分贝').replace('两个分贝','两分贝').replace('半个分贝','0.5分贝').replace('半分贝','0.5分贝')
     s=digits(s)
     for i,c in enumerate('零一二三四五六七八九'):s=s.replace(c,str(i))
-    s=s.replace('两秒','2秒').replace('两分贝','2分贝').replace('两机','2机').replace('两边','左右').replace('双视窗','双窗').replace('双框','双窗').replace('两分屏','双窗').replace('2分屏','双窗').replace('三分屏','3窗').replace('3分屏','3窗').replace('四分屏','4窗').replace('4分屏','4窗')
+    s=s.replace('两秒','2秒').replace('两分贝','2分贝').replace('两机','2机').replace('两边','左右').replace('双视窗','双窗').replace('双框','双窗').replace('两分屏','双窗').replace('2分屏','双窗').replace('三分屏','3窗').replace('3分屏','3窗').replace('四分屏','4窗').replace('4分屏','4窗').replace('三视窗','3窗').replace('3视窗','3窗').replace('三框','3窗').replace('四视窗','4窗').replace('4视窗','4窗').replace('四框','4窗').replace('两视窗','双窗').replace('两窗','双窗')
     s=re.sub(r'(\d+)s',r'\1秒',s)
     s=s.replace('抠绿','绿幕抠像').replace('扣绿','绿幕抠像').replace('叠加背景','背景用').replace('做底','做背景').replace('两个窗','双窗').replace('小片儿','小片')
     s=re.sub('^(?:导播|那个|麻烦你|麻烦|请你|请|给我|帮忙|帮我|咱们|来|先|把|我这边|现在)+','',s)

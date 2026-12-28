@@ -45,9 +45,38 @@ def parse_layers(text,registry=None):
         if pos==len(s):raise ValueError('指令未说完')
     return 'v'+me,rows
 
+LAYOUT_COUNT={'二':2,'两':2,'2':2,'三':3,'3':3,'四':4,'4':4}
+LAYOUT_ME={'一':'1','二':'2','三':'3','四':'4','五':'5','六':'6','七':'7','八':'8'}
+
+def parse_layout(text,preferred=None):
+    """只含窗数的口令（如「三视窗准备」「准备三视窗」「ME2三视窗准备」）→ 对应模板的 ME。
+
+    窗数是模板层数，不是 ME 编号：三视窗固定对应 3 层模板（当前 ME2），
+    绝不把「三视窗」当成 ME3。没有对应层数模板时明确拒绝。"""
+    import unicodedata
+    raw=re.sub(r'\s+','',unicodedata.normalize('NFKC',text)).lower()
+    m=re.fullmatch(r'(?:好(?:的)?|嗯|呃|啊|那)?(?:请|帮我)?(?:准备|预备|预监|把|将)?(?:me([1-8一二三四五六七八])(?:的)?)?([二两2三3四4])(?:视窗|窗|框)(?:准备|预备|预监|模板)?[。.]?',raw)
+    if not m:return None
+    count=LAYOUT_COUNT[m[2]]
+    if count not in (3,4):return None
+    explicit='v'+LAYOUT_ME.get(m[1],m[1]) if m[1] else None
+    if explicit:return explicit
+    try:
+        import studio
+        templates=studio.registry().get('templates',{})
+    except Exception:
+        templates={}
+    found=['v'+name[2:] for name,tpl in templates.items() if len(str(tpl.get('layers','')))==count]
+    if len(found)==1:return found[0]
+    if not found:raise ValueError(str(count)+' 视窗模板尚未建立，请先创建对应 ME 多窗模板')
+    if preferred and 'v'+preferred[1:] in found:return 'v'+preferred[1:]
+    raise ValueError('有多个 '+str(count)+' 视窗模板（'+' / '.join('ME'+k[1:] for k in sorted(found))+'），请说明 ME 编号')
+
 def parse_windows(text):
     text=digits(text)
     s=clean(text).rstrip('.')
+    # 真实口语常用「好，准备…」开头；去掉语气词与起手词，避免整句被拒
+    s=re.sub(r'^(?:好的?|嗯|呃|啊|额|行|可以|那(?:么)?|来|开始|继续|请|帮我)+','',s)
     if not ('双窗' in s or ('me' in s and re.search('[左右]',s)) or re.match('[左右]',s)):return None
     if re.search(r'不|别|停|取消|没|如果|假如|他说|说错|还是|吗|呢|[?？]|切|上屏|然后再上|等待|秒后',s):
         raise ValueError('疑问、否定、条件或附加动作，未改动双窗')

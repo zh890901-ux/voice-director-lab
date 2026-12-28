@@ -39,11 +39,15 @@ def poll_names():
 
 from tc_roundtrip import rehearse
 tc_gate=threading.Lock()
+recent=[]
 def device_context():
     with tc.guard:
         table,details,err=names.snapshot(tc.dev)
         catalog=DeviceSignals(table,sources,controller.st['program'])
+        reg=studio.registry().get('templates',{})
+        templates={name:dict(layers=len(str(tpl.get('layers',''))),inputs=list(tpl.get('inputs',[]))) for name,tpl in reg.items()}
         return dict(localRehearsal=studio.registry(),channelNames=table,signals=catalog.rows(),conflicts=catalog.conflicts,unresolved=catalog.unresolved,readback=details,
+                    templates=templates,recent=list(recent[-4:]),
                     windows=dict(getattr(tc.dev,'windows',{})),pgm=tc.rows[0],pvw=tc.rows[1],
                     tally=tc.lights,ready=tc.ready(),syncError=err)
 
@@ -105,6 +109,13 @@ def _plan_once(r,text):
         return dict(tc_dispatch(dict(op='view')),hint=msg)
     program=controller.st['program']
     try:
+        layout=tc_windows.parse_layout(text,program['me'])
+    except ValueError as e:
+        raise ValueError(str(e)+'，未发送')
+    if layout:
+        hint=tc_windows.prepare(tc,r,(layout,{}),program['me'],program)
+        return dict(tc_dispatch(dict(op='view')),hint='多视窗模板 · '+hint)
+    try:
         parsed=tc_windows.parse_layers(text)
     except ValueError:
         registry=DeviceSignals(names.sync(dev),sources,program)
@@ -143,6 +154,8 @@ def _plan_miss(exc):
 
 def handle_plan(r):
     text=r['text']
+    recent.append(text)
+    del recent[:-8]
     try:
         return _plan_once(r,text)
     except ValueError as first:
@@ -233,6 +246,22 @@ region='intl' if os.getenv('TC_REGION')=='intl' else 'cn'
 revision=0
 def config_state():
     return dict(qwen=bool(key),region=region,revision=revision,asrModel=live.MODEL,layerControl=True)
+_ASR_HINTS=['ME1','ME2','ME3','双视窗','三视窗','准备','预监','切出','切预监','左边','右边','左窗','右窗','一号机','camera一','DDR1','香港连线','新加坡记者','北京嘉宾','上海记者']
+def asr_context():
+    words=list(_ASR_HINTS)
+    try:
+        with tc.guard:
+            table=names.snapshot(tc.dev)[0] if tc.dev else {}
+        for k,fields in (table or {}).items():
+            for v in fields.values():
+                v=str(v).strip()
+                if v and v not in words:words.append(v)
+    except Exception:
+        pass
+    return ('电视导播口令语音识别。常见词与信号名：'+'、'.join(words[:90])
+            +'。口令示例：ME1准备、三视窗准备、双视窗准备，左边camera一，右边新加坡的专家、切预监。'
+             '注意区分“视窗/双视窗/三视窗”和“ME1/ME2/ME3”。')
+
 def qwen(raw,key,region):
     if not key:raise ValueError('没有配置千问密钥')
     f=io.BytesIO()
@@ -240,9 +269,20 @@ def qwen(raw,key,region):
         w.setparams((1,2,16000,0,'NONE',''))
         w.writeframes(raw)
     uri='data:audio/wav;base64,'+base64.b64encode(f.getvalue()).decode()
-    payload=dict(model='qwen3-asr-flash',stream=False,asr_options=dict(language='zh',enable_itn=False),
-                 messages=[dict(role='user',content=[dict(type='input_audio',input_audio=dict(data=uri))])])
-    return qwen_api.completion(payload,key,region,15)
+    user=dict(role='user',content=[dict(type='input_audio',input_audio=dict(data=uri))])
+    ctx=asr_context()
+    attempts=[
+        [dict(role='system',content=[dict(type='text',text=ctx)]),user],
+        [dict(role='system',content=ctx),user],
+        [user]]
+    last=None
+    for messages in attempts:
+        payload=dict(model='qwen3-asr-flash',stream=False,asr_options=dict(language='zh',enable_itn=False),messages=messages)
+        try:return qwen_api.completion(payload,key,region,15)
+        except ValueError as e:
+            last=e
+            if 'HTTP 400' not in str(e):raise
+    raise last
 def network_status():
     import socket,urllib.parse
     proxy=urllib.request.getproxies().get('https','')
