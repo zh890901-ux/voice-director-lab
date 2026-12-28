@@ -5,7 +5,7 @@ from pathlib import Path
 from agent import Agent,NAMES,PROFILES
 import channel_plan as cp
 rename=cp.Rename()
-import qwen_api,logging,live,nlu
+import qwen_api,logging,live,nlu,schedule
 from agent import compile_plan,program_config,PROGRAM_PATH,PEOPLE,clean
 import copy
 stream=None
@@ -152,10 +152,73 @@ def _plan_once(r,text):
 def _plan_miss(exc):
     return any(x in str(exc) for x in ('未匹配支持','未同步或未登记','无法唯一匹配','信号不唯一','请明确单路'))
 
+def _step_support(text):
+    program=controller.st['program']
+    if re.search(r'dsk|包装|角标|右上角|左上角|右下角|左下角|字幕条|人名条位',text,re.I):
+        return False,'DSK/包装角标定位尚未接入 TC2 控制（需先绑定素材与位置预设）'
+    try:
+        if tc_windows.parse_layout(text,program['me']):return True,''
+    except ValueError as e:return False,str(e)
+    try:
+        reg=None
+        try:
+            with tc.guard:d=tc.dev
+            if d:reg=DeviceSignals(names.sync(d),sources,program)
+        except Exception:reg=None
+        try:pl=tc_windows.parse_layers(text)
+        except ValueError:pl=None
+        if not pl and reg is not None:pl=tc_windows.parse_layers(text,reg)
+        if not pl:
+            try:pl=tc_windows.parse_windows(text)
+            except ValueError as e:
+                if '双窗请指定' in str(e):return False,'窗位不完整'
+        if pl:return True,''
+    except ValueError as e:return False,str(e)
+    try:
+        with tc.guard:
+            d=tc.dev;table=names.sync(d) if d else {};pvw=tc.rows[1]
+        resolve(text,table,pvw,program)
+        return True,''
+    except ValueError as e:return False,str(e)
+
+def _handle_scheduled(text,r):
+    info=schedule.parse(text)
+    if not info:return None
+    program=controller.st['program']
+    with tc.guard:
+        table=names.sync(tc.dev) if tc.dev else {};pvw=tc.rows[1]
+    try:
+        act,shown=resolve('切'+info['trigger'],table,pvw,program)
+        target=act[1]
+        if not re.fullmatch(r'input\d+|ddr[1-4]|v[1-8]',target):raise ValueError('触发目标必须是输入、播放器或 ME')
+    except ValueError as e:
+        raise ValueError('已识别为延时联动，但触发信号「'+info['trigger']+'」无法确认：'+str(e)) from None
+    bad=[]
+    for step in info['steps']:
+        ok,why=_step_support(step)
+        if not ok:bad.append((step,why))
+    if bad:
+        detail='；'.join('「'+s+'」— '+w for s,w in bad)
+        raise ValueError('已理解为延时联动：切到「'+info['trigger']+'」('+target.upper()+') 后 '+str(info['delay'])+' 秒，依次执行：'
+                         +'；'.join(info['steps'])+'。其中 '+detail+'。未登记执行；请先确认素材/位置预设或改用已支持的步骤。')
+    if not (tc.quick or tc.arm or getattr(tc,'free',False)):
+        raise ValueError('请先开启预监直送或彩排直控，再登记联动计划')
+    job=schedule.add(target,target,info['delay'],info['steps'],trigger_name=info['trigger'])
+    hint=('已登记联动 #'+str(job['id'])+'：切到 '+info['trigger']+'('+target.upper()+') 后 '+str(info['delay'])+' 秒执行 '
+          +'；'.join(info['steps'])+'（每步仍按当前权限与回读校验）')
+    return dict(tc_dispatch(dict(op='view')),hint=hint,schedule=schedule.view())
+
 def handle_plan(r):
     text=r['text']
     recent.append(text)
     del recent[:-8]
+    if re.fullmatch(r'(?:取消|清空|撤销|停止)(?:所有|全部)?(?:联动|预约|计划|定时)(?:任务|口令)?[。.]?',text.strip()):
+        n=schedule.clear()
+        return dict(tc_dispatch(dict(op='view')),hint='已取消 '+str(n)+' 个联动计划',schedule=schedule.view())
+    if '秒' in text and re.search(r'(?:之后|以后|过后|后)',text):
+        cached=schedule.parse(text)
+        if cached:
+            return _handle_scheduled(text,r)
     try:
         return _plan_once(r,text)
     except ValueError as first:
@@ -180,7 +243,7 @@ def tc_dispatch(r):
     if op=='view':
         with tc.guard:
             table,error=names.view(tc.dev)
-            return dict(tc.view(),camMap=table,catalog=device_context() if tc.dev else None,syncError=error,quick=tc.quick,failures=tc.read_failures,windows=dict(getattr(tc.dev,"windows",{})))
+            return dict(tc.view(),camMap=table,catalog=device_context() if tc.dev else None,syncError=error,quick=tc.quick,failures=tc.read_failures,windows=dict(getattr(tc.dev,"windows",{})),schedule=schedule.view())
     if op=='testSignal':
         return dict(tc_dispatch(dict(op='view')),routing=studio.patch(tc,r))
     if op=='testDiscover':
@@ -297,7 +360,18 @@ def tick():
     while True:
         tc.tick()
         with lock:controller.tick(time.monotonic())
+        try:
+            schedule.tick(tc.rows[0] if tc.dev else None,time.monotonic(),run_scheduled)
+        except Exception:
+            pass
         time.sleep(.025)
+def run_scheduled(step):
+    with tc.guard:epoch,rev=tc.epoch,tc.rev
+    out=tc_action(dict(op='plan',text=step,direct=True,epoch=epoch,rev=rev,budget=1800))
+    hint=(out.get('hint') or '').strip()
+    if not hint or '未发送' in hint or '只读预演' in hint:
+        raise ValueError(hint or '步骤未执行')
+    return hint
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
     def out(self,d,code=200):

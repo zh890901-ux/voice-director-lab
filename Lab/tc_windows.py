@@ -256,7 +256,7 @@ def prepare(tc,r,parsed,preferred,program=None):
         return result
     if not sent and rows[1]==k:
         return detail+'已在预监，信号一致，未重复发送'
-    try:tc.preview_now(k,r['epoch'],r['rev'])
+    try:changed=tc.preview_now(k,r['epoch'],r['rev'])
     except Exception as e:raise ValueError(detail+'窗位已核对，预监未确认 · '+str(e)) from e
-    with tc.guard:tc.log(detail+'预监已核对')
-    return detail+'已在预监，PGM 未变'
+    with tc.guard:tc.log(detail+('已送预监' if changed else '预监已核对'))
+    return detail+('已送预监，PGM 未变' if changed else '已在预监，PGM 未变')

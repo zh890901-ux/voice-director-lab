@@ -78,6 +78,7 @@ aside.stack{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
 <button id="tcRound" disabled>彩排 · 切出并恢复</button>
 <pre id="tcReport" style="white-space:pre-wrap"></pre>
 <p class="mint" id="tcHint"></p>
+<p class="muted" id="tcSched"></p>
 <button id="tcSend" class="positive" disabled>确认发送至 TC2</button><p id="tcLog"></p>
 </div></section>
 <div id="simRack" class="stack"><div class="spread"><h2>模拟切换台</h2><small>仅示意 · 不连接 TC</small></div>
@@ -327,7 +328,7 @@ async function tcCall(op,extra={}){
   $('bindWindows').disabled=!j.ready||!j.windows;
   put('windowList',!j.windows?'请重新双击 TC2联调.command':Object.entries(j.windows).map(([k,[slot,order]])=>'ME'+k.slice(1)+' 槽'+slot+' 左'+order[0].toUpperCase()+'右'+order[1].toUpperCase()).join(' / ')||'未登记');
   $('tcSync').disabled=j.camMap===undefined;
-  $('tcResume').hidden=!(j.failures!==undefined&&j.ready&&!j.quick&&!j.armed&&j.addr==='10.80.39.209:80');
+  $('tcResume').hidden=!(j.failures!==undefined&&j.ready&&!j.quick&&!j.armed);
   put('tcRows',(j.ready?'':'上次回读 · ')+'PGM  '+(j.pgm||'—')+'　 /　 PVW  '+(j.pvw||'—'));
   put('tcTally','Tally · '+(Object.keys(j.lights).length?Object.entries(j.lights).filter(([k,v])=>v[0]||v[1]).map(([k,v])=>k+(v[0]?' 播出':'')+(v[1]?' 预监':'')).join(' / '):'未读到'));
   put('tcError',j.error?.includes('Operation not permitted')?'本机进程无法访问局域网，请双击 TC2联调.command 启动本机服务':j.error||(!j.ready?'等待稳定回读，禁止发送':''));
@@ -337,6 +338,12 @@ async function tcCall(op,extra={}){
   if(j.report)put('tcReport',j.report.join('\n'));
   $('tcArm').disabled=!j.ready||!!j.armed||j.busy;
   put('tcLog',j.history[0]||'');
+  if(j.schedule){
+   const st={armed:'等待切出',waiting:'倒计时',running:'执行中',done:'已完成',failed:'失败',cancelled:'已取消'};
+   const fmt=x=>'联动 #'+x.id+'：切到 '+(x.triggerName||x.trigger).toUpperCase()+' 后 '+x.delay+'s → '+x.steps.join(' / ')+' · '+(st[x.state]||x.state)+(x.error?'：'+x.error.slice(0,70):'');
+   const act=j.schedule.filter(x=>['armed','waiting','running'].includes(x.state)),last=j.schedule.slice(-1)[0];
+   put('tcSched',(act.length?act.map(fmt).join('　'):(last?'上次 '+fmt(last):'')).slice(0,280));
+  }
   if(op==='plan'){
    tcTicket=j.plan?.id||'';tcText=extra.text;
    put('tcHint',j.hint||(j.plan?'待确认 · '+j.plan.name:''))
@@ -697,7 +704,12 @@ function pushAudio(r,final=false){
   if(r.failure||rev!==r.id)return;
   if(frame.length){
    const j=await api('pcm/'+r.sid,frame.buffer);
-   if(recording===r&&j.text&&rev===r.id)$('input').value=j.text;
+   if(recording===r&&j.text&&rev===r.id){
+    $('input').value=j.text;
+    r.partialShown=true;
+    put('heard','正在听写（实时草稿）· '+j.text.slice(-70));
+    put('voice','正在听 · 已实时上屏，松开后整段复核');
+   }
   }
   if(final&&rev===r.id){
    const done=await api('pcm/'+r.sid,new ArrayBuffer(0));
@@ -725,8 +737,8 @@ async function begin(e){
  r.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true}});if(recording!==r){closeMic(r);return}
  await r.ctx.resume();if(recording!==r)return;if(r.ctx.sampleRate!==16000)throw Error('请换用支持16 kHz的浏览器');
  let source=r.source=r.ctx.createMediaStreamSource(r.stream),p=r.ctx.createScriptProcessor(1024,1,1);r.proc=p;
- p.onaudioprocess=evt=>{if(recording!==r)return;if(r.first===undefined)r.first=Math.round(performance.now()-r.pressed);let x=evt.inputBuffer.getChannelData(0);r.pcm.push(...x);if(!r.wav)pushAudio(r);for(let i=0;i<24;i++)$('meter').children[i].style.height=Math.max(4,Math.min(26,Math.abs(x[i*20])*220))+'px'};source.connect(p);p.connect(r.ctx.destination)
- $('talk').classList.add('hot');put('talk',r.latched?'点击结束':'松开确认原话');put('voice',r.wav?'录音中 · 再点停止录音':'正在听 · 最长 28 秒');r.timer=setTimeout(()=>{if(recording===r)finish(false)},28000)
+ p.onaudioprocess=evt=>{if(recording!==r)return;if(r.first===undefined)r.first=Math.round(performance.now()-r.pressed);let x=evt.inputBuffer.getChannelData(0);r.pcm.push(...x);if(!r.wav)pushAudio(r);if(!r.partialShown&&performance.now()-(r.tick||0)>200){r.tick=performance.now();put('voice','正在听 · 已录 '+(r.pcm.length/16000).toFixed(1)+' 秒 · 实时草稿即将上屏')}for(let i=0;i<24;i++)$('meter').children[i].style.height=Math.max(4,Math.min(26,Math.abs(x[i*20])*220))+'px'};source.connect(p);p.connect(r.ctx.destination)
+ $('talk').classList.add('hot');put('talk',r.latched?'点击结束':'松开确认原话');put('voice',r.wav?'录音中 · 再点停止录音':'正在听 · 最长 28 秒 · 实时草稿会直接上屏');r.timer=setTimeout(()=>{if(recording===r)finish(false)},28000)
  }catch(e){if(recording===r){recording=null;errors(({NotAllowedError:'请允许麦克风权限，再按住讲话',NotFoundError:'没有找到麦克风',NotReadableError:'麦克风无法打开，请检查输入设备'})[e.name]||e);put('matchStatus','');put('result','等待口令')}closeMic(r)}
 }
 async function transcribeClip(r){
@@ -758,6 +770,10 @@ async function finish(abort){
  if(!r.clip||r.clip.pcm.byteLength<6400)throw Error('录音过短，请重说');
  put('voice','等待最终文字');
  if(r.wav){await transcribeClip(r);return}
+ // 整段复核与实时收尾并行发起：不把两段等待串行相加
+ let refineP=null;
+ if(r.clip?.pcm?.byteLength>=8000&&data.qwen)
+  refineP=api('qwen',r.clip.pcm).then(j=>({j})).catch(e=>({e}));
  pushAudio(r,true);
  let timer,rtErr=null;
  try{
@@ -766,13 +782,14 @@ async function finish(abort){
  if(r.failure)rtErr=r.failure;
  let text=(r.answer||'').trim();
  // 整段复核：完整 16k PCM 调 qwen3-asr-flash（带导播词表上下文）作为权威终稿；超时或失败则沿用实时终稿
- if(r.clip?.pcm?.byteLength>=8000&&data.qwen){
+ if(refineP){
   put('voice','整段复核终稿');
   let t2;
   try{
-   const j=await Promise.race([api('qwen',r.clip.pcm),new Promise((_,rej)=>{t2=setTimeout(()=>rej(Error('整段复核超时')),text?3000:5000)})]);
+   const res=await Promise.race([refineP,new Promise((_,rej)=>{t2=setTimeout(()=>rej(Error('整段复核超时')),text?2600:4600)})]);
    clearTimeout(t2);
-   const refined=(j?.text||'').trim();
+   if(res.e)throw res.e;
+   const j=res.j,refined=(j?.text||'').trim();
    if(refined&&refined!==text)noteClip(r,'整段复核 '+(j.ms||'')+' ms · '+refined);
    if(refined){r.answer=refined;r.finalLabel='千问整段终稿';text=refined}
   }catch(e){clearTimeout(t2);noteClip(r,'整段复核未完成：'+e.message)}
