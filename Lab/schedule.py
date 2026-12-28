@@ -29,15 +29,16 @@ def _seconds(token):
         return float(a*10+b)
     return None
 
-STEP_SPLIT=re.compile(r'(?:[，,；;]\s*)?(?:然后|接着|随后|之后再|再)(?=\s*(?:把|将|作为|切|让|给|上|送|推|放|换|ME|me|输入|播放|全屏|收|关闭|打开))')
+STEP_SPLIT=re.compile(r'(?:[，,；;]\s*)?(?:然后|接着|随后|之后再|再)(?=\s*(?:把|将|作为|放在|放到|摆到|移到|置于|切|让|给|上|送|推|放|换|ME|me|输入|播放|全屏|收|关闭|关掉|撤|打开))|[，,]\s*(?=(?:放在|放到|摆到|移到|置于|作为|包装|关闭|关掉|撤|切|ME|me|输入|再|然后))')
 
 def parse(text):
     s=unicodedata.normalize('NFKC',text).strip()
     if not re.search(r'秒',s):return None
-    m=re.search(r'(?:^|[，,；;]\s*)(?:(?:等到?|当|如果)?(?:到时候)?(?:我)?(?:一会儿|待会儿|待会|等会儿|等会)?(?:会|要)?(?:再)?)?(?:切到|切出|切至|切|换到|换)?\s*(?P<t>[^，,。；;]{1,24}?)\s*(?:之后|以后|过后|后)\s*(?P<d>[0-9零一二两三四五六七八九十半.]+)\s*秒(?:钟)?(?:\s*(?:之后|以后|后))?[，,、:]?\s*(?P<rest>.+)$',s)
+    m=re.search(r'(?:等到?|当|如果)?(?:我)?(?:一会儿|待会儿|待会|等会儿|等会)?(?:会|要)?(?:再)?(?:切到|切出|切至|切|换到|换)\s*(?P<t>[^，,。；;]{1,24}?)\s*(?:之后|以后|过后|后)\s*[，,、]?\s*(?:过|等|等待)?\s*(?P<d>[0-9零一二两三四五六七八九十半.]+)\s*秒(?:钟)?(?:\s*(?:之后|以后|后))?[，,、:]?\s*(?P<rest>.+)$',s)
     if not m:return None
     trigger=m['t'].strip()
     if trigger.startswith('把'):trigger=trigger[1:]
+    if len(trigger)<2 or trigger in ('之','后','过','出','以后','之后'):return None
     delay=_seconds(m['d'])
     if delay is None or not 0<=delay<=300:return None
     rest=m['rest'].strip().rstrip('。.!！')

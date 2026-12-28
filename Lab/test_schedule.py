@@ -10,6 +10,17 @@ class ScheduleParse(unittest.TestCase):
         self.assertEqual(p['delay'],5.0)
         self.assertEqual(p['steps'],['把财经小编上到DSK一里面','作为包装上到右上角'])
 
+    def test_shanghai_reporter_sentence(self):
+        p=schedule.parse('一会儿我会切上海记者，然后呢，等我切出上海记者之后，过五秒钟，把财经小片作为DSK一的信号源，放在画面的右上角。')
+        self.assertEqual((p['trigger'],p['delay'],p['steps']),('上海记者',5.0,['把财经小片作为DSK一的信号源','放在画面的右上角']))
+        self.assertIsNone(schedule.parse('一会儿我会切上海记者，然后切出之后过五秒钟，把财经小片作为DSK一的信号源，放在画面的右上角。'))
+        ctx={'dsk':None}; res=lambda l:'input9' if '财经' in l else 'input2'
+        a=dsk.parse(p['steps'][0],res,ctx)
+        self.assertEqual((a['action'],a['source'],a['dsk']),('show','input9',1))
+        ctx['dsk']=a['dsk']
+        b=dsk.parse(p['steps'][1],res,ctx)
+        self.assertEqual((b['action'],b['corner'],b['dsk']),( 'corner','tr',1))
+
     def test_variants(self):
         p=schedule.parse('切到北京嘉宾后 2.5 秒，切预监')
         self.assertEqual((p['trigger'],p['delay'],p['steps']),('北京嘉宾',2.5,['切预监']))

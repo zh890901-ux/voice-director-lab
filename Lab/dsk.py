@@ -53,7 +53,7 @@ def parse(text,resolve=None,ctx=None,strict=True):
         if '%' not in s and '百分之' not in text and float(pct)<=2: pct=float(pct)*100
         return dict(action='scale',dsk=_dsk_num(m[1]),scale=_scale_from(pct))
     # corner / position: DSK1放到右上角, 作为包装上到右上角, 把DSK1移到右上角
-    m=re.fullmatch(r'(?:把|将)?(?:dsk([1-4]))?(?:作为)?(?:包装|角标|画面|它|片子|小片)?(?:上到|放到|放进|放入|移到|移|摆到|摆在|调到|调至|放到|放到|到|至|在|上)?(右上角|左上角|右下角|左下角|居中)',s)
+    m=re.fullmatch(r'(?:把|将)?(?:dsk([1-4]))?(?:作为)?(?:包装|角标|画面|它|片子|小片)?(?:放在|放到|放进|放入|移到|移|摆到|摆在|调到|调至|上到|到|至|在|上)?(?:画面的?|屏幕的?)?(右上角|左上角|右下角|左下角|居中)',s)
     if m and ('角' in s or '居中' in s):
         n=_dsk_num(m[1]) if m[1] else ctx.get('dsk')
         if not n:
@@ -65,7 +65,7 @@ def parse(text,resolve=None,ctx=None,strict=True):
     if m:
         return dict(action='position',dsk=_dsk_num(m[1]),x=float(m[2]),y=float(m[3]))
     # show source on DSK: 把X上到DSK1 / X放到DSK1里面 / 把X送进DSK1
-    m=re.fullmatch(r'(?:把|将)?(.+?)(?:上到|上至|放到|放进|放入|送到|送进|加进|加到|上|进到|接进|接入|切到|切进)dsk([1-4])'+suffix,s)
+    m=re.fullmatch(r'(?:把|将)?(.+?)(?:作为|上到|上至|放到|放进|放入|送到|送进|加进|加到|上|进到|接进|接入|切到|切进)dsk([1-4])(?:的)?(?:信号源|信号|来源|输入源|画面源)?'+suffix,s)
     if not m:
         m=re.fullmatch(r'(?:把|将)?dsk([1-4])(?:上到|切到|换到|换成|改成|设为|用|放)(.+)',s)
         if m:label,nt=m[2],m[1]

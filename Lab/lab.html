@@ -786,7 +786,11 @@ async function finish(abort){
   put('voice','整段复核终稿');
   let t2;
   try{
-   const res=await Promise.race([refineP,new Promise((_,rej)=>{t2=setTimeout(()=>rej(Error('整段复核超时')),text?2600:4600)})]);
+   const dur=r.clip.pcm.byteLength/32000;
+   const total=Math.min(8500,Math.max(3500,dur*1100+1600));
+   const left=Math.max(2400,total-(performance.now()-r.released));
+   put('voice','整段复核终稿（长句约需 '+Math.ceil(left/1000)+' 秒）');
+   const res=await Promise.race([refineP,new Promise((_,rej)=>{t2=setTimeout(()=>rej(Error('整段复核超时')),left)})]);
    clearTimeout(t2);
    if(res.e)throw res.e;
    const j=res.j,refined=(j?.text||'').trim();
