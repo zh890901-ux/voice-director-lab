@@ -1,0 +1,188 @@
+{
+  "tcDir": "D:\\Media\\Packaging",
+  "generated": "gen_assets.py",
+  "count": 20,
+  "note": "透明底标题类可直接走 DSK 包装；片花卡为 DDR 测试素材。放到 TC 的 D:\\Media\\Packaging\\ 后，在 /console 里绑定。",
+  "items": [
+    {
+      "kind": "标题",
+      "seq": "标题01",
+      "name": "全球市场特别报道",
+      "file": "标题/标题01_全球市场特别报道.png",
+      "tcPath": "D:\\Media\\Packaging\\标题\\标题01_全球市场特别报道.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "标题",
+      "seq": "标题02",
+      "name": "财经快讯",
+      "file": "标题/标题02_财经快讯.png",
+      "tcPath": "D:\\Media\\Packaging\\标题\\标题02_财经快讯.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "标题",
+      "seq": "标题03",
+      "name": "深度观察",
+      "file": "标题/标题03_深度观察.png",
+      "tcPath": "D:\\Media\\Packaging\\标题\\标题03_深度观察.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "标题",
+      "seq": "标题04",
+      "name": "市场连线",
+      "file": "标题/标题04_市场连线.png",
+      "tcPath": "D:\\Media\\Packaging\\标题\\标题04_市场连线.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "标题",
+      "seq": "标题05",
+      "name": "收盘综述",
+      "file": "标题/标题05_收盘综述.png",
+      "tcPath": "D:\\Media\\Packaging\\标题\\标题05_收盘综述.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "标题",
+      "seq": "标题06",
+      "name": "特别策划",
+      "file": "标题/标题06_特别策划.png",
+      "tcPath": "D:\\Media\\Packaging\\标题\\标题06_特别策划.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "人名条",
+      "seq": "人名条01",
+      "name": "周宁·主持人",
+      "file": "人名条/人名条01_周宁_主持人.png",
+      "tcPath": "D:\\Media\\Packaging\\人名条\\人名条01_周宁_主持人.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "人名条",
+      "seq": "人名条02",
+      "name": "林悦·上海记者",
+      "file": "人名条/人名条02_林悦_上海记者.png",
+      "tcPath": "D:\\Media\\Packaging\\人名条\\人名条02_林悦_上海记者.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "人名条",
+      "seq": "人名条03",
+      "name": "陈航·深圳记者",
+      "file": "人名条/人名条03_陈航_深圳记者.png",
+      "tcPath": "D:\\Media\\Packaging\\人名条\\人名条03_陈航_深圳记者.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "人名条",
+      "seq": "人名条04",
+      "name": "王峥·北京嘉宾",
+      "file": "人名条/人名条04_王峥_北京嘉宾.png",
+      "tcPath": "D:\\Media\\Packaging\\人名条\\人名条04_王峥_北京嘉宾.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "人名条",
+      "seq": "人名条05",
+      "name": "许安·香港连线",
+      "file": "人名条/人名条05_许安_香港连线.png",
+      "tcPath": "D:\\Media\\Packaging\\人名条\\人名条05_许安_香港连线.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "人名条",
+      "seq": "人名条06",
+      "name": "何晴·新加坡记者",
+      "file": "人名条/人名条06_何晴_新加坡记者.png",
+      "tcPath": "D:\\Media\\Packaging\\人名条\\人名条06_何晴_新加坡记者.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "人名条",
+      "seq": "人名条07",
+      "name": "顾明·远程专家",
+      "file": "人名条/人名条07_顾明_远程专家.png",
+      "tcPath": "D:\\Media\\Packaging\\人名条\\人名条07_顾明_远程专家.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "角标",
+      "seq": "角标01",
+      "name": "LIVE",
+      "file": "角标/角标01_LIVE.png",
+      "tcPath": "D:\\Media\\Packaging\\角标\\角标01_LIVE.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "角标",
+      "seq": "角标02",
+      "name": "直播中",
+      "file": "角标/角标02_直播中.png",
+      "tcPath": "D:\\Media\\Packaging\\角标\\角标02_直播中.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "角标",
+      "seq": "角标03",
+      "name": "财经",
+      "file": "角标/角标03_财经.png",
+      "tcPath": "D:\\Media\\Packaging\\角标\\角标03_财经.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "片花",
+      "seq": "片花01",
+      "name": "开场",
+      "file": "片花/片花01_开场.png",
+      "tcPath": "D:\\Media\\Packaging\\片花\\片花01_开场.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "片花",
+      "seq": "片花02",
+      "name": "行情速览",
+      "file": "片花/片花02_行情速览.png",
+      "tcPath": "D:\\Media\\Packaging\\片花\\片花02_行情速览.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "片花",
+      "seq": "片花03",
+      "name": "数据看板",
+      "file": "片花/片花03_数据看板.png",
+      "tcPath": "D:\\Media\\Packaging\\片花\\片花03_数据看板.png",
+      "w": 1920,
+      "h": 1080
+    },
+    {
+      "kind": "片花",
+      "seq": "片花04",
+      "name": "片尾",
+      "file": "片花/片花04_片尾.png",
+      "tcPath": "D:\\Media\\Packaging\\片花\\片花04_片尾.png",
+      "w": 1920,
+      "h": 1080
+    }
+  ]
+}

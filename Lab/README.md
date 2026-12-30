@@ -429,3 +429,42 @@ ME 原生多窗模板仍需在 TC 的 Effect 模式里逐层设置位置/缩放/
   - `三秒之后把DSK一下掉。` → 提示「该延时任务包含 DSK 操作…请先开启彩排直控再登记」；
   - `一会儿我会切新加坡记者，然后切出之后，呃，三秒钟之后把行情图表作为 DS 一的信号源，放在画面的右上角。` → 解析为 触发 新加坡记者(INPUT7)、延迟 3 秒、步骤「行情图表作为DS1信号源」→「放在画面右上角」；同样因 DSK 要求先开彩排直控；`DSK1切掉` 也识别为关闭 DSK1。
 - 测试：Lab 82 项 + Director 18 项通过。
+
+---
+
+## 2026-12-30：音频 / 播放器 / 转场 / 包装素材 + 节目总控 `/console` + 语料评测 + 真机演练台
+
+### 新增能力（真机 HTTP 5952，已验证写入与回读）
+- **音频混音** `Lab/audio.py`：`<通道>音量加/减N分贝`、`<通道>音量调到-N`、`<通道>静音/解除静音`、`<通道>独听`、`取消所有独听`、状态问答；支
+  持 input（信号名/别名，如 主持人、上海记者、财经小片）、`主输出`、`辅助1-4`、`播放器1-4`、`图形1-2`、`输入N`、`ME1-8`。音量单位 dB，
+  写入后等 `shortcut_states` 回读（约 1.6 秒）不一致即报错；`声音太小了/太大了` 按语义方向 ±2 dB；写操作需彩排直控。
+- **播放器 DDR / GFX** `Lab/media.py`：`播放器一播放`、`播放器一播放片花一`、`播放器一播放第2条`、`停止/暂停/下一条/上一条/循环/自动播放/选第N条/状态`。
+  素材点播用 `ddrN_play_file`（必须 `path` 与 `index` 作为独立查询参数，已验证）；素材名绑定在 `program_info.json` 的 `media`。
+- **转场 / 切换** `Lab/transition.py`：`淡入淡出转场`、`用上次非淡入淡出转场`、`下一个/上一个转场`、`转场预设N`、`快速/中速/慢速转场`、
+  `转场时长N秒`、`自动转场`、`硬切`、`切黑/恢复画面`、`反向转场`，以及 `ME1自动转场 / ME1硬切 / ME1淡入淡出转场`。Fade/非Fade/FTB/自动/硬切有回读。
+- **DSK 组合口语**：`把财经小片作为DSK1的信号源，放在右上角` 一条口令完成选源+切入+缩放定位（`dsk.py`）。
+- **包装测试素材** `Lab/gen_assets.py`（用系统 `python3` 运行，需 Pillow）：生成 20 张 1920×1080 中文素材到 `Lab/packaging/`：
+  标题01–06、人名条01–07、角标01–03（透明底 PNG，可作 DSK 包装），片花01–04（1920×1080 测试卡，作 DDR 素材）；清单在 `packaging/manifest.json`。
+  需把 `packaging/` 下四类 PNG 拷到 TC 的 `D:\Media\Packaging\`（或用 TC 能访问的共享目录），在 `/console` 绑定路径后即可语音点播/叠加。
+- **节目单一数据源** `Lab/program_info.py` → `Lab/program_info.json`：节目名/副标题、DDR 素材绑定、热词增删、别名；热词＝指令词＋TC 信号名＋
+  节目名＋播放器素材＋测试素材序号/名称＋手动词，`/qwen` 整段复核的 system context 直接读它，改一次三处生效（解析别名 / ASR 上下文 / 总控页）。
+- **节目总控页** `http://127.0.0.1:18778/console`（`Lab/console.html`，数据接口 `GET /console/data`、`POST /console/info`）：节目名可编辑保存、
+  12 路信号卡（PGM/PVW/Tally、预监/切出、改名）、PGM/PVW 大字监看、ME 模板（送预监/Effect/Mix/重建）、DSK 包装（选源上屏/下掉/角位/缩放）、
+  音频推子/静音/独听、DDR 播放与素材绑定、转场按钮、测试素材库、热词启停与追加、最近动作日志。页面动作与语音走同一个 `/tc plan` 链路。
+
+### 语料、评测与演练
+- `Lab/corpus_gen.py`：生成 2626 条口令（信号 646 / 视窗 83 / DSK 276 / 音频 1161 / 播放器 174 / 转场 92 / 联动 81 / 改名 63 / 安全 30 / NLU 20），
+  写入 `Lab/corpus/corpus.jsonl`，按模板组切分 dev/reg/blind。
+- `Lab/eval_corpus.py`：离线评测（不含 20 条 NLU），输出 `Lab/corpus/eval_report.json`；当前 2606/2606 = 100%（模板语料，真人盲测仍待录音）。
+- `Lab/drill.py`：真机演练台。快照基线 → 125 条真实 `/tc plan`（与语音同一链路）→ 回读断言 → 自动还原 PGM/PVW、DSK、ME 层、音频、转场、DDR，
+  并关闭彩排直控；结果 `Lab/drill_report.json`。
+- `Lab/tc_probe.py`：TC 状态读取/写入小工具；`Lab/labclient.py`：本地服务客户端。
+
+### 运行
+```bash
+cd Lab
+./.venv/bin/python -m unittest          # 91 项测试
+python3 corpus_gen.py && ./.venv/bin/python eval_corpus.py
+./.venv/bin/python drill.py             # 真机演练（约 4–5 分钟，自动还原）
+python3 gen_assets.py                   # 重新生成测试包装素材
+```

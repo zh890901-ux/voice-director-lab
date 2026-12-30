@@ -1,0 +1,120 @@
+{
+  "verifiedAt": "2026-12-30",
+  "device": {
+    "model": "TriCaster 2 Elite",
+    "firmware": "8-1-230825",
+    "host": "192.168.100.2",
+    "port": 5952,
+    "api": "/v1/shortcut + /v1/dictionary?key=shortcut_states|switcher|tally"
+  },
+  "legend": {
+    "status": "verified=已真机写入并回读；partial=已发送无回读；asset=素材需拷入TC后生效",
+    "permission": "free=需彩排直控"
+  },
+  "capabilities": {
+    "C1_signal_bus": {
+      "status": "verified",
+      "shortcuts": [
+        "main_b_row_named_input",
+        "main_background_take",
+        "main_a_row_named_input"
+      ],
+      "readback": "switcher(main_source/preview_source)"
+    },
+    "C2_me_windows": {
+      "status": "verified",
+      "shortcuts": [
+        "v{n}_{row}_row_named_input",
+        "v{n}_select_effect_mode / select_bkgd_mode"
+      ],
+      "readback": "shortcut_states",
+      "templates": "ME1 AB / ME2 ABC / ME3 AB"
+    },
+    "C3_dsk": {
+      "status": "verified",
+      "shortcuts": [
+        "main_dsk{n}_select_named_input",
+        "main_dsk{n}_take(toggle)",
+        "main_dsk{n}_positioning_and_crop_enable",
+        "main_dsk{n}_scale_x/scale_y",
+        "main_dsk{n}_position_x/position_y"
+      ],
+      "readback": "select/take 有回读；位置/缩放无回读",
+      "permission": "free"
+    },
+    "C4_audio": {
+      "status": "verified",
+      "shortcuts": [
+        "<ch>_volume(dB)",
+        "<ch>_mute(bool)",
+        "<ch>_solo(bool)",
+        "<ch>_follow(bool)"
+      ],
+      "channels": "inputN / auxN / ddrN / gfxN / master / vN",
+      "readback": "shortcut_states，约 1.6–2.0s 延迟",
+      "permission": "free",
+      "note": "写入后必须等目标值回读一致才算成功"
+    },
+    "C5_packaging_media": {
+      "status": "verified",
+      "shortcuts": [
+        "ddrN_play_file(path+index 独立查询参数)",
+        "ddrN_play",
+        "ddrN_stop",
+        "ddrN_play_toggle",
+        "ddrN_forward/back",
+        "ddrN_move_playhead_to_clip",
+        "ddrN_loop_mode_toggle(bool)",
+        "ddrN_autoplay_mode_toggle(bool)",
+        "gfxN_* 同构"
+      ],
+      "readback": "play/stop/loop/autoplay 有回读；forward/back/select 无回读",
+      "permission": "free",
+      "assets": "Lab/packaging/ 20 张中文 PNG + manifest.json；需拷到 TC D:\\Media\\Packaging\\ 才可点播"
+    },
+    "C6_transition": {
+      "status": "verified",
+      "shortcuts": [
+        "main_background_select_fade(void)",
+        "main_background_select_saved_nonfade_transition(void)",
+        "main_background_select_next/prev/index",
+        "main_background_fast/medium/slow",
+        "main_speed",
+        "main_background_adjust_speed",
+        "main_background_auto",
+        "main_background_take",
+        "main_background_reversed_auto",
+        "main_ftb_take",
+        "vN_auto / vN_take / vN_background_select_fade 等"
+      ],
+      "readback": "Fade/非Fade/FTB/自动/硬切 有回读；预设/速度/时长无回读",
+      "permission": "free"
+    },
+    "C7_query": {
+      "status": "verified",
+      "shortcuts": [
+        "shortcut_states",
+        "switcher",
+        "tally"
+      ],
+      "note": "音频/播放器/转场/DSK 状态查询无需彩排直控"
+    },
+    "C8_schedule": {
+      "status": "verified",
+      "shortcuts": [
+        "服务端 tick + 统一 plan 链路"
+      ],
+      "note": "联动/延时步骤支持音频、播放器、转场、DSK"
+    },
+    "C9_console": {
+      "status": "verified",
+      "endpoints": [
+        "GET /console",
+        "GET /console/data",
+        "POST /console/info",
+        "POST /tc"
+      ],
+      "hotwords": "program_info.json → /qwen system context"
+    }
+  }
+}

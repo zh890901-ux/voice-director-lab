@@ -54,8 +54,8 @@ def parse_layout(text,preferred=None):
     窗数是模板层数，不是 ME 编号：三视窗固定对应 3 层模板（当前 ME2），
     绝不把「三视窗」当成 ME3。没有对应层数模板时明确拒绝。"""
     import unicodedata
-    raw=re.sub(r'\s+','',unicodedata.normalize('NFKC',text)).lower()
-    m=re.fullmatch(r'(?:好(?:的)?|嗯|呃|啊|那)?(?:请|帮我)?(?:准备|预备|预监|把|将)?(?:me([1-8一二三四五六七八])(?:的)?)?([二两2三3四4])(?:视窗|窗|框)(?:准备|预备|预监|模板)?[。.]?',raw)
+    raw=re.sub(r'[\s，,。.!！?？、；;：:]+','',unicodedata.normalize('NFKC',text)).lower()
+    m=re.fullmatch(r'(?:好(?:的)?|嗯|呃|啊|那)?(?:请|帮我)?(?:准备|预备|预监|把|将)?(?:me([1-8一二三四五六七八])(?:的)?)?([二两2三3四4])(?:视窗|窗|框)(?:准备|预备|预监|模板)?(?:好|一下|好的)?[。.]?',raw)
     if not m:return None
     count=LAYOUT_COUNT[m[2]]
     if count not in (3,4):return None

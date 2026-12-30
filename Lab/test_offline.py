@@ -27,6 +27,6 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(evaluate('右边换成DDR2','other')['writes'],[])
         self.assertEqual(evaluate('右窗换成输入二','reverse')['after'],['input2','ddr1','ddr2','ddr4'])
         self.assertEqual(evaluate('双窗左右对调','ac')['after'],['ddr2','ddr1','input1','ddr4'])
-        self.assertEqual(evaluate('主持人准备')['writes'],[])
+        self.assertEqual(evaluate('主持人准备')['writes'],['main_b_row_named_input=input1'])
         self.assertEqual(evaluate('双窗左主持人右上海嘉宾','roles')['after'][1],'input3')
         self.assertEqual(evaluate('双窗左右对调','partial')['status'],'回读失败')

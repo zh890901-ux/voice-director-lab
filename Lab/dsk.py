@@ -17,10 +17,11 @@ CORNERS={'右上角':'tr','左上角':'tl','右下角':'br','左下角':'bl','�
 def _clean(text):
     s=unicodedata.normalize('NFKC',str(text)).lower()
     s=re.sub(r'(?<=\d)\.(?=\d)','§',s)
+    s=re.sub(r'(?<=[0-9])\s*[,，]\s*(?=[-+]?[0-9])','÷',s)
     s=re.sub(r'[\s，,。.!！?？、；;：:]+','',s)
-    s=s.replace('§','.')
+    s=s.replace('§','.').replace('÷',',')
     s=digits(s)
-    s=s.replace('dsk','dsk')
+    s=re.sub(r'^(?:麻烦你|麻烦|请帮我|请|帮我|帮忙|给我)+','',s)
     return s
 
 def _dsk_num(token):
@@ -41,6 +42,16 @@ def parse(text,resolve=None,ctx=None,strict=True):
     s=_clean(text)
     ctx=ctx or {}
     suffix=r'(?:里面|里|中|上)?'
+    # 组合口令：把X上到DSK1，放在右上角 / 把X作为DSK1的信号源放右上角
+    combo=re.search(r'(?:[,，、]?(?:然后|再)?)?(?:把它|把包装|包装)?(?:放在|放到|放进|摆到|摆在|移到|移至|放)(?:画面)?的?(右上角|左上角|右下角|左下角|居中)$',s)
+    if combo and re.search(r'ds[k]?[1-4]',s):
+        base=s[:combo.start()]
+        if base and not re.fullmatch(r'ds[k]?[1-4]',base):
+            inner=parse(base,resolve,ctx,strict)
+            if inner and inner.get('action')=='show':
+                inner['corner']=CORNERS[combo[1]]
+                inner['scale']=PKG_SCALE
+                return inner
     # hide / take off（下掉/切掉/收掉/撤掉/关掉 等口语）
     HIDE=r'(?:关掉|关闭|关上|撤下|撤掉|下掉|切掉|收掉|切走|撤走|取消|关|撤|下)'
     m=re.fullmatch(r'(?:把|将)?(?:'+HIDE+r')?dsk?([1-4])(?:'+HIDE+r')?',s)
@@ -54,7 +65,7 @@ def parse(text,resolve=None,ctx=None,strict=True):
         if '%' not in s and '百分之' not in text and float(pct)<=2: pct=float(pct)*100
         return dict(action='scale',dsk=_dsk_num(m[1]),scale=_scale_from(pct))
     # corner / position: DSK1放到右上角, 作为包装上到右上角, 把DSK1移到右上角
-    m=re.fullmatch(r'(?:把|将)?(?:dsk?([1-4]))?(?:作为)?(?:包装|角标|画面|它|片子|小片)?(?:放在|放到|放进|放入|移到|移|摆到|摆在|调到|调至|上到|到|至|在|上)?(?:画面的?|屏幕的?)?(右上角|左上角|右下角|左下角|居中)',s)
+    m=re.fullmatch(r'(?:把|将)?(?:dsk?([1-4]))?(?:作为)?(?:包装|角标|画面|它|片子|小片)?(?:放在|放到|放进|放入|移到|移|摆到|摆在|放|调到|调至|上到|到|至|在|上)?(?:画面的?|屏幕的?)?(右上角|左上角|右下角|左下角|居中)',s)
     if m and ('角' in s or '居中' in s):
         n=_dsk_num(m[1]) if m[1] else ctx.get('dsk')
         if not n:
@@ -62,13 +73,13 @@ def parse(text,resolve=None,ctx=None,strict=True):
             return None
         return dict(action='corner',dsk=n,corner=CORNERS[m[2]],scale=PKG_SCALE)
     # explicit position: DSK1位置 x=1.0 y=-0.6 / DSK1坐标1.0,-0.6
-    m=re.fullmatch(r'(?:把|将)?dsk?([1-4])(?:的)?(?:位置|坐标)(?:调到|设为|设置为|改为|移到|放到|到|至)?x?[=＝]?([-+]?[0-9.]+)y?[=＝]?([-+]?[0-9.]+)',s)
+    m=re.fullmatch(r'(?:把|将)?dsk?([1-4])(?:的)?(?:位置|坐标)(?:调到|设为|设置为|改为|移到|放到|到|至)?x?[=＝]?([-+]?[0-9.]+)[,，]?y?[=＝]?([-+]?[0-9.]+)',s)
     if m:
         return dict(action='position',dsk=_dsk_num(m[1]),x=float(m[2]),y=float(m[3]))
     # show source on DSK: 把X上到DSK1 / X放到DSK1里面 / 把X送进DSK1
     m=re.fullmatch(r'(?:把|将)?(.+?)(?:作为|上到|上至|放到|放进|放入|送到|送进|加进|加到|上|进到|接进|接入|切到|切进)dsk?([1-4])(?:的)?(?:信号源|信号|来源|输入源|画面源)?'+suffix,s)
     if not m:
-        m=re.fullmatch(r'(?:把|将)?dsk?([1-4])(?:上到|切到|换到|换成|改成|设为|用|放)(.+)',s)
+        m=re.fullmatch(r'(?:把|将)?dsk?([1-4])(?:上到|切到|换到|换成|改成|设为|用|放|上)(.+)',s)
         if m:label,nt=m[2],m[1]
         else:label=None
     else:label,nt=m[1],m[2]
@@ -157,6 +168,12 @@ def apply(tc,cmd,r=None):
             if not on:raise ValueError(f'DSK{n} 已选 {src} 但切入未回读，请检查 TC 画面')
             msg=(f'DSK{n} ← {src.upper()} · 原已开启，切换信号并保持回读' if was_on
                  else f'DSK{n} ← {src.upper()} · 已切入并回读')
+            if cmd.get('corner'):
+                scale=cmd.get('scale') or PKG_SCALE
+                var=_corner_xy(cmd['corner'],scale)
+                _apply_geometry(dev,n,scale=scale,x=var[0],y=var[1])
+                label={'tr':'右上角','tl':'左上角','br':'右下角','bl':'左下角','c':'居中'}[cmd['corner']]
+                msg+=f' · 包装缩放 {round(scale*100,1)}% → {label}（已发送，位置/缩放以 TC 画面为准）'
             with tc.guard:
                 tc.updated=time.monotonic();tc.invalidate();tc.log(msg)
             return msg

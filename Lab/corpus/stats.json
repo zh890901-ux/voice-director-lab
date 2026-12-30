@@ -1,0 +1,53 @@
+{
+  "total": 2626,
+  "byDomain": {
+    "signal": {
+      "dev": 326,
+      "reg": 224,
+      "blind": 96
+    },
+    "window": {
+      "dev": 41,
+      "reg": 25,
+      "blind": 17
+    },
+    "dsk": {
+      "dev": 206,
+      "blind": 34,
+      "reg": 36
+    },
+    "audio": {
+      "dev": 680,
+      "blind": 144,
+      "reg": 337
+    },
+    "media": {
+      "reg": 46,
+      "blind": 11,
+      "dev": 117
+    },
+    "transition": {
+      "blind": 18,
+      "dev": 59,
+      "reg": 15
+    },
+    "schedule": {
+      "dev": 58,
+      "reg": 23
+    },
+    "rename": {
+      "dev": 55,
+      "blind": 8
+    },
+    "safe": {
+      "dev": 20,
+      "reg": 7,
+      "blind": 3
+    },
+    "nlu": {
+      "dev": 8,
+      "reg": 7,
+      "blind": 5
+    }
+  }
+}

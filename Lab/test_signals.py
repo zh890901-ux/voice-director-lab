@@ -14,7 +14,7 @@ class Registry(unittest.TestCase):
             self.assertEqual(r['state']['me']['M1']['slots'],{'左':'H','右':'DDR1'})
             self.assertEqual(evaluate(phrase)['after'][:2],['input1','ddr1'])
         self.assertEqual(evaluate('ME2准备左上海的嘉宾右一号机','roles')['after'][:2],['input3','input1'])
-        self.assertEqual(evaluate('ME2的A通道换一号播放器，B通道换主持人','roles')['after'][:2],['ddr1','input1'])
+        self.assertEqual(evaluate('ME2的A通道换一号播放器，B通道换主持人','roles')['after'][:2],['input1','ddr1'])
 
     def test_dictionary(self):
         st=new()

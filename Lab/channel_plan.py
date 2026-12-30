@@ -45,7 +45,7 @@ def labels_for(row):
 
 def parse_rename(text,table=None):
     s=unicodedata.normalize('NFKC',text).strip().rstrip('。.')
-    if not re.search('改名|命名|改叫|名字|长名|短名|改称',s):return None
+    if not re.search('改名|命名|改叫|名字|长名|短名|改称|改为|改成|设为|名称',s):return None
     m=re.fullmatch(r'(?:请|帮我|请帮我)?(?:把|将)?\s*(.+?)(?:的)?(长名|短名|名字|名称)?\s*[,、]?\s*(?:改名(?:为|叫|成)?|命名(?:为|成)?|改叫|改称|改成|改为|设为)\s*[,、]?\s*(.+)',s)
     k=channel_id(m[1]) if m else None
     if m and not k and camera(m[1]) and table is not None:

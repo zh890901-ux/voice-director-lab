@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>语音导播：全场景能力接入与真机演练报告（2026-12-30）</title>
+<style>
+:root{--bg:#0b1220;--panel:#121b2e;--line:#22304a;--text:#e8eef7;--dim:#93a6c0;--gold:#e2b240;--green:#3fb950;--red:#e5484d;--blue:#4c9aff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 480px at 15% -10%,#172c50 0%,var(--bg) 55%);color:var(--text);font:15px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;padding-bottom:60px}
+header{padding:34px 28px 26px;border-bottom:1px solid var(--line)}
+header .kicker{color:var(--gold);letter-spacing:2px;font-size:12px;font-weight:700}
+header h1{margin:6px 0 8px;font-size:28px;line-height:1.35}
+header p{margin:0;color:var(--dim);max-width:1000px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12.5px;background:#0f1930}
+.badge.ok{border-color:#2f6a42;color:#c9f5d6}.badge.gold{border-color:var(--gold);color:#f5d78a}
+main{max-width:1180px;margin:0 auto;padding:8px 22px}
+section{background:linear-gradient(180deg,var(--panel),#0e1626);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:18px}
+h2{font-size:17px;color:var(--gold);margin:0 0 12px;letter-spacing:.5px;display:flex;gap:10px;align-items:center}
+h2 .n{display:inline-flex;width:26px;height:26px;border-radius:8px;background:#1b2a45;align-items:center;justify-content:center;font-size:13px;color:#fff}
+h3{font-size:14.5px;margin:16px 0 6px;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#0f1b30;color:#cfe0f5;font-weight:600;white-space:nowrap}
+td code,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;background:#0a1324;border:1px solid #1c2b45;border-radius:5px;padding:1px 5px;color:#d8e8ff;word-break:break-all}
+.ok{color:var(--green);font-weight:700}.warn{color:var(--gold);font-weight:700}.bad{color:var(--red);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.stat{background:#0c1527;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:24px;color:#fff;line-height:1.3}
+.stat span{color:var(--dim);font-size:12.5px}
+ul,ol{margin:6px 0 6px 20px;padding:0}
+li{margin:3px 0}
+.note{color:var(--dim);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+pre{background:#0a1222;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.7;color:#cfe0f5}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;background:#17253d;border:1px solid #2b4164;color:#bcd0e8}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">VOICE DIRECTOR LAB · 交付报告 · 2026-12-30</div>
+  <h1>语音导播：全场景能力接入、节目总控页与真机演练报告</h1>
+  <p>覆盖信号源、ME 视窗、包装（DSK/标题/人名条素材）、音频、播放器 DDR/GFX、转场切换、联动延时；新增独立 <code>/console</code> 节目总控页，热词与解析共用一份节目数据；2606 条离线语料评测 100%，125 条真机演练 100% 通过并自动还原基线。</p>
+  <div class="badges">
+    <span class="badge ok">真机 125/125</span>
+    <span class="badge ok">离线语料 2606/2606</span>
+    <span class="badge ok">单测 91 + 18 全通过</span>
+    <span class="badge ok">基线还原一致</span>
+    <span class="badge gold">TriCaster 2 Elite 8-1-230825 · 192.168.100.2:5952</span>
+  </div>
+</header>
+<main>
+
+<section>
+  <h2><span class="n">0</span>一页结论</h2>
+  <div class="cards">
+    <div class="stat"><b>125/125</b><span>真机演练一次通过（7 类场景，4 分钟，自动还原）</span></div>
+    <div class="stat"><b>2626</b><span>生成口令：信号 646 / 音频 1161 / DSK 276 / 播放 174 / 转场 92 / 视窗 83 / 联动 81 / 改名 63 / 安全 30 / NLU 20</span></div>
+    <div class="stat"><b>202</b><span>总控页可用热词（指令词＋TC 信号＋节目名＋播放器素材＋测试素材＋手动），直接进 /qwen 上下文</span></div>
+    <div class="stat"><b>20 张</b><span>已生成中文测试包装素材（标题 6 / 人名条 7 / 角标 3 / 片花 4）</span></div>
+  </div>
+  <ul>
+    <li><b>不再一句句打补丁：</b>音频、播放器、转场、DSK 组合、联动步骤都走统一模块解析（能力注册表即代码契约），写入后必须等 TC 状态回读一致才算成功；无回读的动作如实标注「已发送、以画面为准」，不报假成功。</li>
+    <li><b>真机发现的共性问题已按类修复：</b>中文数字转阿拉伯数字后导致「一下/一点/下一条」误解析、音量增减量被通道名截断、否定句被当成只读查询、ME 内部转场无回读却误判失败、反向转场触发后状态未稳定即下发下一条——全部在模板/规则层解决，不是单句特判。</li>
+    <li><b>仍需你配合的一件事：</b>生成的 20 张中文素材目前在 <code>Lab/packaging/</code>，需要拷到 TC 的 <code>D:\Media\Packaging\</code>（或提供 TC 共享账号，我来拷）之后，才能用「播放器1播放片花01」等口令点播、把「标题01/人名条01」真正叠加到画面。当前 TC 匿名 SMB 不可用。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="n">1</span>真机能力矩阵（全部 2026-12-30 实测）</h2>
+  <table>
+    <tr><th>能力</th><th>口令示例</th><th>TC 控制 / 回读</th><th>权限</th><th>状态</th></tr>
+    <tr><td>信号 / 切换</td><td>上海记者准备、切到香港连线、硬切北京嘉宾、把财经小片切到主输出、切预监</td><td><code>main_b_row_named_input</code> / <code>main_a_row_named_input</code> / <code>main_background_take</code>；切换台字典回读</td><td>切出需彩排直控</td><td class="ok">已验证</td></tr>
+    <tr><td>ME 视窗</td><td>ME1 的 A 通道换成上海记者、ME1 双窗准备左窗…右窗…、三视窗准备、左右对调</td><td><code>vN_{a-d}_row_named_input</code>、<code>vN_select_effect_mode</code>；状态回读</td><td>写层需彩排直控</td><td class="ok">已验证</td></tr>
+    <tr><td>DSK 包装</td><td>把财经小片上到 DSK1、把行情图表作为 DSK2 的信号源放在右上角、DSK1 缩放到 30%、DSK2 下掉</td><td><code>main_dskN_select_named_input</code> / <code>_take</code>(toggle) / 定位缩放；选源与开关有回读，位置缩放无回读</td><td>彩排直控</td><td class="ok">已验证</td></tr>
+    <tr><td>音频混音</td><td>主持人音量调到 -6、上海记者音量减 3 分贝、主输出静音、主持人独听、取消所有独听、上海记者音量多少</td><td><code>&lt;ch&gt;_volume</code>(dB) / <code>_mute</code> / <code>_solo</code>；<code>shortcut_states</code> 回读，约 1.6–2.0 秒延迟；通道 = 输入/别名、主输出、辅助1-4、播放器1-4、ME</td><td>彩排直控</td><td class="ok">已验证</td></tr>
+    <tr><td>播放器 DDR / GFX</td><td>播放器一播放片花一、播放器一播放第 2 条、停止/暂停/下一条/上一条/循环/自动播放/在播放吗</td><td><code>ddrN_play_file</code>（<code>path</code> 与 <code>index</code> 必须是独立查询参数）、<code>play/stop/play_toggle/forward/back/move_playhead_to_clip/loop_mode_toggle/autoplay_mode_toggle</code>；播放/停止/循环/自动播放有回读</td><td>彩排直控</td><td class="ok">已验证</td></tr>
+    <tr><td>转场 / 切换</td><td>淡入淡出转场、用上次非淡入淡出转场、下一个/上一个转场、转场预设 2、快速/中速/慢速转场、转场时长 1.5 秒、自动转场、硬切、切黑/恢复画面、反向转场、ME1 自动转场/硬切</td><td><code>main_background_select_fade</code> / <code>_saved_nonfade_transition</code> / <code>_select_next/prev/index</code> / <code>_fast/medium/slow</code> / <code>main_speed</code> / <code>main_background_auto/take</code> / <code>main_ftb_take</code> / <code>main_background_reversed_auto</code>；Fade/FTB/自动/硬切有回读，预设/速度无回读；ME 内部转场无状态回读</td><td>彩排直控</td><td class="ok">已验证</td></tr>
+    <tr><td>联动 / 延时</td><td>切到上海记者然后 3 秒后把 DSK1 下掉、切香港连线之后过五秒上海记者静音然后再把 DSK1 下掉、过 2 秒把 DSK1 下掉</td><td>服务端定时 + 统一口令链路；步骤现已支持音频/播放器/转场/DSK</td><td>彩排直控</td><td class="ok">已验证</td></tr>
+    <tr><td>节目总控与热词</td><td>—</td><td><code>/console</code>、<code>/console/data</code>、<code>/console/info</code>；<code>program_info.json</code> 单一数据源</td><td>页面动作同语音</td><td class="ok">已上线</td></tr>
+  </table>
+  <p class="note">机器可读版：<code>Lab/capabilities.json</code>。未验证的能力不标「支持」：例如 ME 内部切出结果只能看 ME 输出画面，平台不提供状态回读；总控页/语音均如实提示。</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>节目总控页 <code>/console</code></h2>
+  <p>地址：<code>http://127.0.0.1:18778/console</code>（与语音页同服务同端口；右上角有「语音页 →」返回）。页面不是静态展示，所有按钮和输入框都走与语音相同的 <code>/tc plan</code> 执行链路，权限、回读、安全校验完全一致。</p>
+  <div class="two">
+    <div>
+      <h3>能看</h3>
+      <ul>
+        <li><b>节目头：</b>节目名、副标题（可先编辑后「保存节目」）、TC 连接/ready/模式、彩排直控开关、PGM/PVW、epoch/rev、最近消息。</li>
+        <li><b>信号源：</b>12 路输入 + 4 路 DDR 卡片：TC 长名、可说的别名、PGM/PVW 高亮、未观测标记。</li>
+        <li><b>ME 视窗：</b>ME1–3 模板（层数、绑定输入）、送预监 / Effect / Mix / 重建模板、常用双窗三窗准备。</li>
+        <li><b>DSK 与包装：</b>DSK1–4 当前源与开关、四角/居中/缩放，以及 20 张测试包装素材清单与 TC 目标路径。</li>
+        <li><b>音频：</b>输入 1–12、辅助 1–4、主输出：dB 推子、静音、独听（实时回读）。</li>
+        <li><b>播放器、转场、最近动作：</b>DDR/GFX 状态与素材、Fade/非 Fade 状态、历史动作日志。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>能调（均需先开右上角「彩排直控」）</h3>
+      <ul>
+        <li>信号卡：预监 / 切出 / 改名（走 TC 改名确认单）。</li>
+        <li>音频：拖推子（松手发「音量调到 N」）、静音/解除、独听/取消。</li>
+        <li>DSK：下拉选源「上到 DSK」、下掉、四角/居中、缩放百分比。</li>
+        <li>播放器：播放/停止/暂停/上下一条/循环/自动播放；点素材名直接点播；「素材绑定」文本框按 <code>[ddr1]</code> 段写 <code>名称 = TC 路径</code> 保存。</li>
+        <li>转场：淡入淡出、上次非淡入淡出、上下预设、快/中/慢、自动转场、硬切、切黑/恢复、反向、ME1 自动/硬切。</li>
+        <li>热词：点击停用/启用、底部追加并保存，下一次 <code>/qwen</code> 整段复核立即使用新词表；节目名、别名、TC 信号名、播放器素材名自动进入词表。</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">热词单一数据源链路：<code>program_info.json</code> → <code>build_hotwords</code>（指令词 + TC 信号名 + 节目名 + 播放器素材 + 测试素材 + 手动）→ <code>/qwen</code> system context；同时节目别名词典由 <code>program_info.aliases</code> 与彩排角色表合并，供音频/播放器/DSK 解析。</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>测试包装素材（中文标题与序号）</h2>
+  <p>由 <code>Lab/gen_assets.py</code> 自动生成到 <code>Lab/packaging/</code>，全部 1920×1080；清单 <code>Lab/packaging/manifest.json</code>（含每张图的 TC 目标路径）。</p>
+  <table>
+    <tr><th>类别</th><th>数量</th><th>内容</th><th>用途</th></tr>
+    <tr><td>标题（透明底）</td><td>6</td><td>标题01 全球市场特别报道 / 02 财经快讯 / 03 深度观察 / 04 市场连线 / 05 收盘综述 / 06 特别策划</td><td>DSK 包装叠加 / 片头标题</td></tr>
+    <tr><td>人名条（透明底）</td><td>7</td><td>人名条01 周宁·主持人 / 02 林悦·上海记者 / 03 陈航·深圳记者 / 04 王峥·北京嘉宾 / 05 许安·香港连线 / 06 何晴·新加坡记者 / 07 顾明·远程专家</td><td>DSK 包装叠加</td></tr>
+    <tr><td>角标（透明底）</td><td>3</td><td>角标01 LIVE / 02 直播中 / 03 财经</td><td>DSK 右上角标</td></tr>
+    <tr><td>片花测试卡</td><td>4</td><td>片花01 开场 / 02 行情速览 / 03 数据看板 / 04 片尾</td><td>DDR 测试素材（播放器1–4）</td></tr>
+  </table>
+  <p class="note"><b>上机步骤：</b>当前 TC 未开放匿名 SMB（445 需账号），本机无法自动拷入。把 <code>Lab/packaging/</code> 整体拷到 TC 的 <code>D:\Media\Packaging\</code> 后，在总控页「素材绑定」保存例如 <code>片花01 = D:\Media\Packaging\片花\片花01_开场.png</code>，即可用「播放器1播放片花01」点播；透明 PNG 走 DDR 叠加 DSK 的最终效果以 TC 画面为准（如 TC 对 PNG 透明有专门要求，改为把图片放入 Stills 后绑定到 DSK 源）。</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>语料库、离线评测与真机演练</h2>
+  <div class="two">
+    <div>
+      <h3>离线语料（<code>Lab/corpus_gen.py</code> + <code>eval_corpus.py</code>）</h3>
+      <table>
+        <tr><th>域</th><th>条数</th><th>本地解析准确率</th></tr>
+        <tr><td>音频</td><td>1161</td><td class="ok">100%</td></tr>
+        <tr><td>信号/切换</td><td>646</td><td class="ok">100%</td></tr>
+        <tr><td>DSK</td><td>276</td><td class="ok">100%</td></tr>
+        <tr><td>播放器</td><td>174</td><td class="ok">100%</td></tr>
+        <tr><td>转场</td><td>92</td><td class="ok">100%</td></tr>
+        <tr><td>视窗/ME</td><td>83</td><td class="ok">100%</td></tr>
+        <tr><td>联动/延时</td><td>81</td><td class="ok">100%</td></tr>
+        <tr><td>改名</td><td>63</td><td class="ok">100%</td></tr>
+        <tr><td>安全负样本</td><td>30</td><td class="ok">100% 拦截/只读</td></tr>
+        <tr><td>NLU/ASR 近音</td><td>20</td><td>不计本地准确率（留给大模型兜底与真人盲测）</td></tr>
+      </table>
+      <p class="note">按模板组切分 dev / reg / blind；首轮 93.1%，失败集中在 4 类（音量增减量被通道名截断、中文数字转换后「一点/下一条」被吃、否定句误转只读查询、DSK 组合与尾缀），按类修完后 2606/2606。模板语料全绿不等于真人口语全过：<b>真人录音盲测仍待补</b>。</p>
+    </div>
+    <div>
+      <h3>真机演练（<code>Lab/drill.py</code> → <code>drill_report.json</code>）</h3>
+      <table>
+        <tr><th>场景</th><th>通过</th><th>说明</th></tr>
+        <tr><td>音频</td><td class="ok">32/32</td><td>设定/增减/静音/独听/查询/取消全部独听；逐条比对状态回读</td></tr>
+        <tr><td>播放器</td><td class="ok">20/20</td><td>点播（按素材名/第 N 条）、停止、暂停、上下条、循环、自动播放、查询</td></tr>
+        <tr><td>信号</td><td class="ok">19/19</td><td>预监、直接切出、硬切、把…切出去/切到主输出</td></tr>
+        <tr><td>视窗</td><td class="ok">16/16</td><td>ME 层改源（回读层状态）、双窗整句、对调、三视窗</td></tr>
+        <tr><td>转场</td><td class="ok">16/16</td><td>Fade/非 Fade/速度/预设/时长/反向/切黑/恢复/ME 转场/主自动/主硬切</td></tr>
+        <tr><td>DSK</td><td class="ok">10/10</td><td>上屏/下掉/换源/缩放/角位/坐标/组合口令</td></tr>
+        <tr><td>安全</td><td class="ok">12/12</td><td>疑问/否定/条件类全部未写入任何状态</td></tr>
+        <tr><th>合计</th><th class="ok">125/125 · 100%</th><th>219.6 秒；结束时 PGM/PVW、音频、DSK、ME 层、转场、DDR 全部与基线一致</th></tr>
+      </table>
+      <p class="note">演练前快照 TC 全量状态；每条原话走与语音相同的 <code>/tc plan</code>；结束后直接走 TC HTTP 还原并逐项比对。<code>drill_report.json</code> 保留每条耗时、口语与回读。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>本轮真机验证暴露并修复的问题（按类）</h2>
+  <table>
+    <tr><th>问题类</th><th>表现</th><th>修复（规则/模板层）</th></tr>
+    <tr><td>数字与语气词</td><td>「准备一下」变成「准备 1 下」；「大一点」变成「大 1 点」被当成加 1 dB；「下一条」变成「下 1 条」</td><td>在数字转换前保护 一点/一些/一下，各模块尾缀清洗兼容 1下/一下；步骤列表兼容 1 条/1 个</td></tr>
+    <tr><td>增减量抽取</td><td>「降低主持人声音 1 分贝」被截成默认 2 dB；「主持人降 1dB」误判为设成 +1</td><td>优先从 dB/分贝前取数值，其次从动作词后 10 字内取数；方向词表覆盖 降/收/低；「新加坡」的「加」加负向断言排除</td></tr>
+    <tr><td>安全边界</td><td>「先别调主持人音量」被当成只读查询；「他说把主持人静音」未拦截</td><td>否定/转述词表并入音频/播放器/转场；只读查询必须含疑问/状态词；混合多动作（静音＋下 DSK）不在单模块猜</td></tr>
+    <tr><td>DSK 组合</td><td>一条话同时上屏与定角位/坐标里带逗号解析失败</td><td>组合口令识别「上到 DSK 并放在某角」；DS 简写、请/把等起手词归一；坐标支持 x,y 逗号</td></tr>
+    <tr><td>转场与状态机</td><td>反向转场后 T-bar 未稳定，下一条「切黑」被 ready=false 拒绝；ME 转场无状态回读却按 A 行是否变化误判；Fade/非 Fade 选错快捷键</td><td>反向转场后等待切换台稳定；ME 转场如实返回「已发送、以画面为准」；非 Fade 调用 <code>select_saved_nonfade_transition</code> 并回读 <code>select_fade=false</code></td></tr>
+    <tr><td>演练器自身</td><td>判定把中文标签直接比信号 id；音频增减未按当前值累计；自动/硬切未按切换前 PVW 断言</td><td>离线夹具把标签换算为源 id；按会话模型累计音量；转场断言用执行前快照的 PVW 作目标</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">6</span>使用入口与文件清单</h2>
+  <div class="two">
+    <div>
+      <h3>运行入口</h3>
+      <ul>
+        <li>语音页：<code>http://127.0.0.1:18778/</code>（实时草稿＋松手整段复核，密钥内存保存，重启后需在页面重填）</li>
+        <li>总控页：<code>http://127.0.0.1:18778/console</code></li>
+        <li>服务启动：<code>Lab/启动语音导播.command</code> 或按既有 env 启动（<code>LAB_TC2=192.168.100.2 LAB_TC2_PORT=5952</code>）</li>
+        <li>回归：<code>cd Lab &amp;&amp; ./.venv/bin/python -m unittest</code>（91 项）；<code>cd Director &amp;&amp; ../Lab/.venv/bin/python -m unittest discover -s tests</code>（18 项）</li>
+        <li>离线评测：<code>cd Lab &amp;&amp; python3 corpus_gen.py &amp;&amp; ./.venv/bin/python eval_corpus.py</code></li>
+        <li>真机演练：<code>cd Lab &amp;&amp; ./.venv/bin/python drill.py</code>（约 4 分钟，结束自动还原）</li>
+      </ul>
+    </div>
+    <div>
+      <h3>主要新增/修改文件</h3>
+      <ul>
+        <li><code>Lab/audio.py</code> <code>media.py</code> <code>transition.py</code>：新能力解析＋执行＋回读</li>
+        <li><code>Lab/program_info.py</code> / <code>program_info.json</code>：节目单一数据源与热词</li>
+        <li><code>Lab/console.html</code> + <code>server.py</code>：/console 页面与接口</li>
+        <li><code>Lab/dsk.py</code>：组合口令；<code>tc_names.py</code> / <code>tc_windows.py</code> / <code>schedule.py</code> / <code>channel_plan.py</code>：口语泛化修复</li>
+        <li><code>Lab/gen_assets.py</code> + <code>packaging/</code>：20 张测试素材与 manifest</li>
+        <li><code>Lab/corpus_gen.py</code> + <code>corpus/</code>、<code>eval_corpus.py</code>、<code>drill.py</code>、<code>drill_report.json</code>、<code>capabilities.json</code></li>
+        <li><code>Lab/test_stage.py</code>：新增能力单测；<code>Lab/README.md</code>、<code>接入说明.md</code> 已更新</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">7</span>待你配合 / 下一步</h2>
+  <ol>
+    <li><b>把测试素材拷入 TC</b>（或给 TC 共享账号）：<code>Lab/packaging/</code> → <code>D:\Media\Packaging\</code>；之后在 /console 绑定路径并做真实「标题/人名条/角标」叠加验证（含透明 PNG 在 TC 的显示方式）。</li>
+    <li><b>真人录音盲测集</b>：按 9 类场景各录 10–20 句自然口语（可口误、改口、停顿），用页面录音或手机；用它校准模板语料 100% 之外的盲区，并按失败簇迭代。</li>
+    <li><b>页面密钥</b>：服务重启后 <code>/qwen</code> 复核需要重新在语音页填写百炼密钥；填写前先用真人音频验证 20 条 NLU 例（财经小编、双十创、艾美一、格子口语等）。</li>
+    <li><b>可选的下一步</b>：节目快照/一键复位（总控页「保存当前画面布局 / 恢复」）、高风险动作页面确认条、失败口令一键入待标注语料。</li>
+  </ol>
+  <p class="note">边界说明：ME 内部输出、DSK 位置/缩放、转场预设与速度在 TC 平台没有状态回读，本系统不假装读到；所有此类动作都在提示中明确标注「已发送，以画面为准」。</p>
+</section>
+
+<p class="note" style="text-align:center;margin-top:22px">Voice Director Lab · 2026-12-30 · 全部真机操作在测试机完成，演练前后基线已核对一致</p>
+</main>
+</body>
+</html>

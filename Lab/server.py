@@ -5,7 +5,8 @@ from pathlib import Path
 from agent import Agent,NAMES,PROFILES
 import channel_plan as cp
 rename=cp.Rename()
-import qwen_api,logging,live,nlu,schedule,dsk
+import qwen_api,logging,live,nlu,schedule,dsk,audio,media,transition
+import program_info as pinfo
 from agent import compile_plan,program_config,PROGRAM_PATH,PEOPLE,clean
 import copy
 stream=None
@@ -99,6 +100,40 @@ def _dsk_resolver():
         return DeviceSignals(table,sources,program).resolve(label)
     return resolve_label
 
+def _signals_resolver(program=None):
+    """带 labels 属性的信号解析器（供音频/播放器/转场模块复用）。"""
+    with tc.guard:
+        table = names.sync(tc.dev) if tc.dev else {}
+        pvw = tc.rows[1]
+    program = program or controller.st['program']
+    cat = DeviceSignals(table, sources, program)
+    # 节目总控别名（音频/播放器通道等）与彩排角色→输入通道映射
+    try:
+        for k, v in (pinfo.load().get('aliases') or {}).items():
+            if k not in cat.conflicts and k not in cat.unresolved and v in table:
+                cat.aliases.setdefault(k, v)
+        for i, role in enumerate(studio.registry().get('roles') or []):
+            ch = f'input{i + 1}'
+            if role and ch in table and role not in cat.aliases and role not in cat.conflicts and role not in cat.unresolved:
+                cat.aliases[role] = ch
+    except Exception:
+        pass
+
+    def resolve_label(label):
+        return cat.resolve(label)
+
+    resolve_label.labels = list(cat.aliases.keys())
+    resolve_label.catalog = cat
+    return resolve_label
+
+
+def _media_map():
+    try:
+        return pinfo.load().get('media', {})
+    except Exception:
+        return {}
+
+
 def _plan_once(r,text):
     with tc.guard:
         dev=tc.dev
@@ -117,6 +152,22 @@ def _plan_once(r,text):
         msg=set_me_mode(tc,me_mode[0],me_mode[1],r)
         return dict(tc_dispatch(dict(op='view')),hint=msg)
     program=controller.st['program']
+    resolver=_signals_resolver(program)
+    try:audio_cmd=audio.parse(text,resolver,{})
+    except ValueError as e:raise ValueError(str(e)+'，未发送') from None
+    if audio_cmd:
+        hint=audio.apply(tc,audio_cmd,r)
+        return dict(tc_dispatch(dict(op='view')),hint=hint)
+    try:media_cmd=media.parse(text,resolver,{},_media_map())
+    except ValueError as e:raise ValueError(str(e)+'，未发送') from None
+    if media_cmd:
+        hint=media.apply(tc,media_cmd,r)
+        return dict(tc_dispatch(dict(op='view')),hint=hint)
+    try:trans_cmd=transition.parse(text,resolver,{})
+    except ValueError as e:raise ValueError(str(e)+'，未发送') from None
+    if trans_cmd:
+        hint=transition.apply(tc,trans_cmd,r)
+        return dict(tc_dispatch(dict(op='view')),hint=hint)
     try:
         dsk_cmd=dsk.parse(text,_dsk_resolver(),{})
     except ValueError as e:
@@ -168,8 +219,25 @@ def _plan_once(r,text):
 def _plan_miss(exc):
     return any(x in str(exc) for x in ('未匹配支持','未同步或未登记','无法唯一匹配','信号不唯一','请明确单路'))
 
+def _needs_free_step(text):
+    resolver=_signals_resolver()
+    for mod,args in ((audio,()),(media,({},_media_map())),(transition,())):
+        try:
+            cmd=mod.parse(text,resolver,*args)
+        except ValueError:
+            return True
+        if cmd and cmd.get('action')!='query':
+            return True
+    return False
+
 def _step_support(text):
     program=controller.st['program']
+    try:
+        resolver=_signals_resolver(program)
+        if audio.parse(text,resolver,{}):return True,''
+        if media.parse(text,resolver,{},_media_map()):return True,''
+        if transition.parse(text,resolver,{}):return True,''
+    except ValueError as e:return False,str(e)
     try:
         if tc_windows.parse_layout(text,program['me']):return True,''
     except ValueError as e:return False,str(e)
@@ -215,7 +283,9 @@ def _canon_steps(steps):
             continue
         ok,why=_step_support(step)
         if not ok:bad.append((step,why))
-        else:canon.append(step)
+        else:
+            canon.append(step)
+            if not has_dsk and _needs_free_step(step):has_dsk=True
     return bad,canon,has_dsk
 
 def _handle_scheduled(text,r):
@@ -238,7 +308,7 @@ def _handle_scheduled(text,r):
     if not (tc.quick or tc.arm or getattr(tc,'free',False)):
         raise ValueError('请先开启预监直送或彩排直控，再登记联动计划')
     if has_dsk and not getattr(tc,'free',False):
-        raise ValueError('该联动包含 DSK 操作（会修改主输出画面），请先开启「彩排直控」再登记')
+        raise ValueError('该联动包含会影响主输出的操作（DSK/音频/播放器/转场），请先开启「彩排直控」再登记')
     job=schedule.add(target,target,info['delay'],info['steps'],trigger_name=info['trigger'],exec_steps=canon)
     hint=('已登记联动 #'+str(job['id'])+'：切到 '+info['trigger']+'('+target.upper()+') 后 '+str(info['delay'])+' 秒执行 '
           +'；'.join(info['steps'])+'（每步仍按当前权限与回读校验）')
@@ -255,7 +325,7 @@ def _handle_timer(text,r):
     if not (tc.quick or tc.arm or getattr(tc,'free',False)):
         raise ValueError('请先开启预监直送或彩排直控，再登记延时任务')
     if has_dsk and not getattr(tc,'free',False):
-        raise ValueError('该延时任务包含 DSK 操作（会修改主输出画面），请先开启「彩排直控」再登记')
+        raise ValueError('该延时任务包含会影响主输出的操作（DSK/音频/播放器/转场），请先开启「彩排直控」再登记')
     job=schedule.add('','',info['delay'],info['steps'],trigger_name='延时',exec_steps=canon,timer=True)
     hint=('已登记延时任务 #'+str(job['id'])+'：'+str(info['delay'])+' 秒后执行 '
           +'；'.join(info['steps'])+'（每步仍按当前权限与回读校验）')
@@ -364,21 +434,55 @@ region='intl' if os.getenv('TC_REGION')=='intl' else 'cn'
 revision=0
 def config_state():
     return dict(qwen=bool(key),region=region,revision=revision,asrModel=live.MODEL,layerControl=True)
-_ASR_HINTS=['ME1','ME2','ME3','双视窗','三视窗','准备','预监','切出','切预监','左边','右边','左窗','右窗','一号机','camera一','DDR1','香港连线','新加坡记者','北京嘉宾','上海记者']
 def asr_context():
-    words=list(_ASR_HINTS)
+    """整段复核 ASR 上下文：由节目单一数据源（program_info + TC 信号名 + 测试素材）动态生成。"""
+    info=pinfo.load()
     try:
         with tc.guard:
             table=names.snapshot(tc.dev)[0] if tc.dev else {}
-        for k,fields in (table or {}).items():
-            for v in fields.values():
-                v=str(v).strip()
-                if v and v not in words:words.append(v)
     except Exception:
-        pass
-    return ('电视导播口令语音识别。常见词与信号名：'+'、'.join(words[:90])
-            +'。口令示例：ME1准备、三视窗准备、双视窗准备，左边camera一，右边新加坡的专家、切预监。'
-             '注意区分“视窗/双视窗/三视窗”和“ME1/ME2/ME3”。')
+        table={}
+    return pinfo.context_text(info, table)
+
+
+def console_data():
+    """节目总控页数据：节目信息 + 设备实时状态 + 音频/包装/播放器/转场 + 热词。"""
+    view=tc_dispatch(dict(op='view'))
+    info=pinfo.load()
+    with tc.guard:
+        table=names.snapshot(tc.dev)[0] if tc.dev else {}
+    rows,words=pinfo.build_hotwords(info, table)
+    states={}
+    with tc.io:
+        dev=tc.dev
+        if dev and tc.ready():
+            try:states=audio._states(dev)
+            except Exception:states={}
+    def name_of(ch):
+        fields=table.get(ch) or {}
+        return (fields.get('long_name') or fields.get('short_name') or fields.get('name') or ch).strip()
+    audio_rows=[]
+    for i in range(1,17):
+        ch=f'input{i}'
+        audio_rows.append(dict(id=ch,kind='input',label=name_of(ch),say=name_of(ch) if not re.fullmatch(r'INPUT \d+',name_of(ch),re.I) else f'输入{i}',
+                               volume=states.get(ch+'_volume'),mute=states.get(ch+'_mute')=='true',solo=states.get(ch+'_solo')=='true'))
+    aux_rows=[dict(id=f'aux{i}',kind='aux',label=f'辅助{i}',say=f'辅助{i}',volume=states.get(f'aux{i}_volume'),
+                   mute=states.get(f'aux{i}_mute')=='true',solo=states.get(f'aux{i}_solo')=='true') for i in range(1,5)]
+    master_row=dict(id='master',kind='master',label='主输出',say='主输出',volume=states.get('master_volume'),
+                    mute=states.get('master_mute')=='true',solo=states.get('master_solo')=='true')
+    dsk=[]
+    for n in range(1,5):
+        src=states.get(f'main_dsk{n}_select_named_input','')
+        dsk.append(dict(n=n,source=src,on=states.get(f'main_dsk{n}_take')=='true',label=(table.get(src.lower(),{}) if src else {}).get('long_name',src)))
+    players=[]
+    for p in ('ddr1','ddr2','ddr3','ddr4','gfx1','gfx2'):
+        players.append(dict(id=p,label=p.upper(),playing=states.get(p+'_play')=='true',stop=states.get(p+'_stop')=='true',
+                            loop=states.get(p+'_loop_mode_toggle')=='true',autoplay=states.get(p+'_autoplay_mode_toggle')=='true',
+                            entries=(info.get('media') or {}).get(p,[])))
+    trans=dict(fade=states.get('main_background_select_fade')=='true',nonfade=states.get('main_background_select_saved_nonfade_transition')=='true',
+               ftb=states.get('main_ftb_take')=='true',auto=states.get('main_auto')=='true')
+    return dict(view=view,info=info,names=table,hot=rows,hotCount=len(words),audio=dict(inputs=audio_rows,aux=aux_rows,master=master_row),
+                dsk=dsk,players=players,trans=trans,generated=pinfo.manifest(),ts=time.time())
 
 def qwen(raw,key,region):
     if not key:raise ValueError('没有配置千问密钥')
@@ -447,7 +551,13 @@ class Handler(BaseHTTPRequestHandler):
     def host(self):return self.headers.get('Host')=='127.0.0.1:'+str(self.server.server_port)
     def do_GET(self):
         if not self.host():return self.out({},403)
-        if self.path=='/ping':return self.out({'app':'director-lab-2','voice':'tc2-studio2','tc2':bool(os.getenv('LAB_TC2')),'tc2Host':os.getenv('LAB_TC2',''),'tc2Port':int(os.getenv('LAB_TC2_PORT','5952')),'network':network_status()})
+        if self.path=='/ping':return self.out({'app':'director-lab-2','voice':'console1','console':True,'tc2':bool(os.getenv('LAB_TC2')),'tc2Host':os.getenv('LAB_TC2',''),'tc2Port':int(os.getenv('LAB_TC2_PORT','5952')),'network':network_status()})
+        route=self.path.split('?')[0]
+        if route=='/console':
+            return self.out((BASE/'console.html').read_text('utf8').replace('SESSION_TOKEN',secret))
+        if route=='/console/data':
+            try:return self.out(console_data())
+            except Exception as e:return self.out({'error':str(e)[:150]},400)
         if re.fullmatch('/rehearsal/(?:ME[123]|TX(?:0[1-9]|1[012]))[.]png',self.path.split('?')[0]):
             data=(BASE/self.path.split('?')[0][1:]).read_bytes()
             self.send_response(200);self.send_header('Content-Type','image/png');self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store');self.end_headers();self.wfile.write(data);return
@@ -462,6 +572,13 @@ class Handler(BaseHTTPRequestHandler):
             raw=self.rfile.read(n)
             if self.path=='/studio':
                 return self.out(studio.render(json.loads(raw)['text']))
+            if self.path=='/console/info':
+                req=json.loads(raw)
+                info=pinfo.save(req.get('info') or {})
+                with tc.guard:
+                    table=names.snapshot(tc.dev)[0] if tc.dev else {}
+                rows,words=pinfo.build_hotwords(info,table)
+                return self.out(dict(info=info,hot=rows,hotCount=len(words)))
             if self.path=='/tc':return self.out(tc_action(json.loads(raw)))
             if self.path=='/config':
                 try:

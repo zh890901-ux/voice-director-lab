@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>导播口令泛化测试与节目可视化 · 工作计划（2026-12-30）</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#17202e;--muted:#5c6a80;--line:#dde4ee;--accent:#0f62fe;--accent2:#0a8f6b;--warn:#b4690e;--danger:#b42318;--soft:#eef4ff;--code:#0f172a;--codeink:#dbe7ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1280px;margin:0 auto;gap:28px;padding:28px 22px 80px}
+nav.toc{position:sticky;top:20px;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;box-shadow:0 4px 14px rgba(20,40,80,.05);max-height:calc(100vh - 50px);overflow:auto}
+nav.toc b{font-size:12px;letter-spacing:.12em;color:var(--muted);display:block;margin:0 8px 8px}
+nav.toc a{display:block;padding:6px 9px;color:var(--ink);text-decoration:none;border-radius:8px;font-size:13.5px}
+nav.toc a:hover{background:var(--soft);color:var(--accent)}
+main{min-width:0}
+header.hero{background:linear-gradient(120deg,#0c1b33,#11386b 62%,#0c5b64);color:#eaf2ff;border-radius:18px;padding:28px 30px;box-shadow:0 12px 32px rgba(12,35,70,.18)}
+header.hero .eyebrow{font-size:12.5px;letter-spacing:.18em;opacity:.8;text-transform:uppercase}
+header.hero h1{margin:8px 0 10px;font-size:27px;line-height:1.35;letter-spacing:.01em}
+header.hero p{margin:0;max-width:900px;color:#c8d9f3}
+.badges{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.08)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:20px;box-shadow:0 4px 14px rgba(20,40,80,.04)}
+h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+h2 .n{display:inline-flex;width:27px;height:27px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:13px;align-items:center;justify-content:center;font-weight:700}
+h3{font-size:15.5px;margin:18px 0 8px}
+p{margin:8px 0}
+small,.muted{color:var(--muted)}
+ul,ol{margin:8px 0 8px 20px;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:#f7f9fd;color:#33425a;font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#eef2f8;border-radius:5px;padding:1px 5px}
+pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:14px 16px;overflow:auto;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.callout{border-left:4px solid var(--accent);background:#f3f7ff;border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0}
+.callout.ok{border-color:var(--accent2);background:#effaf5}
+.callout.warn{border-color:var(--warn);background:#fff8ec}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff}
+.tile b{display:block;margin-bottom:4px;font-size:14px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.kpi .tile strong{font-size:21px;color:var(--accent);display:block;line-height:1.2}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11.5px;border:1px solid var(--line);background:#f7f9fd;color:#40506a;white-space:nowrap}
+.pill.ok{border-color:#b8e3cf;background:#effaf5;color:#0a6b53}
+.pill.warn{border-color:#f2d49f;background:#fff8ec;color:#96570a}
+.pill.no{border-color:#f2c2bd;background:#fff1f0;color:#9a2b22}
+.pill.blue{border-color:#bdd3ff;background:#eff5ff;color:#0f56d8}
+/* wireframe */
+.wire{border:1px dashed #9db2d0;border-radius:14px;padding:12px;background:#f7faff;margin:12px 0}
+.wire-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:1px solid #c9d7ec;background:#fff;border-radius:10px;padding:8px 10px;font-size:12px}
+.wire-top .prog{font-weight:700;font-size:13px}
+.wire-top .sp{flex:1}
+.wire-main{display:grid;grid-template-columns:1.1fr 1.1fr 1.2fr;gap:10px;margin-top:10px}
+.wire-col{border:1px solid #c9d7ec;background:#fff;border-radius:10px;padding:9px;min-height:210px}
+.wire-col h4{margin:0 0 6px;font-size:12px;color:#29456f;letter-spacing:.05em}
+.chip{display:inline-flex;gap:4px;align-items:center;border:1px solid #d4e0f2;background:#f7faff;border-radius:7px;padding:2px 6px;margin:2px;font-size:11px}
+.chip.pgm{background:#ffe9e7;border-color:#f4b6ae;color:#a3261b}
+.chip.pvw{background:#e9fbf4;border-color:#a9e0cb;color:#08705a}
+.screen{border-radius:8px;border:1px solid #c9d7ec;min-height:74px;margin-bottom:6px;background:repeating-linear-gradient(135deg,#eef3fb,#eef3fb 8px,#e4ecf8 8px,#e4ecf8 16px);display:flex;align-items:center;justify-content:center;color:#6d84a5;font-size:11px}
+.strip{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:11px}
+.bar{flex:1;height:7px;border-radius:99px;background:#e5ecf7;position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:58%;background:#5b8def;border-radius:99px}
+.bar i.low{width:28%}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.flow span{border:1px solid var(--line);background:#f7f9fd;border-radius:9px;padding:6px 10px;font-size:12.5px}
+.flow em{color:var(--accent);font-style:normal;font-weight:700}
+footer{color:var(--muted);font-size:12.5px;margin-top:22px;text-align:center}
+@media(max-width:920px){.wrap{grid-template-columns:1fr;padding:14px}nav.toc{position:static;max-height:none}.g2,.g3,.wire-main,.kpi{grid-template-columns:1fr}}
+@media print{body{background:#fff}.wrap{display:block;padding:0}nav.toc{display:none}section{break-inside:avoid;box-shadow:none}header.hero{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="目录">
+  <b>目录</b>
+  <a href="#s0">0 一页结论</a>
+  <a href="#s1">1 为什么总在打补丁</a>
+  <a href="#s2">2 目标与验收指标</a>
+  <a href="#s3">3 数据驱动方案</a>
+  <a href="#s4">4 真实口令语料库</a>
+  <a href="#s5">5 真机自动化测试</a>
+  <a href="#s6">6 节目总控可视化</a>
+  <a href="#s7">7 分阶段计划 P0–P4</a>
+  <a href="#s8">8 需要你确认与配合</a>
+  <a href="#s9">9 风险与边界</a>
+  <a href="#s10">10 我的新建议</a>
+</nav>
+<main>
+<header class="hero">
+  <div class="eyebrow">Voice Director Lab · 工作计划（待评审，未执行）</div>
+  <h1>导播口令泛化测试 + 节目信息可视化 · 工作计划</h1>
+  <p>不再逐句打补丁：用「能力注册表 + 统一意图 Schema + 语料生成 + 真机演练台」把口语理解变成可度量、可泛化的工程；同时把当前节目（名称、信号源、模板、包装、音频、状态）做成可看可调的总控页，并直接驱动语音热词。</p>
+  <div class="badges">
+    <span class="badge">2026-12-30</span>
+    <span class="badge">状态：等你确认后再动手</span>
+    <span class="badge">预计 5 个工作日</span>
+    <span class="badge">不改设备固件，全部走 TC HTTP 5952</span>
+  </div>
+</header>
+
+<section id="s0">
+<h2><span class="n">0</span>一页结论</h2>
+<div class="grid g2">
+  <div class="tile"><b>语料不用等外部工具</b>我自己能生成 1000+ 条真实导播口令：从 TC2 真实能力矩阵出发生成句型，再叠加真人现场口语、同义改写、省略/倒装/指代、ASR 近音错字与安全负样本；本地已有 1.3 万行口令映射和真机失败记录可挖。互联网只用于补充现场口语/行业惯用语，不决定设备事实。</div>
+  <div class="tile"><b>最该先建的是「契约」而不是更多补丁</b>每个能力先写清：能做什么、需要哪些槽位、怎么写 TC、读什么回读、权限/安全条件、怎么还原。支持的动作全部数据化，新口语只加词典/模板，不再加 if。</div>
+  <div class="tile"><b>真机测试必须自动化+可还原</b>新建演练台：快照 TC → 解析比对 → 真机执行 → 回读/抓帧断言 → 自动还原基线 → 失败自动归类。批量跑 ≥120 条，失败按集群修，不为单句打补丁。</div>
+  <div class="tile"><b>节目总控页 = 单一数据源</b>节目名、12 路信号、角色/别名、ME 模板、DSK/包装、音频、状态集中显示与可视化调整；同一份 <code>program_context</code> 同时喂给解析器、ASR 整段复核上下文、热词表与界面，改一次三处生效。</div>
+</div>
+<div class="callout ok"><b>建议顺序：</b>P0 真机能力探测 → P1 节目总控页+热词联动（先让你看见、能改）→ P2 意图 Schema+语料+离线评测 → P3 解析泛化+音频/包装接入 → P4 真机演练台批量收敛。每个阶段给你一份可复盘报告和证据（回读值/抓帧/统计）。</div>
+</section>
+
+<section id="s1">
+<h2><span class="n">1</span>为什么现在总像「一句一句打补丁」</h2>
+<table>
+<tr><th>现状</th><th>具体表现</th><th>后果</th></tr>
+<tr><td>解析逻辑分散</td><td>信号在 <code>tc_names.py / signals.py</code>，视窗在 <code>tc_windows.py</code>，DSK 在 <code>dsk.py</code>，联动在 <code>schedule.py</code>，兜底在 <code>nlu.py</code></td><td>每种新说法要改多处；改 A 伤 B（如「然后呢」误拦、夺格/承前指代）</td></tr>
+<tr><td>口语变化靠个案补丁</td><td>DS/DSK、下掉/切掉、切出之后承前指代、呃/嗯、之后过五秒……都是碰到才加</td><td>能修一句不能推到一类；测试再多也追不上</td></tr>
+<tr><td>没有统一能力契约</td><td>信号/视窗/DSK/联动有部分回读；音频、GFX/标题/人名条、DDR、转场尚未核实</td><td>不少口令「没学会」其实是能力没接；也有假成功风险</td></tr>
+<tr><td>测试资产偏模拟/旧数据</td><td><code>TC2离线拦截明细.csv</code> 1072 行里过半是未接入能力；真机自动化只有一个单测套件（82 项）</td><td>无法回答「所有场景覆盖率多少、盲测多少」；改完不知道有没有退化</td></tr>
+<tr><td>节目信息与语音热词割裂</td><td>节目配置在 <code>节目信息.json</code>，ASR 词表是运行时拼的信号名；没有可查询的完整节目总览</td><td>改名/换别名后 ASR 容易听错；操作员看不到「当前节目用了什么」</td></tr>
+</table>
+</section>
+
+<section id="s2">
+<h2><span class="n">2</span>目标与验收指标</h2>
+<table>
+<tr><th>维度</th><th>指标</th><th>目标</th></tr>
+<tr><td>文本理解</td><td>语料规模 / 分层</td><td>≥ 900–1200 条文本；按表达模板分组切分 60% 开发 / 25% 回归 / 15% 盲测（盲测不泄漏模板）</td></tr>
+<tr><td>文本理解</td><td>intent + slots 完全正确率</td><td>支持域整体 ≥95%；未见口语盲测 ≥88%</td></tr>
+<tr><td>安全</td><td>疑问 / 否定 / 条件 / 多动作 / 歧义</td><td>100% 拦截或转为澄清；不允许误执行；成对负样本回归</td></tr>
+<tr><td>真机</td><td>真机动作演练</td><td>≥120 条；支持能力内一次通过 ≥90%；关键操作回读不一致 = 0；失败 100% 可恢复</td></tr>
+<tr><td>体验</td><td>本地解析延迟 / 语音终稿</td><td>文本解析 P95 &lt;150ms；LLM 兜底 P95 &lt;1.5s；短句语音终稿目标 ≤1.5s、长句 ≤3.5s（持续记录分位）</td></tr>
+<tr><td>热词</td><td>节目词表覆盖 / ASR 关键词召回</td><td>节目内全部信号/别名/角色/模板/包装名进入热词与上下文；真人测试集关键词准确率相对基线提升 ≥10 个百分点</td></tr>
+<tr><td>可视化</td><td>节目页信息完整度</td><td>节目名、信号源、模板、DSK/包装、音频、TC 状态 100% 展示；常用调整无需写 JSON/代码</td></tr>
+</table>
+</section>
+
+<section id="s3">
+<h2><span class="n">3</span>方案：把「补丁」变成「数据 + 编译器」</h2>
+<h3>3.1 能力注册表（Capability Registry，唯一真相）</h3>
+<p>先对 TC2 做一次只读/最小写探针，确认每项能力的 HTTP 控制与回读。**不存在未验证的“支持”**。下面是草案（P0 逐项验证）：</p>
+<table>
+<tr><th>能力</th><th>动作范围</th><th>TC 抓手（现状/待探测）</th><th>状态</th></tr>
+<tr><td>C1 信号与总线</td><td>预监 / 直接切 X / 切预监 / 把 X 切到主输出</td><td><code>main_b_row_named_input</code>, <code>main_a_row_named_input</code>, <code>state/lights</code></td><td><span class="pill ok">已支持</span></td></tr>
+<tr><td>C2 ME 视窗</td><td>双窗/三窗准备、逐层改源、换单窗、对调、送预监</td><td><code>v{n}_{row}_row_named_input</code>、Effect 模式、<code>tc_template</code></td><td><span class="pill ok">已支持（ME1–3）</span></td></tr>
+<tr><td>C3 DSK 包装层</td><td>DSK1–4 选源、开/关、缩放%、四角/坐标、复位</td><td><code>main_dsk{n}_select_named_input/take</code>（take 为 toggle）+ Positioner</td><td><span class="pill ok">已支持（DSK1 已实测）</span></td></tr>
+<tr><td>C4 音频</td><td>通道音量/静音/独听、辅助、主输出；dB 加减</td><td>states 已见 <code>inputN_volume/mute</code>、<code>auxN_volume/mute</code>、<code>master_volume/mute</code>；待测 shortcut 可写与单位/回读</td><td><span class="pill warn">P0 探测</span></td></tr>
+<tr><td>C5 包装/GFX</td><td>标题、人名条、上下角标、包装开关、COMP 预设</td><td><code>gfx1/gfx2_*</code>、overlay/DSK/comp；TC 当前素材库无中文 GFX 名，需确认素材映射或用 DSK+INPUT9/DDR 先验证</td><td><span class="pill warn">P0 探测，范围待定</span></td></tr>
+<tr><td>C6 播放器/媒体</td><td>DDR1–4 播放/停止/选条/上屏</td><td><code>ddr1_play/stop</code>、<code>ddr_playlist</code>、<code>filebrowser</code>；playlist 选择接口待测</td><td><span class="pill warn">P0 探测</span></td></tr>
+<tr><td>C7 转场与切换</td><td>TAKE、PGM/PVW 对调、FTB、转场类型</td><td><code>main_take / main_swap / main_ftb / main_dskrow_*</code> 等待测</td><td><span class="pill warn">P0 探测</span></td></tr>
+<tr><td>C8 节目/联动/宏</td><td>改名、ME 模式切换、定时/切后联动、模板重建</td><td><code>rename / meMode / schedule / tc_template</code>；宏 <code>macros_list</code> 528 条可查</td><td><span class="pill ok">部分支持</span></td></tr>
+<tr><td>C9 查询</td><td>现在 PGM/PVW 是谁、DSK 状态、电平、计划状态</td><td>states/tally/view；做统一 <code>state.query</code></td><td><span class="pill blue">规划中</span></td></tr>
+</table>
+
+<h3>3.2 统一 Intent Schema（口令输出结构化 JSON，不再直接输出「设备命令」）</h3>
+<pre>{
+  "intent": "dsk.show",              // route.preview / route.take / window.assign / dsk.show / dsk.hide
+                                     // dsk.transform / audio.volume / audio.mute / package.title
+                                     // queue.after_cut / queue.timer / query.state / clarify / reject
+  "slots": {
+    "dsk": 1, "source": "input9",
+    "transform": {"scale": 0.35, "corner": "tr"}
+  },
+  "confidence": 0.97,
+  "evidence": "把财经小片作为DSK1的信号源，放在右上角",
+  "clarify": null                    // 不确定时：要反问用户的具体问题
+}</pre>
+<ul>
+  <li><b>只有编译器能生成设备动作</b>：schema 经能力注册表校验（该能力是否支持、槽位值域、权限/彩排直控、设备当前状态），再转成具体的 shortcut/回读序列。LLM 永远不能直接下发设备。</li>
+  <li><b>LLM 从“改写句子”升级为“填 schema”</b>：输入原话 + 能力 schema + 节目上下文（信号/别名/模板/最近口令/当前 PGM-PVW/已开 DSK）；输出 intent+slots+confidence 或 clarify。低置信度就反问（「您是说把行情图表上到 DSK1 右上角吗？」），不猜着执行。</li>
+</ul>
+
+<h3>3.3 五层流水线</h3>
+<div class="flow">
+  <span>① 归一化</span><em>→</em><span>② 安全检测（否定/疑问/条件/多动作）</span><em>→</em><span>③ 快路径模板/词典</span><em>→</em><span>④ LLM 结构化兜底</span><em>→</em><span>⑤ 能力契约校验/执行/回读</span><em>→</em><span>⑥ 审计/学习</span>
+</div>
+<ol>
+  <li><b>归一化</b>：全半角、数字/口语数字、语气词（呃/嗯/额）、简写（DS→DSK、M一→ME1、两→2）、保留原文供审计。</li>
+  <li><b>安全检测先于解析</b>：不是正则看见「呢/吗」就拦，也不是一律交给 LLM；按分句/语境检测真正的疑问、否定、条件、多动作。误拦（如「然后呢，等我切出…」）和误放都要有测试对。</li>
+  <li><b>快路径</b>：由能力模板自动编译（`[起手][动作][对象][参数][收尾]`）+ 同义词/别名词典 + 上下文指代（切出之后 → 同句前文最近目标；放在右上角 → 上一步 DSK）。</li>
+  <li><b>LLM 兜底</b>：只负责填 schema + 提出澄清；带 confidence；无 Key 时直接明确告知，不静默降级成「未匹配」。</li>
+  <li><b>执行/回读</b>：单步落盘「动作—回读—结果」；无回读的能力（DSK 位置/缩放）明示「以 TC 画面为准」。</li>
+</ol>
+
+<h3>3.4 词典与纠错统一层</h3>
+<ul>
+  <li>自动构建：TC 长/短名、节目角色、用户别名、常见 ASR 近音（财经小编→财经小片、上海/新加坡混淆靠上下文/热词而非模糊乱猜）、唯一一字差模糊、中文数字/简写。</li>
+  <li>歧义处理：重名或候选不唯一 → 列出候选让用户选（「您说的是上海记者还是新加坡记者？」），不猜。</li>
+  <li>上下文：当前节目、当前 PGM/PVW、最近 4 条口令、本次会话上一步 DSK/ME、挂起的联动/定时任务。</li>
+</ul>
+</section>
+
+<section id="s4">
+<h2><span class="n">4</span>真实导播口令语料库：怎么造、造多少</h2>
+<div class="callout"><b>回答你的问题：</b>语料我可以直接生成，不需要先买工具或依赖外部素材；<b>互联网是可选的补充</b>（现场口语/行业说法），<b>真人录音是最值钱的盲测集</b>，但模板生成的文本集足够先把架构和解析器训到高覆盖。</div>
+<h3>4.1 语料来源（四层）</h3>
+<table>
+<tr><th>来源</th><th>做法</th><th>规模建议</th><th>用途</th></tr>
+<tr><td>L1 能力模板生成</td><td>按 9 大能力 × 12 信号 × 参数 × 10 种起手/收尾/语序/省略 → 程序生成；每类都配 1–3 个同义动词</td><td>700–900 条</td><td>覆盖所有槽位组合、回归</td></tr>
+<tr><td>L2 真人/现场口语</td><td>你按场景清单录（或从真实彩排录音/历史转写中脱敏整理）；含停顿、呃、改口、重复、省略</td><td>150–300 条</td><td>盲测与真实分布校准</td></tr>
+<tr><td>L3 历史资产挖掘</td><td><code>导播口令映射.csv</code>（1.3 万行）、<code>results.csv</code>、<code>TC2离线拦截明细.csv</code>、<code>first-failures.csv</code> 挖同义表达/失败模式；TC2 <code>macros_list</code>（528 条）提供真实功能词汇</td><td>去重 150–300 条</td><td>补全场景与负样本</td></tr>
+<tr><td>L4 ASR 混淆/对抗</td><td>同音/近音替换（财经小编/双十创/DS 一）、插入语气词、句首起手式、重复词、错位调序、半个口令；含正负对</td><td>150–250 条</td><td>鲁棒性 & 安全边界</td></tr>
+</table>
+<p><b>可选互联网搜索</b>：如「电视导播口令」「切换台术语」「TriCaster shortcut 手册」「主持人口播惯用语」下的现场经验文章/视频文字稿，用来扩充同义动词和口语起手式；不作为设备事实依据（设备事实以 TC 的 <code>dictionary/shortcuts_config/macros_list</code> 为准）。TTS 合成语音（本机 <code>say</code>）只做 ASR 冒烟回归，不替代真人录音。</p>
+
+<h3>4.2 场景覆盖清单（目标 950–1200 条）</h3>
+<table>
+<tr><th>场景</th><th>真实口语示例（节选）</th><th>条数</th><th>主要能力</th></tr>
+<tr><td>信号源与切换</td><td>「直接切北京嘉宾」「把香港连线切到主输出」「切预监」「一号机准备」「换到上海记者」「切过去」「把行情图表送 PVW」</td><td>150</td><td>C1/C7</td></tr>
+<tr><td>视窗 / ME</td><td>「ME1 双视窗准备，左窗 camera 一，右窗新加坡的专家」「三视窗准备」「ME2 的 A 通道换成 DDR2」「左右对调」「右窗换成上海记者」「背双十创」</td><td>170</td><td>C2</td></tr>
+<tr><td>DSK / 包装层</td><td>「把财经小片作为 DSK1 的信号源」「DSK1 缩放到 35%」「DSK1 放到右上角」「把 DSK 一下掉」「DS 二撤掉」「包装放左上」「DSK2 位置 x=1 y=-0.6」</td><td>150</td><td>C3/C5</td></tr>
+<tr><td>音频</td><td>「主持人声音加两分贝」「上海记者静音」「解除香港连线静音」「主输出关声」「一号机独听」「辅助二加 3 dB」「话筒小一点」</td><td>130</td><td>C4（P0 验证）</td></tr>
+<tr><td>播放器 / DDR</td><td>「播放器一播放」「DDR2 停」「切到播放器一」「财经小片 From In」「下一条」</td><td>80</td><td>C6（P0 验证）</td></tr>
+<tr><td>联动 / 延时 / 预约</td><td>「切香港连线之后五秒，把新加坡记者作为 DSK1 信号源放右上角」「三秒之后把 DSK1 下掉」「切完上海记者再切预监」「取消联动」</td><td>100</td><td>C8</td></tr>
+<tr><td>查询 / 节目 / 改名</td><td>「现在主输出是谁」「预监是什么」「DSK1 开着吗」「把输入一长名改成上海演播室」「现在什么节目」</td><td>80</td><td>C9/C8</td></tr>
+<tr><td>安全负样本</td><td>「切香港连线吗」「先别切北京嘉宾」「如果切到 B 再…」「不要下掉 DSK」「切上海记者，不对，切香港连线」（需澄清）</td><td>120</td><td>安全</td></tr>
+<tr><td>语音混淆 / 改口</td><td>「背双十创」「财经小编」「DS 一」「新加坡专家（实为上海记者）」「切上海 记者 之后」（停顿）</td><td>100</td><td>ASR+实体</td></tr>
+</table>
+<p><b>每条样本统一标注</b>：原文/音频来源、标注 intent+slots（或应澄清/拒绝/不支持原因）、期望类别（执行/确认/澄清/拒绝）、安全级别（只读/预监/主输出修改）、模板分组 id（防止训练/盲测泄漏）。</p>
+</section>
+
+<section id="s5">
+<h2><span class="n">5</span>真机自动化测试与快速泛化闭环</h2>
+<h3>5.1 演练台（<code>Lab/drill.py</code>）一次运行做什么</h3>
+<ol>
+  <li><b>基线快照</b>：PGM/PVW、Tally、ME/DSK 状态、音频（若支持）、模板登记、最近状态；必要时抓 PGM 帧哈希。</li>
+  <li><b>解析预检</b>：先用离线解析器出 intent+slots，与标注比对；解析不通过的不下发。</li>
+  <li><b>执行用例</b>：按能力分组、限制每次 20–30 条；把原话送到与真机语音相同的 <code>/tc plan</code> 走完整链路（NLU 兜底可开/关）。</li>
+  <li><b>断言</b>：回读对比（PGM/PVW/DSK select/take/音量值）；无回读能力（DSK 位置/缩放）用抓帧画面校验或标记“人工确认”；记录耗时。</li>
+  <li><b>自动还原</b>：按快照恢复 PGM/PVW/DSK/音频并禁彩排直控；若还原失败立即熔断并报警。</li>
+  <li><b>报告</b>：成功/失败/拦截/澄清分类；失败标签：ASR 错字 / 实体错 / 槽位错 / 意图错 / 安全误拦 / 误放行 / 能力未接 / 回读失败 / 超时 / 歧义；按簇排序。</li>
+</ol>
+<h3>5.2 每轮只修最高频一类（防打补丁）</h3>
+<table>
+<tr><th>优先级</th><th>失败类型</th><th>修法（数据化，不开新 if）</th></tr>
+<tr><td>P0</td><td>安全误放行 / 误执行</td><td>安全对样本、上下文混淆；立即停跑，先修再测</td></tr>
+<tr><td>P1</td><td>实体/触发信号错（如上海↔新加坡）</td><td>补热词/上下文 + 澄清策略；永不靠「编辑距离乱猜」救两可</td></tr>
+<tr><td>P2</td><td>安全误拦（真的命令被「呢/等」拦）</td><td>分句级安全判定 + 噪声词表</td></tr>
+<tr><td>P3</td><td>能力未接入 / 需要澄清</td><td>P0 能力矩阵里明确「不支持」并给出可执行替代（如 GFX 用 DSK+素材）</td></tr>
+<tr><td>P4</td><td>口语变体 / 槽位顺序 / 指代</td><td>同义动词表、语序模板、上下文槽位继承</td></tr>
+</table>
+<div class="callout warn"><b>真机安全：</b>所有批量演练只在测试彩排窗口进行；先读后写；每条写操作有回读；结束必定恢复基线（PGM、PVW、DSK、ME 层、音频）并关闭彩排直控；任何回读不符立即停机。</div>
+</section>
+
+<section id="s6">
+<h2><span class="n">6</span>节目总控可视化与热词联动</h2>
+<div class="callout">建议新增一个 <b>「节目总控」</b> 页签（或 <code>/console</code> 独立页，同服务同端口），它不是「设置页」，而是操作员一眼能看全、顺手能改、语音与界面同源的驾驶舱。</div>
+<div class="wire" aria-label="节目总控页线框图">
+  <div class="wire-top">
+    <span class="prog">节目：全球市场特别报道 · [编辑名称]</span>
+    <span class="pill ok">TC2 已连接</span><span class="pill ok">ready</span><span class="pill warn">彩排直控 开</span>
+    <span class="pill pgm" style="border:0">PGM 北京嘉宾</span><span class="pill pvw" style="border:0">PVW ME2</span>
+    <span class="sp"></span><span class="pill">保存节目</span><span class="pill">加载</span>
+  </div>
+  <div class="wire-main">
+    <div class="wire-col">
+      <h4>信号源 · 12 路</h4>
+      <div><span class="chip pgm">1 camera一 · PGM</span><span class="chip">2 上海记者</span><span class="chip">3 深圳记者</span><span class="chip">4 北京嘉宾</span><span class="chip pvw">5 全景 · PVW</span><span class="chip">6 香港连线</span><span class="chip">7 新加坡记者</span><span class="chip">8 行情图表</span><span class="chip">9 财经小片</span><span class="chip">10 远程专家</span><span class="chip">11 数据大屏</span><span class="chip">12 备用线路</span></div>
+      <p class="muted" style="font-size:11px;margin-top:6px">每张卡可点：送预监 / 切出（需权限）；可编辑：长名、短名、角色、别名、热词开关</p>
+    </div>
+    <div class="wire-col">
+      <h4>监看 · PGM / PVW</h4>
+      <div class="screen">PGM 抓帧 · 960×540 @1fps</div>
+      <div class="screen">PVW 抓帧 · 960×540 @1fps</div>
+      <h4>ME 模板</h4>
+      <div><span class="chip">ME1 双窗 A1/B7</span><span class="chip">ME2 三窗 1/2/3</span><span class="chip">ME3 双窗 A4/B6</span></div>
+    </div>
+    <div class="wire-col">
+      <h4>DSK / 包装</h4>
+      <div class="strip"><b>DSK1</b> 财经小片 <span class="pill ok">ON</span><span class="bar"><i></i></span>35%<span class="chip">右上</span></div>
+      <div class="strip"><b>DSK2</b> — <span class="pill">OFF</span><span class="bar"><i class="low"></i></span>—</div>
+      <h4>音频</h4>
+      <div class="strip"><b>主持</b><span class="bar"><i></i></span>-12 dB <span class="pill">静音</span></div>
+      <div class="strip"><b>上海</b><span class="bar"><i></i></span>-18 dB</div>
+      <div class="strip"><b>MASTER</b><span class="bar"><i></i></span>-6 dB</div>
+      <h4>包装 / 标题</h4>
+      <div><span class="chip">人名条 待绑定</span><span class="chip">栏目标题</span><span class="chip">右上角标</span></div>
+    </div>
+  </div>
+  <div class="wire-top" style="margin-top:10px"><span class="pill blue">当前节目用到的信号：INPUT1/2/4/6/7/8/9</span><span class="pill blue">模板：ME1–ME3</span><span class="pill blue">包装：DSK1 ×1</span><span class="pill blue">音频：主持人/上海/香港/MASTER</span><span class="pill blue">热词：42 条</span><span class="sp"></span><span class="muted" style="font-size:11px">状态日志 / 最近口令：…</span></div>
+</div>
+
+<h3>6.1 可视化内容清单</h3>
+<table>
+<tr><th>区域</th><th>显示什么</th><th>能直接调什么（写回带校验/回读）</th></tr>
+<tr><td>节目头</td><td>节目名称、简介、版本/revision、信号/模板/包装/音频摘要</td><td>改名、切换/加载节目、另存为新节目、恢复默认</td></tr>
+<tr><td>信号源</td><td>12 路：编号、长名、短名、角色/绑定、别名、PGM/PVW Tally、是否在节目中使用</td><td>编辑角色/别名/长名；送预监/切出；启用/停用热词；点选配置 ME 层</td></tr>
+<tr><td>视窗 / ME</td><td>ME1–3 模板层、每层信号、缩放/位置摘要；Mode Effect/Mix</td><td>送预监；逐层改源；三窗/双窗；重建模板（已有）</td></tr>
+<tr><td>DSK / 包装</td><td>DSK1–4：当前源、开关、缩放%、四角/坐标；包装素材/标题/人名条清单</td><td>上/下 DSK、缩放宽窄、九宫格角位、坐标、开关；切换包装源</td></tr>
+<tr><td>音频</td><td>各输入/辅助/主输出：推子 dB、静音、独听（若 API 支持）</td><td>拖动推子、静音/取消、独听、加减 dB（回读确认）</td></tr>
+<tr><td>系统状态</td><td>TC 连接/ready/sync、彩排直控、PGM/PVW、待确认/联动倒计时、最近动作与失败数</td><td>开启/关闭彩排直控、取消联动/延时任务、重连/同步、锁定</td></tr>
+<tr><td>语音热词</td><td>自动生成词表（信号/别名/角色/模板/包装/常见错词）与来源标签</td><td>增删、启停、权重、恢复自动；保存即同步 ASR 上下文与本地词典</td></tr>
+</table>
+
+<h3>6.2 统一数据源 <code>program_context</code> 与热词闭环</h3>
+<div class="flow">
+  <span>可视化页面 / 节目配置</span><em>→</em><span><code>program_context</code>（单一真相）</span><em>→</em><span>本地解析词典</span>
+  <span>+</span><span>LLM 结构化上下文</span><span>+</span><span>ASR 整段复核 system context（热词/易错词/例句）</span><span>+</span><span>界面显示/PGM 摘要</span>
+</div>
+<ul>
+  <li><b>热词来源自动生成</b>：TC 长/短名、节目别名/角色、模板/ME 名、\"DSK1/双视窗/三视窗/包装/右上角\" 等指令关键词、历史 ASR 混淆对（财经小编→财经小片、双十创→双视窗）。</li>
+  <li><b>接口</b>：<code>/qwen</code> 已支持 system context；改造为读取 <code>program_context.hotwords</code>；实时草稿模型若不支持词表，则用本地「易错词规范表」在终稿前做受控纠正（只在唯一候选且不改变命令语义时纠正），并用整段复核兜底；若后续试用 qwen-audio-3.1 streaming 的热词参数，再评估速度。</li>
+  <li><b>可度量</b>：同一批真人录音，对比“旧词表 vs 节目热词表”的关键词召回/整句准确率；每次可视化改词都影响下一次识别，不需要改代码。</li>
+</ul>
+</section>
+
+<section id="s7">
+<h2><span class="n">7</span>分阶段执行计划（待你确认后启动）</h2>
+<table>
+<tr><th>阶段</th><th>时间</th><th>交付物</th><th>验收标准</th></tr>
+<tr><td><b>P0</b> 能力探测与基线</td><td>0.5 天</td><td><code>能力矩阵_2026-12-30</code>：音频（input/aux/master 音量/静音）、GFX/标题/人名条、DDR/媒体、转场等逐项探针结果（可写/回读/单位/权限）；当前 82 单测基线；语料 schema</td><td>每项能力明确：支持（有回读/无回读）/ 需确认 / 不支持；不做假设</td></tr>
+<tr><td><b>P1</b> 节目总控页 + 热词联动</td><td>1 天</td><td><code>/console</code>（或页签）：节目名/12 路信号/ME 模板/DSK/音频/状态的可视化展示与可视化调整；<code>program_context</code>；热词编辑并接入 <code>/qwen</code> 上下文</td><td>页面 100% 展示节目与设备状态；改节目名/别名/热词后解析与 ASR 上下文立即生效；不破坏现有页面与 API</td></tr>
+<tr><td><b>P2</b> Intent Schema + 语料 + 离线评测</td><td>1 天</td><td>统一 JSON Schema；语料生成器（≥900 条，按模板分组分层）；离线评测脚本 + 分析报告（准确率、失败簇）</td><td>初始解析器在开发集 ≥90%；安全负样本 100% 拦截/澄清；报告能按簇定位</td></tr>
+<tr><td><b>P3</b> 解析泛化 + 新能力接入</td><td>1.5 天</td><td>模板+词典驱动的解析器重构（含上下文指代/澄清策略）；LLM 结构化兜底；按 P0 结论接入音频/包装/媒体/查询中可行项</td><td>开发/回归 ≥95%；盲测 ≥88%；新能力每项 ≥15 条口语通过；安全回归 100%</td></tr>
+<tr><td><b>P4</b> 真机演练台 + 批量收敛</td><td>1 天</td><td><code>Lab/drill.py</code>：快照→解析→执行→回读/抓帧→自动还原→报告；真机 ≥120 条演练；修复 2 轮；最终报告与提交</td><td>支持域真机一次通过 ≥90%；0 误执行；失败 100% 自动/可恢复；回读不一致 = 0（关键动作）</td></tr>
+</table>
+<p class="muted">合计约 5 个工作日（可按你的时间拆散）。P1 先做是为了让你尽快看到并操控「当前节目」，同时它的 <code>program_context</code> 正好是后续语料/解析/热词的共同地基。</p>
+</section>
+
+<section id="s8">
+<h2><span class="n">8</span>需要你确认 / 配合的事项</h2>
+<ol>
+  <li><b>能力范围（最重要）</b>：本期必须支持哪些？我的建议优先级：① 信号/视窗（已有）② DSK（已有）③ <b>音频</b>（P0 验证后预计可行）④ <b>包装</b>（要先明确「标题/人名条/角标」在 TC 里的载体：GFX？DDR 片段？还是用 DSK+素材/测试图；当前 TC 素材库没有中文名素材）⑤ DDR/转场（可选）。</li>
+  <li><b>真实录音</b>：建议你（或同事）按 8 类场景各录 10–20 句（自然说、可以口误/改口/停顿），用页面录音库或手机录都行，作为盲测集；不需要一次录完，先 30 条也可以启动。</li>
+  <li><b>素材映射</b>：如果要做真实「人名条/标题/包装」，请告诉我 TC 上对应哪个 GFX/DDR/媒体文件（目前 <code>filebrowser</code> 1692 条素材没有中文名，<code>macros_list</code> 有 528 条宏可查）；否则我先用 DSK + INPUT9/DDR 测试条验证链路。</li>
+  <li><b>真机演练窗口</b>：批量演练会短暂切换 PGM/DSK/音频并自动恢复；请给我一个可用的彩排时间窗（或用当前测试机随时跑，我每次都会恢复基线）。</li>
+  <li><b>P1 页面形态</b>：独立 <code>/console</code> 页（推荐，信息密度高）还是放进现有页签？以及是否允许在总控页直接切出/调音频（默认需先开彩排直控，并逐条回读）。</li>
+</ol>
+</section>
+
+<section id="s9">
+<h2><span class="n">9</span>风险与边界</h2>
+<ul>
+  <li><b>TC 能力缺口</b>：GFX/标题/人名条/DDR 选择可能没有干净 HTTP 槽位或素材不存在。P0 先证实；不支持就明说「本期不做」，不假装支持、不靠猜。</li>
+  <li><b>真机批量测试</b>：用快照/还原/熔断/每条回读控制；先只读→预监→DSK/音频→主输出分级放开；测试期间关闭外部操作。</li>
+  <li><b>ASR 延迟/准确性</b>：维持「实时草稿 + 整段复核终稿」双轨；整段复核超时按句子长度动态放宽；继续记录延迟分位。若热词/上下文仍不够，再评估 qwen-audio-3.1 流式 + 热词（用实测数据决策）。</li>
+  <li><b>过拟合</b>：模板分组切分 + 真人口语盲测；拒绝用「加 regex 让这句过」的修复方式，必须在失败簇层面解决。</li>
+  <li><b>安全</b>：LLM 只做语义结构化，本地能力契约做最终裁决；疑问/否定/条件/多动作不执行；高风险操作必须彩排直控，改动有审计与恢复。</li>
+</ul>
+</section>
+
+<section id="s10">
+<h2><span class="n">10</span>我的几条新建议（可选但推荐）</h2>
+<ol>
+  <li><b>「两段式」交互</b>：解析出高风险动作（切出/关 DSK/改音频）时，页面顶部显示结构化确认条「将执行：DSK1 ← 行情图表，35%，右上 [执行] [取消/修改]」，比单行文字提示更不容易误操作；低风险（预监、查询）直接执行。</li>
+  <li><b>失败自动入语料</b>：每次真机失败（解析/执行）一键写入「待标注语料」，下次跑 eval 自动纳入；形成数据飞轮。</li>
+  <li><b>节目快照与一键复位</b>：总控页加「保存当前画面布局快照 / 恢复快照」，演练、彩排、直播前都能一键回位；演练台也用它还原。</li>
+  <li><b>UI 与真机分离的“预演模式”</b>：总控页上先排演 DSK/音频/视窗改动（离线草稿），确认后一键应用；适合你后续固化位置信息。</li>
+  <li><b>热词表分两层</b>：节目级（自动同步）+ 个人/现场级（临时加人名、地名、特殊缩写），并在识别结果里显示“命中了哪些热词”，便于判断是否真的起作用。</li>
+</ol>
+</section>
+
+<footer>工作计划 · 待确认 · 2026-12-30 · 当前仅生成文档，未改任何代码或设备状态</footer>
+</main>
+</div>
+</body>
+</html>

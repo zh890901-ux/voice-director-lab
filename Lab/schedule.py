@@ -43,17 +43,27 @@ def _normalize(text):
 
 def _split(rest):
     rest=rest.strip().rstrip('。.!！')
-    return [x.strip(' ，,。') for x in STEP_SPLIT.split(rest) if x.strip(' ，,。')]
+    out=[]
+    for x in STEP_SPLIT.split(rest):
+        x=x.strip(' ，,。')
+        if not x:continue
+        x=re.sub(r'^(?:然后再|然后|接着|随后|再|并且|并|同时)[，,\s]*','',x).strip(' ，,。')
+        if x:out.append(x)
+    return out
 
 def parse(text):
     """Detect ‘cut to X, then after N seconds ...’ (explicit or anaphoric)."""
     s=_normalize(text)
     if '秒' not in s:return None
     anchors=[]
-    # explicit: 切出/切到 X 之后/后
+    # explicit: 切出/切到 X 之后/后；或「切到 X，然后 3 秒后...」
     for m in re.finditer(r'(?:切到|切出|切至|切|换到|换)\s*([^，,。；;]{1,24}?)\s*(?:之后|以后|过后|后)',s):
         t=m.group(1).strip()
         if t and t not in STOP and len(t)>=2:anchors.append((m,t))
+    if not anchors:
+        for m in re.finditer(r'(?:切到|切出|切至|切|换到|换)\s*([^，,。；;]{1,24}?)\s*[,，]\s*(?=(?:然后|接着|随后|再)?\s*(?:过|等|等待|再)?\s*[0-9零一二两三四五六七八九十半.]+\s*秒)',s):
+            t=m.group(1).strip()
+            if t and t not in STOP and len(t)>=2:anchors.append((m,t))
     # anaphoric: 切出之后 (trigger mentioned earlier in the same sentence)
     if not anchors:
         for m in re.finditer(r'(?:切出|切了|切过|切到|切|换)\s*(?:之后|以后|过后|后)',s):
@@ -65,7 +75,7 @@ def parse(text):
     if not anchors:return None
     m,trigger=anchors[-1]
     after=s[m.end():]
-    dm=re.match(r'^[\s，,、:：]*(?:过|等|等待|再)?\s*([0-9零一二两三四五六七八九十半.]+)\s*秒(?:钟)?(?:之后|以后|后)?[\s，,、:：]*(.+)$',after)
+    dm=re.match(r'^[\s，,、:：]*(?:然后|接着|随后)?\s*(?:过|等|等待|再)?\s*([0-9零一二两三四五六七八九十半.]+)\s*秒(?:钟)?(?:之后|以后|后)?[\s，,、:：]*(.+)$',after)
     if not dm:return None
     delay=_seconds(dm.group(1))
     if delay is None or not 0<=delay<=300:return None
@@ -74,10 +84,12 @@ def parse(text):
     return dict(trigger=trigger,delay=delay,steps=steps,raw=text)
 
 def parse_timer(text):
-    """Plain timer: ‘三秒之后把DSK1下掉’ (no signal trigger)."""
+    """Plain timer: ‘三秒之后把DSK1下掉’ / ‘过三秒，把DSK1下掉’ (no signal trigger)."""
     s=_normalize(text)
     if '秒' not in s:return None
-    m=re.fullmatch(r'(?:过|等|等待|再)?\s*([0-9零一二两三四五六七八九十半.]+)\s*秒(?:钟)?(?:之后|以后|后)\s*[，,、]?\s*(.+)',s)
+    m=re.fullmatch(r'(?:过|等|等待|再)\s*([0-9零一二两三四五六七八九十半.]+)\s*秒(?:钟)?(?:之后|以后|后)?\s*[，,、]?\s*(.+)',s)
+    if not m:
+        m=re.fullmatch(r'([0-9零一二两三四五六七八九十半.]+)\s*秒(?:钟)?(?:之后|以后|后)\s*[，,、]?\s*(.+)',s)
     if not m:return None
     delay=_seconds(m.group(1))
     if delay is None or not 0<=delay<=300:return None

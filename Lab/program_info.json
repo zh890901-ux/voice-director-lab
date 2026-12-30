@@ -1,0 +1,29 @@
+{
+  "name": "全球市场特别报道",
+  "subtitle": "工作日 20:00 · 直播",
+  "media": {
+    "ddr1": [
+      {
+        "name": "片花一",
+        "path": "d:\\Media\\Clips\\NewTek (NTSC)\\Clips\\River Bridge.mov"
+      },
+      {
+        "name": "片花二",
+        "path": "d:\\Media\\Clips\\NewTek (NTSC)\\Clips\\River Ducks.mov"
+      },
+      {
+        "name": "片花三",
+        "path": "d:\\Media\\Clips\\NewTek (NTSC)\\Clips\\River Flow.mov"
+      }
+    ],
+    "ddr2": [],
+    "ddr3": [],
+    "ddr4": []
+  },
+  "hotwords": {
+    "extra": [],
+    "disabled": []
+  },
+  "aliases": {},
+  "savedAt": "2026-12-30 13:04:11"
+}
